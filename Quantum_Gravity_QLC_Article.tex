@@ -3,6 +3,7 @@
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,mathrsfs}
 \usepackage{booktabs,longtable,tabularx,array,enumitem}
+\usepackage[hypcap=false]{caption}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Exact degree and real-point counts in a localized sector of QLC connections},pdfauthor={Marius Torsheim}}\usepackage{fancyhdr}
 \setlength{\headheight}{14pt}\setlength{\emergencystretch}{3em}
@@ -20,7 +21,7 @@
 \title{\textbf{Exact degree and real-point counts in a localized sector of}\\
 \textbf{quantum Levi--Civita connections on $(\mathbb Z_2)^4$}\\[0.4em]
 \large A computer-assisted classification of a marked path--triangle sector}
-\author{Marius Torsheim\\[0.3em]
+\author{Marius Torsheim\thanks{Corresponding author.}\\[0.3em]
 \small Independent researcher\\
 \small \AA{}saveien 14B, 0362 Oslo, Norway\\
 \small\href{mailto:marius.torsheim123@gmail.com}{\texttt{marius.torsheim123@gmail.com}}}
@@ -491,9 +492,12 @@ slice, and put
  L^\sharp=\begin{pmatrix}\widetilde m_0&X^{\mathsf T}\\y&M\end{pmatrix}.
 \]
 Substitution of \eqref{geometry:wreconstruction} into the original
-components gives the following exhaustive table. Counts include both
+components gives the exhaustive classification in Table~\ref{tab:metric-components}. Counts include both
 slices and duplicated components.
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Metric-compatibility components after reversible elimination}\label{tab:metric-components}
 \begin{tabular}{p{.31\linewidth}rp{.55\linewidth}}
 \hline
 Indices&Count&Exact component after substitution\\\hline
@@ -507,6 +511,7 @@ Indices&Count&Exact component after substitution\\\hline
 \(A_r(t)v_{rj}(v_{pq}+v_{qp}-2)\), where \(j\) is the other index.\\
 Three distinct indices&48&Zero.\\\hline
 \end{tabular}
+\end{minipage}
 \end{center}
 For example the time--space entries follow by inserting the two displayed
 \(w\)-formulas into \eqref{geometry:metriccomponents}; the remaining
@@ -518,8 +523,11 @@ elimination, rather than just equality of field-valued zero sets.
 
 For the star table define \(W_{ij}=C^i{}_{jj}\),
 \(\mathscr Q=\Id-W\), and \(d_{ij}=v_{ij}+v_{ji}-1\).
-Direct use of \eqref{geometry:sigma} gives
+Table~\ref{tab:star-components} follows directly from \eqref{geometry:sigma}.
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Star-preservation components after reversible elimination}\label{tab:star-components}
 \begin{tabular}{p{.31\linewidth}rp{.55\linewidth}}
 \hline
 Output indices&Count&Exact star component\\\hline
@@ -528,6 +536,7 @@ Output indices&Count&Exact star component\\\hline
 \(v_{ij}-d_{ij}R_iR_j(\bar v_{ij})\), with \(j\) the other index.\\
 Three distinct indices&48&Zero.\\\hline
 \end{tabular}
+\end{minipage}
 \end{center}
 Summing mixed orientations yields
 \(1-d_{ij}R_iR_j(\bar d_{ij})\). Thus all \(d_{ij}\) are units.
@@ -845,8 +854,11 @@ Put
 \]
 Then
 \(A=\Ab/(q_1q_2u_1u_2)\) and
-\(B=\Bb/(q_2q_3u_2u_3)\). The full inventory is
+\(B=\Bb/(q_2q_3u_2u_3)\). Table~\ref{tab:intrinsic-units} gives the full inventory.
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Intrinsic units and their cleared polynomial factors}\label{tab:intrinsic-units}
 \begin{tabular}{p{.29\linewidth}p{.55\linewidth}r}
 \hline
 Intrinsic units&Cleared polynomial factors&Count\\\hline
@@ -857,6 +869,7 @@ Four path entries&\(q_1\alpha_2u_1^2,\ q_2\alpha_1u_2^2,
 q_2\alpha_3u_2^2,\ q_3\alpha_2u_3^2\)&4\\
 \(E_1\), six triangle entries&The seven polynomials defined immediately below&7\\\hline
 \end{tabular}
+\end{minipage}
 \end{center}
 For example
 \[
@@ -1078,10 +1091,13 @@ The base space has all sixteen vertices of $(\mathbb Z/2)^4$ and the
 four specified translation directions throughout. Spatial homogeneity
 restricts coefficients, not the algebra of functions or the differential
 calculus. The ordered frame and the two labelled slices are retained.
-The following distinctions prevent a consequence of the equations from
+The distinctions in Table~\ref{tab:sector-assumptions} prevent a consequence of the equations from
 being silently substituted for an additional sector assumption.
 
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Fixed data, imposed restrictions and derived consequences}\label{tab:sector-assumptions}
 \begin{tabular}{p{.23\linewidth}p{.32\linewidth}p{.36\linewidth}}
 \hline
 Item&Status before reduction&What is established afterwards\\\hline
@@ -1104,6 +1120,7 @@ are units on precisely that open. Its excluded strata are not proved empty.\\
 Bimodule invertibility&Both Leibniz rules and star preservation are required.&
 $\sigma^{-1}=D\sigma D$ follows; no Yang--Baxter equation is added.\\\hline
 \end{tabular}
+\end{minipage}
 \end{center}
 
 The independent assumptions in this table define the stated restricted
@@ -1143,10 +1160,11 @@ active triangle numerators by
 \]
 These are the exact adjugate polynomials of the triangle system,
 evaluated on its slice. The factors actually supplied in the coefficient
-files, and their pullbacks, are as follows.
+files, and their pullbacks, are listed in Table~\ref{tab:localization-factors}.
 
 \begin{center}\small
 \begin{longtable}{p{.08\linewidth}p{.24\linewidth}p{.58\linewidth}}
+\caption{The twenty-three localization factors and their connection-level interpretations}\label{tab:localization-factors}\\
 \hline
 No.&Polynomial factor&Exact connection-level interpretation\\\hline
 \endfirsthead
@@ -1191,10 +1209,13 @@ $\Delta_{\rm reg}(\Delta_{\rm reg}^2)^{-1}$. Thus no reducedness
 assumption is concealed in the use of an open set.
 
 For completeness, all classes of division in the reconstruction are
-listed here; a determinant used to prove a unit is not an extra
+listed in Table~\ref{tab:reconstruction-divisors}; a determinant used to prove a unit is not an extra
 localizer.
 
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Reconstruction divisions and their unit justifications}\label{tab:reconstruction-divisors}
 \begin{tabular}{p{.30\linewidth}p{.28\linewidth}p{.33\linewidth}}
 \hline
 Operation&Divisors&Justification\\\hline
@@ -1208,6 +1229,7 @@ Adjoin graph coordinates&$q_iq_ju_iu_j$, $q_iq_j\beta_i\beta_j$&Base and tempora
 Eliminate $m$&$4z_2$, $AB$&$z_2=\alpha_2/q_2$ and rows 11--12.\\
 Centre numerator binding&$u_i,\alpha_2,\beta_i$ and nonzero rationals&Exactly the factors in \eqref{centre:source1}--\eqref{centre:source3}.\\\hline
 \end{tabular}
+\end{minipage}
 \end{center}
 
 The later primitive-coordinate circuit introduces further written
@@ -1234,9 +1256,13 @@ and temporal localization with otherwise free spatial block entries.
 They are stronger than evaluating the residuals at selected solutions.
 The independent direct tensor checker described in the verification
 section recomputes these identities without importing the component-table
-or block-completion programs.
+or block-completion programs. Table~\ref{tab:preservation-directions} summarizes
+both directions of the preservation argument.
 
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Forward implications and reverse verification of the original connection requirements}\label{tab:preservation-directions}
 \begin{tabular}{p{.20\linewidth}p{.36\linewidth}p{.35\linewidth}}
 \hline
 Original requirement&Forward implication&Reverse verification\\\hline
@@ -1263,6 +1289,7 @@ Open and multiplicity&The norm localization and every unit pivot are
 retained; no radical is taken.&The factor ledger and inverse formulas
 give the original localization over every test algebra.\\\hline
 \end{tabular}
+\end{minipage}
 \end{center}
 
 The full forward chain has specific algebraic witnesses. The $24$
@@ -1525,8 +1552,11 @@ stated substitutions, divisions and determinants, and checks every
 identity below. In particular its acceptance is based on equalities of
 polynomial coefficients and explicit unit identities, not on stored
 truth values or file digests. The finite data used in the proof have
-the following roles:
+the roles listed in Table~\ref{tab:generic-certificates}:
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Mathematical roles of the generic-degree certificates}\label{tab:generic-certificates}
 \begin{tabular}{@{}lp{0.67\textwidth}@{}}\toprule
 Certificate & Exact mathematical content\\\midrule
 Finite chart boundary & All 26 nontrivial $u/\beta$ support words;
@@ -1545,6 +1575,7 @@ faces, two global colon identities and six signed one-pole eliminations.\\
 Graph Jacobian & All nine original graph equations, all 23 original
 factors, full $9\times9$ and $4\times4$ determinants and their inverses.\\
 \bottomrule\end{tabular}
+\end{minipage}
 \end{center}
 Finite polynomial arrays too long to print are part of these certificates.
 The verification rules and the exhaustiveness argument are given next;
@@ -1565,7 +1596,7 @@ point. We use this with arbitrary residue extensions of
 $\mathbb F_{p_*}$. The parameters of the trait reduce to $q_*$ but may
 vary along it. All the nonzero residue constants used below are therefore
 units on the trait. This standard closure lemma is recorded in
-\href{https://stacks.math.columbia.edu/tag/0CM2}{Stacks, Tag 0CM2}.
+\cite{stacks-dvr}.
 
 At a finite source point $u_i,m$ are integral. At the control point
 $\beta_i-u_i$ has residue $3,8,48$ for $i=1,2,3$ respectively. Hence
@@ -1587,8 +1618,11 @@ residue field as well. The reflected endpoint gives
 $\Ab=R_{12}=0$. These statements allow arbitrarily unequal positive
 orders of the vanishing factors.
 
-The seven words with $U$ letters and no $B$ letters are excluded as follows:
+Table~\ref{tab:u-boundary-words} excludes the seven words with $U$ letters and no $B$ letters.
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Exclusion of the seven boundary words with vanishing temporal coordinates}\label{tab:u-boundary-words}
 \begin{tabular}{@{}ll@{}}\toprule
 Word & Contradiction\\\midrule
 $UNN$ & $\Bb=R_{23}=0$ and the left endpoint quotient unit below.\\
@@ -1601,6 +1635,7 @@ $NUU$ & The reflected unique-pole argument;
  $R_{23}(u_1,0,0)=3296\ne0$.\\
 $UUU$ & The unique finite triangle section contradicts the two trace equations.\\
 \bottomrule\end{tabular}
+\end{minipage}
 \end{center}
 For the two endpoint quotient calculations, form
 \[
@@ -1632,8 +1667,11 @@ double-pole contradiction; $UUB,UBU,BUU$ are the adjacent or separated
 $U$ contradictions just proved. At $UBB$ and $BBU$, respectively one
 path coordinate has a pole and the other has the finite nonzero residue
 $-56$ and $-11$; at $BUB$ both have poles. These contradict $H_p$.
-The four remaining words reduce to endpoint necessary pairs:
+The four remaining words reduce to the necessary endpoint pairs in Table~\ref{tab:mixed-boundary-resultants}:
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Necessary endpoint pairs and their nonzero control-field resultants}\label{tab:mixed-boundary-resultants}
 \begin{tabular}{@{}llr@{}}\toprule
 Word & Necessary univariate pair & Resultant modulo $p_*$\\\midrule
 $UBN$ & $(\Bb,R_{23})|_{u_1=0,u_2=-8}$ &49478\\
@@ -1641,6 +1679,7 @@ $UNB$ & $(\Bb,R_{23})|_{u_1=0,u_3=-48}$ &62173\\
 $BNU$ & $(\Ab,R_{12})|_{u_3=0,u_1=-3}$ &33484\\
 $NBU$ & $(\Ab,R_{12})|_{u_3=0,u_2=-8}$ &13379\\
 \bottomrule\end{tabular}
+\end{minipage}
 \end{center}
 For each pair $(f,g)$, the supplied multipliers satisfy $af+bg=1$.
 For example the $UBN$ pair, with indeterminate $v=u_3$, is
@@ -1685,12 +1724,16 @@ $\beta_i^4$ and taking its residue therefore forces
 Thus there are precisely six necessary signed branches. Substitute each
 linear relation into the path equation and the two trace equations and
 clear the already unit coordinate denominators. The resulting path
-polynomial $f$ and division-free trace resultant $g$ have degrees
+polynomial $f$ and division-free trace resultant $g$ have the degrees in Table~\ref{tab:beta-boundary-degrees}.
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Degrees of the single-beta boundary polynomial pairs}\label{tab:beta-boundary-degrees}
 \begin{tabular}{@{}lccc@{}}\toprule
 Vanishing factor & $\beta_1$ & $\beta_2$ & $\beta_3$\\\midrule
 Degrees $(\deg f,\deg g)$, for each sign &(6,14)&(4,10)&(6,14)\\
 \bottomrule\end{tabular}
+\end{minipage}
 \end{center}
 Each of the six pairs has a supplied identity $af+bg=1$. In forming $g$
 no leading coefficient of the linear trace equation is inverted: if the
@@ -1755,8 +1798,11 @@ sections into $C=0$ and solve uniquely for $m=M(v)$, with $v$ the free
 coordinate. Substitute this expression into $T$ and the actual triangle
 equation. Cancellation leaves denominators consisting of nonzero constants
 and powers of $v$, which are units on $D(h)$. The numerator pairs have
-the following degrees:
+the degrees listed in Table~\ref{tab:exceptional-line-degrees}:
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Numerator degrees on the eight exceptional lines}\label{tab:exceptional-line-degrees}
 \begin{tabular}{@{}lcrr@{}}\toprule
 Fixed coordinates & Free coordinate & Top numerator & Triangle numerator\\\midrule
 $(u_1,u_2)=(-1,-2)$&$u_3$&4&9\\
@@ -1768,6 +1814,7 @@ $(u_2,u_3)=(-2,8)$&$u_1$&4&9\\
 $(u_2,u_3)=(4,-6)$&$u_1$&4&9\\
 $(u_2,u_3)=(4,8)$&$u_1$&3&9\\
 \bottomrule\end{tabular}
+\end{minipage}
 \end{center}
 For example the first line gives
 $M(v)=(199v^2-202v-144)/(392v)$. The complete numerator polynomials
@@ -1920,8 +1967,11 @@ the following initial-face arguments do not require the parameters to
 be constant along that trait. We express the control-field faces in
 the scalar normalization $P_H^c=P_H|_{q_*}/2$,
 $T_0=-P_{\rm top}|_{q_*}$ and $\Phi_0=\Phi|_{q_*}$; all these changes are
-by nonzero control-field scalars. The roles and normalizations are:
+by nonzero control-field scalars. Table~\ref{tab:polynomial-normalizations} lists the roles and normalizations:
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Control-polynomial roles, normalizations and corresponding centre numerators}\label{tab:polynomial-normalizations}
 \begin{tabular}{@{}lll@{}}\toprule
 Role & Control polynomial / checker key & Centre numerator / file\\\midrule
 Path & $P_H|_{q_*}/2=P_H^c$ / \texttt{PH4} & $P_p$ / \texttt{Hp.txt}\\
@@ -1929,6 +1979,7 @@ Scalar path & $P_L|_{q_*}=L$ / \texttt{PL4} & eliminated by $m=m_0$\\
 Top & $-P_{\rm top}|_{q_*}=T_0$ / \texttt{FT4} & $P_F$ / \texttt{F.txt}\\
 Triangle & $\Phi|_{q_*}=\Phi_0$ / \texttt{PTH4} & $P_T$ / \texttt{Htriangle.txt}\\
 \bottomrule\end{tabular}
+\end{minipage}
 \end{center}
 The control column is over $\mathbb F_{p_*}$ at $q_*$; the centre column
 is over $\mathbb Q$ at $q^0$ after scalar elimination. It records the
@@ -1947,14 +1998,18 @@ pole. If all three $u_i$ have positive pole order, the path equation has
 the unique dominant monomial $377u_1^2u_2^4u_3^2$, a contradiction.
 
 For exactly two positive $u$-pole orders, the following componentwise
-maximal faces apply throughout the \emph{entire} positive rate cone:
+maximal faces in Table~\ref{tab:two-pole-faces} apply throughout the \emph{entire} positive rate cone:
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Maximal faces for two positive temporal pole orders}\label{tab:two-pole-faces}
 \begin{tabular}{@{}lll@{}}\toprule
 Pole coordinates & Path factor in the finite coordinate & Triangle factor\\\midrule
 $u_2,u_3$ &$13u_1^2-18u_1-27$&$(u_1+3)^4$\\
 $u_1,u_3$ &$(13u_2^2-8u_2-32)(29u_2^2-49u_2-196)$&$(u_2+8)^4$\\
 $u_1,u_2$ &$29u_3^2-9u_3-216$&$(u_3+48)^4$\\
 \bottomrule\end{tabular}
+\end{minipage}
 \end{center}
 Only nonzero scalar factors and powers of the pole coordinates have
 been suppressed. Every other $m$-free monomial has coordinatewise exponents no larger
@@ -2019,8 +2074,11 @@ For each sign of $M$, eliminate one finite coordinate from
 \[
  E_i=0,\quad K_i|_{t=0}=0,\quad \Phi^{\infty,i}=0.
 \]
-The exact pairs of equations and the eliminated coordinate are:
+Table~\ref{tab:one-pole-pairs} lists the exact equation pairs and eliminated coordinates:
 \begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Equation pairs and eliminated coordinates for the one-pole boundary charts}\label{tab:one-pole-pairs}
 \begin{tabular}{@{}clll@{}}\toprule
 $i$ & Two pairs & Eliminate & Retain\\\midrule
 $1$ & $(E_1,K_1|_{t=0}),\ (E_1,\Phi^{\infty,1})$ & $u_2$ & $u_3$\\
@@ -2028,6 +2086,7 @@ $2$ & $(P_H^{\infty,2}/2,P_L^{\infty,2}),\ (P_H^{\infty,2}/2,\Phi^{\infty,2})$
  & $u_1$ & $u_3$\\
 $3$ & $(E_3,K_3|_{t=0}),\ (E_3,\Phi^{\infty,3})$ & $u_1$ & $u_2$\\
 \bottomrule\end{tabular}
+\end{minipage}
 \end{center}
 All entries are reduced at $q_*$ and at each signed value of $M$ above;
 the factor $1/2$ is the control path normalization. The endpoint
@@ -2135,13 +2194,13 @@ generic point. This proves the theorem.
 
 The standard scheme-theoretic ingredients used here are restriction of
 scheme closure to opens
-(\href{https://stacks.math.columbia.edu/tag/01R5}{Stacks, Tag 01R5}),
+(\cite{stacks-closure}),
 the square Jacobian criterion
-(\href{https://stacks.math.columbia.edu/tag/02GU}{Tag 02GU}),
+(\cite{stacks-jacobian}),
 proper and locally quasi-finite implies finite
-(\href{https://stacks.math.columbia.edu/tag/02LS}{Tag 02LS}), and finite
+(\cite{stacks-proper-qf}), and finite
 \'etale local freeness
-(\href{https://stacks.math.columbia.edu/tag/02K9}{Tag 02K9}). The finite
+(\cite{stacks-finite-free}). The finite
 degree conclusion concerns this precise localization and marking; it
 asserts no unmarked quotient, full moduli classification or physical
 multiplicity.
@@ -2644,9 +2703,12 @@ For $V>1$ bisect, using the integer coefficient transformations
 Positive integer content can be removed without changing roots or
 signs. A root at a subdivision midpoint is tested exactly and would
 be counted once, separately from the two open children. The delivered
-finite trees, in \path{descartes_partition.json}, have the following
-independently checked data:
+finite trees, in \path{descartes_partition.json}, have the independently
+checked data in Table~\ref{tab:descartes-trees}:
 \begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Certified Descartes-tree counts on the two half-axes}\label{tab:descartes-trees}
 \begin{tabular}{lrrrr}
 \toprule
 Half-axis & One-root leaves & All leaves & Nodes & Maximum depth\\
@@ -2657,6 +2719,7 @@ $u_3>0$ &158&233&465&35\\
 Total &204&318&634&\\
 \bottomrule
 \end{tabular}
+\end{minipage}
 \end{center}
 Every leaf is checked to have variation zero or one. The leaf paths
 are distinct and prefix-free, and every internal prefix has both
@@ -3036,6 +3099,7 @@ an alternative change of geometric data.
 % END SHARED GEOMETRIC CONSEQUENCES
 \clearpage
 \appendix
+\numberwithin{equation}{section}
 % BEGIN SHARED AW COMPARISON
 \section{An explicit comparison with Aschieri--Weber compatibility}
 \label{aw:appendix}
@@ -3150,19 +3214,18 @@ derivation above, not an inference from a software status.
 % END SHARED AW COMPARISON
 
 \paragraph{Data availability.}
-The exact coefficient data, verification programs, certificates and
-execution records are publicly available in the versioned GitHub research
-package~\cite{qlc-data}, at commit \texttt{1cefff4}.
-\href{https://github.com/Torsheim/quantum-gravity-qlc/blob/1cefff4a809dae7626169fad6f469b97babf8a95/Quantum_Gravity_QLC_Computational_Supplement.zip}{The complete code/data archive}
-accompanies article revision 0.13 and supplement revision 2.3.
-It contains the same $175$ protected counting inputs as the delivered
-supplement. The current package also includes the complete editable
-sources, pinned requirements and exact replay records.
-Run \path{reproduce.py}; \path{inputs.json} and
-\path{synchronization.json} identify and bind the proof inputs and sources.
+Zenodo~\cite{qlc-data} archives the exact coefficient data, verification
+programs, certificates and execution records as version 0.13 (article
+revision 0.13; supplement revision 2.3), DOI
+\url{https://doi.org/10.5281/zenodo.23825034}.
+It includes editable sources frozen on 31 October 2026, pinned requirements
+and exact replay records; run \path{reproduce.py}. The coefficient data and
+arithmetic verification programs are unchanged; this manuscript differs
+from the archived source only in data-citation metadata. Development
+continues at \url{https://github.com/Torsheim/quantum-gravity-qlc}.
 
 \paragraph{Funding.}
-This research received no external funding.
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \paragraph{Declaration of competing interest.}
 The author declares no known competing financial interests or personal
@@ -3188,35 +3251,6 @@ Cited version: \url{https://arxiv.org/abs/0904.0539v2}.
 \emph{Noncommutative Riemannian geometry on graphs},
 Journal of Geometry and Physics \textbf{69} (2013), 74--93.
 Cited version: \url{https://arxiv.org/abs/1011.5898v4}.
-\bibitem{stacks-dvr} The Stacks Project, Lemma 32.15.1, Tag 0CM2,
-a discrete-valuation trait reaching a point in a finite-type closure.
-\url{https://stacks.math.columbia.edu/tag/0CM2}.
-\bibitem{stacks-qf} The Stacks Project, Lemma 29.57.2, Tag 01TI,
-openness of the quasi-finite locus.
-\url{https://stacks.math.columbia.edu/tag/01TI}.
-\bibitem{stacks-square} The Stacks Project, Lemma 49.10.1, Tag 0BWE,
-quasi-finite localized square presentations and flatness.
-\url{https://stacks.math.columbia.edu/tag/0BWE}.
-\bibitem{stacks-jacobian} The Stacks Project, Lemma 29.37.15, Tag 02GU,
-the square Jacobian criterion for \'etaleness.
-\url{https://stacks.math.columbia.edu/tag/02GU}.
-\bibitem{stacks-proper-qf} The Stacks Project, Lemma 37.44.1, Tag 02LS,
-proper locally quasi-finite morphisms are finite.
-\url{https://stacks.math.columbia.edu/tag/02LS}.
-\bibitem{stacks-finite-free} The Stacks Project, Section 29.49, Tag 02K9,
-finite locally free morphisms and locally constant rank.
-\url{https://stacks.math.columbia.edu/tag/02K9}.
-\bibitem{stacks-closure} The Stacks Project, Section 29.6, Tag 01R5,
-scheme-theoretic image and restriction to opens.
-\url{https://stacks.math.columbia.edu/tag/01R5}.
-\bibitem{orig-emergence} S. Majid,
-\emph{On the emergence of the structure of Physics},
-preprint, cited version: \url{https://arxiv.org/abs/1711.00556v2}.
-\bibitem{orig-square} S. Majid,
-\emph{Quantum gravity on a square graph},
-Classical and Quantum Gravity \textbf{36} (2019), 245009,
-doi:10.1088/1361-6382/ab4975.
-Cited version: 2018 preprint, \url{https://arxiv.org/abs/1810.10831v1}.
 \bibitem{orig-book} E. J. Beggs and S. Majid,
 \emph{Quantum Riemannian Geometry}, Grundlehren der mathematischen
 Wissenschaften \textbf{355}, Springer, 2020.
@@ -3224,27 +3258,36 @@ Wissenschaften \textbf{355}, Springer, 2020.
 Inspected: Example~8.20, pp.~594--598, with its relevant calculus,
 connection, tensor, star and group-component dependencies; especially
 Definition~8.3, Proposition~8.11 and Lemma~8.17.
-\bibitem{orig-digital} S. Majid and A. Pacho\l{},
-\emph{Digital finite quantum Riemannian geometries},
-Journal of Physics A: Mathematical and Theoretical \textbf{53} (2020), 115202.
-Cited version: \url{https://arxiv.org/abs/1807.08492v2}.
+\bibitem{orig-graphs24} E. J. Beggs and S. Majid,
+\emph{Quantum geodesic flows on graphs},
+Letters in Mathematical Physics \textbf{114} (2024), 112.
+\url{https://doi.org/10.1007/s11005-024-01860-6}.
 \bibitem{orig-polygon} J. N. Argota-Quiroz and S. Majid,
 \emph{Quantum gravity on polygons and $\mathbb R\times\mathbb Z_n$ FLRW model},
 Classical and Quantum Gravity \textbf{37} (2020), 245001.
 Cited version: \url{https://arxiv.org/abs/2005.13999v3}.
+\bibitem{orig-square} S. Majid,
+\emph{Quantum gravity on a square graph},
+Classical and Quantum Gravity \textbf{36} (2019), 245009,
+doi:10.1088/1361-6382/ab4975.
+Cited version: 2018 preprint, \url{https://arxiv.org/abs/1810.10831v1}.
+\bibitem{orig-digital} S. Majid and A. Pacho\l{},
+\emph{Digital finite quantum Riemannian geometries},
+Journal of Physics A: Mathematical and Theoretical \textbf{53} (2020), 115202.
+Cited version: \url{https://arxiv.org/abs/1807.08492v2}.
+\bibitem{orig-emergence} S. Majid,
+\emph{On the emergence of the structure of Physics},
+Philosophical Transactions of the Royal Society A \textbf{376} (2018), 20170231.
+Cited version: \url{https://arxiv.org/abs/1711.00556v2}.
+\bibitem{orig-vh25} K. van Helden,
+\emph{New Geometry in Classical and Quantum Gravity}, doctoral thesis,
+University of Groningen, 2025, doi:10.33612/diss.1275744976.
+\url{https://pure.rug.nl/ws/portalfiles/portal/1275744978/Complete_thesis.pdf}.
 \bibitem{orig-mr25} B. Mesland and A. Rennie,
 \emph{Existence and uniqueness of the Levi-Civita connection on
 noncommutative differential forms},
 Advances in Mathematics \textbf{468} (2025), 110207.
 Cited version: \url{https://arxiv.org/abs/2403.13735v3}.
-\bibitem{orig-vh25} K. van Helden,
-\emph{New Geometry in Classical and Quantum Gravity}, doctoral thesis,
-University of Groningen, 2025, doi:10.33612/diss.1275744976.
-\url{https://pure.rug.nl/ws/portalfiles/portal/1275744978/Complete_thesis.pdf}.
-\bibitem{orig-graphs24} E. J. Beggs and S. Majid,
-\emph{Quantum geodesic flows on graphs},
-Letters in Mathematical Physics \textbf{114} (2024), 112.
-\url{https://doi.org/10.1007/s11005-024-01860-6}.
 \bibitem{orig-bgg} J. Bhowmick, B. Ghosh and S. Guin,
 \emph{On two notions of torsion and metric compatibility of connections
 in noncommutative geometry}, preprint (2025).
@@ -3271,12 +3314,31 @@ Cited version: \url{https://arxiv.org/abs/2006.02761v3}.
 Journal of Algebra \textbf{661} (2025), 479--544,
 doi:10.1016/j.jalgebra.2024.07.039.
 Cited version: \url{https://arxiv.org/abs/2209.05453v2}.
+\bibitem{stacks-dvr} The Stacks Project, Lemma 32.15.1, Tag 0CM2,
+a discrete-valuation trait reaching a point in a finite-type closure.
+\url{https://stacks.math.columbia.edu/tag/0CM2} (accessed 31 October 2026).
+\bibitem{stacks-closure} The Stacks Project, Section 29.6, Tag 01R5,
+scheme-theoretic image and restriction to opens.
+\url{https://stacks.math.columbia.edu/tag/01R5} (accessed 31 October 2026).
+\bibitem{stacks-jacobian} The Stacks Project, Lemma 29.37.15, Tag 02GU,
+the square Jacobian criterion for \'etaleness.
+\url{https://stacks.math.columbia.edu/tag/02GU} (accessed 31 October 2026).
+\bibitem{stacks-proper-qf} The Stacks Project, Lemma 37.44.1, Tag 02LS,
+proper locally quasi-finite morphisms are finite.
+\url{https://stacks.math.columbia.edu/tag/02LS} (accessed 31 October 2026).
+\bibitem{stacks-finite-free} The Stacks Project, Section 29.49, Tag 02K9,
+finite locally free morphisms and locally constant rank.
+\url{https://stacks.math.columbia.edu/tag/02K9} (accessed 31 October 2026).
+\bibitem{stacks-qf} The Stacks Project, Lemma 29.57.2, Tag 01TI,
+openness of the quasi-finite locus.
+\url{https://stacks.math.columbia.edu/tag/01TI} (accessed 31 October 2026).
+\bibitem{stacks-square} The Stacks Project, Lemma 49.10.1, Tag 0BWE,
+quasi-finite localized square presentations and flatness.
+\url{https://stacks.math.columbia.edu/tag/0BWE} (accessed 31 October 2026).
 \bibitem{qlc-data} [dataset] M. Torsheim,
 \emph{Exact code and data for a marked path--triangle quantum
-Levi--Civita classification}, GitHub, article revision 0.13 and
-computational supplement revision 2.3 (2026).
-Version: commit \texttt{1cefff4}.
-\url{https://github.com/Torsheim/quantum-gravity-qlc/tree/1cefff4a809dae7626169fad6f469b97babf8a95}
-(accessed 31 October 2026).
+Levi--Civita classification}, version 0.13 (article revision 0.13;
+computational supplement revision 2.3), Zenodo (2026).
+\url{https://doi.org/10.5281/zenodo.23825034}.
 \end{thebibliography}
 \end{document}
