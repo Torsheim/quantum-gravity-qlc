@@ -1,0 +1,18 @@
+PASS triangle balance over Q: both signs, two coordinate systems
+PASS direct fixed-fibre exhaustion: all six normalized minors
+PASS seven squarefree multiplication characteristic polynomials of degree 512
+PASS positive trace crossing and distinct squared traces at the same scale
+PASS symbolic path trace calculation
+PASS companion file manifest: 167 entries
+PASS frozen archive: original bytes and all 323 manifest entries
+PASS original counting-source consistency
+PASS retained 2.5 counting replay receipt: 20 normal jobs, 20 optimized jobs, 28 matching outputs
+PASS 2.6 and 2.8 full audit records: 20+20 jobs per run, identical mathematical outputs
+PASS 512 simple, localized modular points at p=101
+PASS fresh curvature certificate: square-free polynomial, degree 512
+PASS independent determinant: 44 modulo 101, rank 512
+PASS block and vertex wave calculations: both power matrices agree, determinants 13 and 13
+PASS one-vertex responses: both routes, 16 vertices, determinants 31 and 19, both witnesses
+PASS temporal eigenvalue and full trace: inverse identities on all eleven components
+PASS independent Ricci contractions: both power matrices agree, determinants 84 and 17
+PASS worked real connection: fixed field, temporal mode, full trace and Ricci scalars

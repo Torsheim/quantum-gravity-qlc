@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "schema": "qlc-complete-synchronized-replay-1",
+  "source_consistency": "PASS",
+  "source_manifest_sha256": "2f91edd30ff3ac4f95dcbbd44227a259d55218ad18df4bb5f250603ae8a36d25",
+  "fresh_normal_jobs": 20,
+  "fresh_optimized_jobs": 20,
+  "equal_mathematical_result_pairs": 28,
+  "counting_result_sha256": "d64a362d820723056bba3334a1dafe34bdd77fbf374fa11df2e84b29e2f29ae7",
+  "worked_example_result_sha256": "c532560382370034dbccab7b300383a7af2112f85e5ce1a864937c4c37d918d8",
+  "worked_example_freshly_replayed": true,
+  "all_sources_unchanged": true,
+  "elapsed_seconds": 310.455
+}
