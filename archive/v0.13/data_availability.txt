@@ -1,0 +1,16 @@
+The exact coefficient data, verification programs, certificates and execution
+records supporting the reported counts are archived in Zenodo, version 0.13
+(article revision 0.13; computational supplement revision 2.3), at the
+version-specific DOI https://doi.org/10.5281/zenodo.23825034.
+
+The archive includes the complete editable sources frozen on 31 October 2026,
+pinned requirements and exact replay records; its entry point is reproduce.py.
+The coefficient data and arithmetic verification programs are unchanged.
+The current manuscript differs from the archived source only in data-citation
+metadata. The development repository remains available at
+https://github.com/Torsheim/quantum-gravity-qlc.
+
+Data reference: [dataset] M. Torsheim, Exact code and data for a marked
+path-triangle quantum Levi-Civita classification, version 0.13 (article
+revision 0.13; computational supplement revision 2.3), Zenodo (2026).
+https://doi.org/10.5281/zenodo.23825034.
