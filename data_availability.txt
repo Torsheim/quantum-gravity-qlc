@@ -1,16 +1,32 @@
-The exact coefficient data, verification programs, certificates and execution
-records supporting the reported counts are archived in Zenodo, version 0.13
-(article revision 0.13; computational supplement revision 2.3), at the
-version-specific DOI https://doi.org/10.5281/zenodo.23825034.
+Symmetry breaking and spectral determination for quantum Levi-Civita
+connections on the binary four-cube
+Marius Torsheim, manuscript dated 26 November 2026
 
-The archive includes the complete editable sources frozen on 31 October 2026,
-pinned requirements and exact replay records; its entry point is reproduce.py.
-The coefficient data and arithmetic verification programs are unchanged.
-The current manuscript differs from the archived source only in data-citation
-metadata. The development repository remains available at
-https://github.com/Torsheim/quantum-gravity-qlc.
+The article and its LaTeX source in manuscript/ are the named versions
+from the 26 November package. They are byte-identical to Manuscript.pdf
+and Manuscript.tex in that package. The full mathematical appendices are
+in the article.
 
-Data reference: [dataset] M. Torsheim, Exact code and data for a marked
-path-triangle quantum Levi-Civita classification, version 0.13 (article
-revision 0.13; computational supplement revision 2.3), Zenodo (2026).
-https://doi.org/10.5281/zenodo.23825034.
+The supplement/ directory contains the extracted contents of the original
+QLC_Computational_Supplement.zip. Its SHA-256 before extraction was
+44fb24cdd9167861deea7fe71a3178a15f3110783c57c4d8954631593737cc02.
+Its internal manifest is preserved. The individual programs in new_checks/
+and the recorded outputs in replay/ are available directly. The nested
+Computational_supplement.zip contains the earlier baseline 2.10, including
+the frozen anonymous counting release. The manuscript inside that baseline
+predates the revised paper. The driver extracts both layers automatically.
+
+The two notes dated 30 November and 7 December are later research drafts.
+Their sources, supporting data, checks and relationship to the dated
+packages are described in notes/README.md.
+
+The article 0.13 and supplement 2.3 deposited on 1 November 2026 have their
+own record at https://doi.org/10.5281/zenodo.23825034. The repository files
+from commit c0a7e5c23cb89306a1d162f473a3dcbfdeafcac7 covered by the earlier
+manifest, and that manifest itself, are retained in archive/v0.13/.
+The public Zenodo ZIP and the anonymous input used for the baseline have
+different byte hashes. Keep their respective manifests with each version.
+
+The repository manifest SHA256SUMS.txt lists every tracked file except
+itself. Run python -B verify.py --checksums-only to verify all three
+manifests. See README.md for the computational replay options.
