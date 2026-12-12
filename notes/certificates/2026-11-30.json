@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "sympy": "1.14.0",
+  "checks": [
+    "16 vertex row sums",
+    "translation conjugation and sign symmetry",
+    "four full Walsh action identities",
+    "four real even quartics",
+    "nonzero imaginary diagonal",
+    "reversed Omega D mutation rejected"
+  ],
+  "control_characteristic_polynomials": [
+    "b**4*x**2 - 86*b**4*x - 2*b**2*x**3 + 240*b**2*x**2 - 3816*b**2*x + x**4 - 154*x**3 + 5299*x**2 - 45058*x",
+    "27*b**6/4 + b**4*x**2 - 199*b**4*x/2 + 6483*b**4/4 - 2*b**2*x**3 + 1019*b**2*x**2/4 - 17499*b**2*x/2 + 85727*b**2 + x**4 - 154*x**3 + 7315*x**2 - 125986*x + 585264",
+    "275*b**6/36 + b**4*x**2 - 1823*b**4*x/18 + 69107*b**4/36 - 2*b**2*x**3 + 9203*b**2*x**2/36 - 168979*b**2*x/18 + 298577*b**2/3 + x**4 - 154*x**3 + 7675*x**2 - 143042*x + 843304",
+    "80*b**6/9 + b**4*x**2 - 934*b**4*x/9 + 18308*b**4/9 - 2*b**2*x**3 + 2312*b**2*x**2/9 - 86744*b**2*x/9 + 314380*b**2/3 + x**4 - 154*x**3 + 7803*x**2 - 149458*x + 957072"
+  ],
+  "scope": "Exact control family; not a QLC point or a finite-amplitude spectrum certificate"
+}

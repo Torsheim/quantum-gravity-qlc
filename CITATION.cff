@@ -1,13 +1,19 @@
 cff-version: 1.2.0
-message: "Please cite this version-specific Zenodo research package when using its code, data or certificates."
+message: "Cite the revised manuscript and specify the Git commit used for the calculations. The archived v0.13 package has its own citation file."
 type: software
-title: "Exact code and data for a marked path-triangle quantum Levi-Civita classification"
+title: "Quantum Levi-Civita connections on the binary four-cube"
 authors:
   - family-names: Torsheim
     given-names: Marius
-version: "0.13"
-date-released: 2026-11-01
-doi: 10.5281/zenodo.23825034
-url: "https://doi.org/10.5281/zenodo.23825034"
 repository-code: "https://github.com/Torsheim/quantum-gravity-qlc"
-abstract: "Exact computational research package for the marked path-triangle quantum Levi-Civita classification, article revision 0.13 and computational supplement revision 2.3. MIT covers original Python source and requirements.txt files; CC BY 4.0 covers original data, certificates and mathematical documentation, as specified in LICENSES.txt."
+abstract: "Exact checks of symmetry breaking at fixed metric, scalar wave traces, curvature and the homogeneous path–triangle sector. Separate research notes study the spectrum of one parity-breaking family."
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Torsheim
+      given-names: Marius
+  title: "Symmetry breaking and spectral determination for quantum Levi-Civita connections on the binary four-cube"
+  year: 2026
+  month: 11
+  notes: "Research manuscript dated 26 November 2026."
+  url: "https://github.com/Torsheim/quantum-gravity-qlc/blob/main/manuscript/QLC_Symmetry_Breaking.pdf"

@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ii}{\mathrm i}
+\title{An explicit spectral-reality interval for a parity-breaking hypercube QLC}
+\author{QRG bounded derivation checkpoint\\AI-assisted research draft; independent review pending}
+\date{7 December 2026, version 0.1}
+\pdfmapfile{+cm.map}\pdfmapfile{+cmextra.map}\pdfmapfile{+symbols.map}
+\begin{document}\maketitle
+\begin{abstract}
+The previous checkpoint proved spectral reality on an unspecified neighbourhood of a worked quantum Levi--Civita connection. We replace that neighbourhood by the explicit closed interval $|b|\le10^{-3}$. A uniform rational interval contraction encloses the homogeneous core of the parity deformation. A norm estimate relative to the weighted self-adjoint centre then preserves one eigenvalue in each of sixteen disjoint disks. Antilinear symmetry makes each root real. The spectrum has one zero and fifteen positive simple eigenvalues, with gap greater than $5.57422549$ in unit-scale normalization. This is a single-arc, conservative certificate, not a maximal-amplitude calculation or a classification of all real connections.
+\end{abstract}
+\section{Continuity and the next dependency}
+The newest QLC-named artifact recovered on 7 December is the 30 November parity-spectrum checkpoint \cite{parity}. Its frozen inputs contain the 26 November symmetry-breaking manuscript and the 23 November exact worked-spectrum certificate. We inspected these sources and replayed their package manifests and the base spectrum computation. The 26 November manuscript already constructs actual parity-breaking QLC arcs and proves trace separation; the 30 November note proves local spectral reality, but explicitly leaves the size of its neighbourhood open. The present single increment resolves that quantitative dependency for the worked centre. It does not repeat the arc construction, trace separation, exceptional-triangle analysis or the 512/204 counting results.
+
+The general tools are finite-dimensional spectral perturbation and the contraction principle, not new general theorems. Kato is background \cite{kato}; the required spectral argument is proved here. The interpretation of the reconstructed family as a star-preserving QLC uses the inherited reconstruction theorem. We isolate that dependency rather than infer it from small residuals.
+
+\section{Model and exact reconstruction}
+Let $G=(\mathbb Z_2)^4$, with vertices $(t,y_1,y_2,y_3)$, and let $R_i$ flip bit $i$, with $i=0$ temporal. The function space has complex dimension 16. Set $\delta_i=R_i-I$, $\omega(t,y)=(-1)^{t+y_1+y_2+y_3}$ and let $\Omega$ multiply by $\omega$. Fix
+\begin{equation}\label{h}
+ q=(4/3,12/11,3/4),\qquad h_0(t)=1,\quad h_i(0)=-1,\quad h_i(1)=-q_i.
+\end{equation}
+Use $e^if=(R_if)e^i$, $df=\sum_i\delta_i(f)e^i$, $\nabla e^i=\sum_{jk}C^i{}_{jk}e^j\otimes e^k$ and $(e^j,e^k)=\delta_{jk}/h_j$. Left Leibniz and $\delta_i^2=-2\delta_i$ yield
+\begin{equation}\label{scalar}
+ L=\Box_\nabla=\sum_i\left(\sum_j C^i{}_{jj}/h_j-2/h_i\right)\delta_i.
+\end{equation}
+On the inherited arc the real homogeneous core has parameter $c=1-b^2$; its coefficients acquire only the addition $\ii b\omega$ to each $C^i{}_{ii}$. Consequently
+\begin{equation}\label{L}
+ L(b)=L_0(c)+\ii b\Omega D,\quad L_0(c)=\sum_i a_i(t;c)\delta_i,
+ \quad D=\sum_i h_i(t)^{-1}\delta_i.
+\end{equation}
+The order is $\Omega D$, and $L(b)\mathbf1=0$.
+
+Here is the rational reconstruction used in this certificate. For $w=(u_1,u_2,u_3,m)$ set
+\begin{align}
+ z_i&=1-(u_i-1)^2/q_i,& x_{0i}&=z_i/u_i,&y_{0i}&=u_i,\\
+ y_{1i}&=1+(u_i-1)/q_i,& x_{1i}&=z_i/y_{1i}.
+\end{align}
+For $x,y$ define $A_{ij}=x_i y_j+x_j y_i$. On the path use edges $12,23$ and flow $f=0$. On the triangle also use $13$, with signs $s_{12}=s_{23}=1$, $s_{13}=-1$, and set
+\begin{equation}\label{complete}
+ M_{ij}=(2x_jy_i+s_{ij}f)/A_{ij},\quad M_{ji}=2-M_{ij},\quad
+ M_{ii}=-m-\sum_{j\ne i}M_{ij}y_j/y_i.
+\end{equation}
+The missing path entries are zero. Write $M_0$ for the path. For the triangle let $T(f)=m+\operatorname{tr}M(f)$ and choose $f=-T(0)/(T(1)-T(0))$; write the result $M_1$. The four core equations are
+\begin{equation}\label{F}
+ F(w,c)=\left(m^2+\sum_i z_i-c,\ m+\operatorname{tr}M_0,
+ \operatorname{tr}(M_0^2)-m^2-2c,\operatorname{tr}(M_1^2)-m^2-2c\right)=0.
+\end{equation}
+On the regular chart the inherited theorem reconstructs the QLC from these equations, after the imaginary diagonal addition. The scalar coefficients follow directly from the columns of $P_t=\left(\begin{smallmatrix}m&x_t^T\\y_t&M_t\end{smallmatrix}\right)$:
+\begin{equation}\label{a}
+ a_0(t)=m+\sum_i y_{ti}-1,\qquad
+ a_i(t)=\frac{x_{ti}+\sum_j(M_t)_{ji}-1}{h_i(t)}\quad(i>0).
+\end{equation}
+In particular these are column sums, not row sums or the opposite reconstructed $x_t$.
+
+For specificity, the 23 regularity factors checked are $d_i$, $q_i-d_i$, $q_i-d_i^2$ for $i=1,2,3$, where $d_i=u_i/y_{1i}$; $\sum z_i$, $A_{12}$ and $A_{23}$ on the path; the triangle factor
+$E=\sum_{i=1}^3x_{1i}^2(y_{1,i+1}^2-y_{1,i-1}^2)$ with cyclic indices; and the ten directed active off-diagonal entries of $M_0,M_1$. All denominators arising in evaluation are separately required to exclude zero.
+
+\section{Uniform contraction at a fixed rational centre}
+All terminating decimals in this paper denote exact rationals. Let
+\begin{align}
+ p&=(-0.4187284043,-0.4102925777,-0.4005416805,-1.9869902124),\\
+ Q&=\{w:\|w-p\|_\infty\le r\},\quad r=4\cdot10^{-6},\quad c\in[1-10^{-6},1],\\
+ K&=\begin{pmatrix}
+ .028165&-.109540&-.025511&.021713\\
+ .207815&-.364918&.053518&-.019456\\
+ .378240&-.589471&-.171479&-.065688\\
+ .254129&-.850078&-.139998&-.062765
+ \end{pmatrix}.
+\end{align}
+The directed-grid audit evaluates \eqref{F} and its Jacobian using interval automatic differentiation, obtaining the outward bounds
+\begin{align}\label{contraction}
+ \sup_c\|KF(p,c)\|_\infty&\le0.000000474349,\\
+ \sup_{Q,c}\|I-KF_w(w,c)\|_\infty&\le0.12589843,\\
+ \sup_c\|KF(p,c)\|_\infty+r\sup_{Q,c}\|I-KF_w\|_\infty&\le0.000000977943<r.
+\end{align}
+The last number is computed before rounding the two earlier displayed bounds. Every one of the 23 factors has absolute value greater than $0.1$ throughout $Q$.
+
+\begin{proposition}\label{branch}
+For every $c\in[1-10^{-6},1]$, there is exactly one root of \eqref{F} in $Q$. It depends real analytically on $c$ and is the continuation of the previously certified worked root.
+\end{proposition}
+\begin{proof}
+The map $w\mapsto w-KF(w,c)$ maps the closed convex box strictly into itself by \eqref{contraction} and has Lipschitz constant less than one, uniformly in $c$. Completeness and the contraction principle give a unique fixed point. Since $\|I-KF_w\|<1$, the square matrix $KF_w$ is invertible by its Neumann series; thus both $K$ and $F_w$ are invertible. A fixed point is therefore a root, and any root is a fixed point. The analytic implicit function theorem gives local analytic dependence; uniqueness glues these neighbourhoods, including neighbourhoods of the interval endpoints. The archived exact enclosures for $(u_1,u_2,u_3,m)$ at $c=1$ lie strictly in $Q$, as explicitly checked by the audit. Hence the root at $c=1$ is that same centre and the resulting family is its continuation. Regularity and the inherited reconstruction theorem identify the QLC arc.
+\end{proof}
+This is a new one-box certificate for a smaller amplitude interval. It does not rerun or extend the predecessor's 4096-slab continuation to $b=0.1$.
+
+\section{A quantitative separation lemma}
+\begin{lemma}\label{disks}
+Let $A$ be Hermitian with simple real eigenvalues $\lambda_j$, separated by more than $2d$. If $\|E\|_2<d$, then each disk $|z-\lambda_j|<d$ contains exactly one eigenvalue of $A+E$, counted with algebraic multiplicity. If $A+E$ has conjugation-invariant spectrum, every eigenvalue is real and simple.
+\end{lemma}
+\begin{proof}
+On the boundary of any disk, the distance to the whole spectrum of $A$ is at least $d$, so $\|(zI-A)^{-1}\|_2\le d^{-1}$ by unitary diagonalization. For $s\in[0,1]$ the factorization
+\[
+ zI-A-sE=(zI-A)\{I-s(zI-A)^{-1}E\}
+\]
+is invertible by the Neumann series. The characteristic polynomial therefore has no zero on the contour throughout this homotopy. Its zero count inside, given by the argument principle, stays one. The disks account for all roots. Conjugation preserves each disk since its centre is real, so a nonreal root would bring its distinct conjugate into the same disk, a contradiction. Multiplicity one also gives simplicity.
+\end{proof}
+This lemma does not require that $A+E$ be normal. Conjugation symmetry by itself does not ensure reality; separation is essential.
+
+\section{Exact norm certificate and the explicit interval}
+At $b=0$, let $W_0$ have slice weights $1,\rho$, with
+\[
+ \rho=a_0(0;1)/a_0(1;1)\in[1.00127262,1.00127263].
+\]
+The old exact audit proves $A=W_0^{1/2}L(0)W_0^{-1/2}$ real symmetric. It replays sixteen disjoint rational eigenvalue enclosures. The smallest separation between adjacent enclosures is $0.54811548>1/2$; the smallest positive eigenvalue lies in $[5.82422549,5.82422550]$. These are interval results, not numerical diagonalization.
+
+Both $w(c)$ and $w(1)$ lie in $Q$. If $I_{ti}$ encloses \eqref{a} on $Q$, then
+$|a_i(t;c)-a_i(t;1)|\le\operatorname{width}I_{ti}$. The new audit gives these upper bounds:
+\begin{center}\begin{tabular}{crrrr}\toprule
+$t$ & $i=0$ & $i=1$ & $i=2$ & $i=3$\\\midrule
+0 & .00003200 & .00044359 & .00082388 & .00051143\\
+1 & .00003201 & .01305679 & .00654154 & .00314308\\\bottomrule
+\end{tabular}\end{center}
+Each row of a difference operator has one diagonal entry and four edge entries. The triangle inequality, including the imaginary term, gives
+\begin{equation}\label{row}
+ \|L(b)-L(0)\|_\infty\le
+ \max_t\left(2\sum_i\operatorname{width}I_{ti}
+       +2|b|\sum_i|h_i(t)^{-1}|\right)\le0.0535468.
+\end{equation}
+For a $16\times16$ matrix, $\|E\|_2\le\|E\|_F\le4\|E\|_\infty$: the Euclidean norm of each row is at most its absolute row sum. Moreover
+$\|W_0^{1/2}\|_2\|W_0^{-1/2}\|_2=\sqrt\rho<1.01$.
+Using the unrounded interval widths, the audit obtains
+\begin{equation}\label{norm}
+ \|W_0^{1/2}(L(b)-L(0))W_0^{-1/2}\|_2
+ \le0.21632905<1/4\qquad(|b|\le10^{-3}).
+\end{equation}
+The slightly coarser rounded numbers in \eqref{row} also suffice for the strict $1/4$ test.
+
+\begin{theorem}[Explicit real-spectrum interval]
+For the reconstructed worked QLC at \eqref{h}, every real $|b|\le10^{-3}$ has sixteen simple real eigenvalues. Exactly one is zero and the other fifteen are positive. Each eigenvalue stays within $1/4$ of its corresponding eigenvalue at zero, and
+\begin{equation}
+ \lambda_{\rm gap}(b)>5.57422549.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Proposition~\ref{branch} supplies the arc throughout the specified closed interval. Apply Lemma~\ref{disks} with $d=1/4$ using \eqref{norm} and the replayed separation bound. For any spatial flip $T=R_1$, homogeneity gives $TL_0T=L_0$, $TDT=D$ and $T\Omega T=-\Omega$. Thus $TL(b)T=\overline{L(b)}$, proving conjugation invariance of the spectrum. The lemma yields simplicity and reality. Every nonzero-centred disk lies strictly above $5.82422549-1/4$. The exact identity $L(b)\mathbf1=0$ supplies the unique root in the zero-centred disk. Similarity does not change eigenvalues, so all conclusions apply to $L(b)$ itself.
+\end{proof}
+By simple-root analyticity and $TL(b)T=L(-b)$, the eigenbranches are even analytic on a neighbourhood of this interval. As in the preceding checkpoint, their projectors $P_j$ give a positive Hermitian symmetrizer $H=\sum_jP_j^*W_0P_j$. This does not imply a positive diagonal vertex measure: at $t=0$, $\operatorname{Im}L_{vv}=2b\omega(v)\ne0$ for $b\ne0$, whereas diagonal positive self-adjointness would force real diagonal entries.
+
+\section{Evidence, reproducibility and limits}
+The contraction, coefficient widths and norm inequalities are exact computation using rational endpoints and directed rounding on the $10^{-32}$ grid. Addition is exact on the grid; products are rounded down/up after scaling, and division multiplies by an enclosing reciprocal interval only after excluding zero. Derivatives are propagated by the product and quotient rules. The archived base audit uses rational arithmetic and integer square roots. No floating-point eigenvalues are used in the proof.
+
+The analytic steps are proved above. QLC identification and the frozen polynomial/circuit reconstruction remain inherited. Successful checks are not independent peer review. The scripts replay both predecessor manifests, the base spectrum audit, initial-root inclusion, regularity and the new inequalities. Vendor interval code is unchanged and uses assertions; the new driver explicitly rejects Python optimization mode. The supplied tests verify this rejection and elementary interval inclusion, and a threshold mutation is rejected. The full global counting campaign and every old QLC proof are not rerun.
+
+Coordinates, $b$ and connection coefficients are dimensionless. Assigning $h_i$ length-squared units gives $L$ and all spectral radii inverse-length-squared units. A common metric scaling by $\ell^2$ scales both sides of the spectral bounds by $\ell^{-2}$ and leaves the dimensionless amplitude interval unchanged at fixed coefficients. The perturbation vanishes at $b=0$; using a common box gives a conservative norm bound that need not tend to zero, which is harmless for this uniform certificate.
+
+No maximal interval, collision threshold, spectrum at $b=0.1$, all-centre census, continuum limit, or physical causal dynamics is established. No heuristic or conjecture is used as proof. The next optional improvement is tighter coefficient enclosures or blockwise resolvents to enlarge the certified interval; it is not required for the completed result. No universal novelty is claimed for the contraction or spectral lemma. Kato's publisher record was checked; full subscription text and exhaustive priority search are not independently verified.
+\bibliographystyle{plain}\bibliography{references}
+\end{document}

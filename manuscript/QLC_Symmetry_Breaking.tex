@@ -1,0 +1,3653 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{booktabs,longtable,tabularx,array,enumitem}
+\usepackage[hypcap=false]{caption}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\articleauthor}{Marius Torsheim}
+\hypersetup{pdftitle={Symmetry breaking and spectral determination for quantum Levi-Civita connections on the binary four-cube},pdfauthor={\articleauthor}}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}\lhead{Symmetry breaking and spectral determination}
+\rhead{Connections on the binary four-cube}\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Spec}{\operatorname{Spec}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathrm I}\newcommand{\F}{\mathbb F}
+\newcommand{\Ab}{\overline A}\newcommand{\Bb}{\overline B}
+\newcommand{\Orb}{\mathcal O}\newcommand{\length}{\operatorname{length}}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+
+\newcommand{\Scal}{\operatorname{Scal}}
+\title{Symmetry breaking and spectral determination for quantum Levi--Civita connections on the binary four-cube}
+\author{\articleauthor}
+\date{}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Symmetry breaking and spectral determination for quantum Levi--Civita connections on the binary four-cube\par}
+\vspace{7pt}{\large\articleauthor\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+A single Lorentz-signature metric on the binary four-cube admits a continuum of pairwise spectrally distinct star-preserving quantum Levi--Civita connections. Each of $204$ connections isolated within the homogeneous fibre lies on an explicit real analytic family. An odd spatial translation exchanges the two signs of the deformation parameter $b$. At unit scales the ordinary scalar-wave trace distinguishes the $204$ families and determines $b^2$ locally on their union. In the full fixed-metric connection scheme, every local departure from homogeneity at a counted point has spatially constant real parts and imaginary parts proportional, on each slice, to the total spatial parity character. At unit scales the local dimension at each centre lies between one and seven.
+The homogeneous centres belong to a reduced $512$-point complexified fibre on a regular path--triangle support. Over the three-dimensional metric-ratio base the triangle block splits into eigenspaces of ranks $2+2$ away from an exceptional locus whose closure has dimension one. Both unbalanced signatures occur on certified arcs of positive metrics. Transport of the regularity conditions to all six mixed supports gives generic degree $3072$ for their union. Exact elimination, modular linear algebra and rational interval certificates accompany the proofs.
+\end{abstract}
+\noindent\textbf{Keywords:} quantum Levi--Civita connections, geometric wave operator,
+finite differential calculus, scalar curvature, inverse spectral problem, rigidity.
+
+\section{Introduction}
+Fix the differential calculus and a metric on the sixteen vertices of the binary four-cube. Can a quantum Levi--Civita connection vary continuously at that metric? If it can, does the wave operator on scalar functions detect the variation? Both answers are affirmative at the metric constructed here. Its spatially homogeneous sector supplies $204$ isolated real connections with distinct wave traces. Each sits on an analytic family of spatially varying, star-preserving connections. On the union of sufficiently short arcs, the ordinary trace of the sixteen-dimensional wave operator determines the connection up to fixed-metric isomorphism. On one validated branch the trace attains every value in $[272.610,272.679]$ (Corollary~\ref{cor:wave-continuum}).
+
+The deformation has a simple spatial form. Let $\omega(t,y)=(-1)^{t+y_1+y_2+y_3}$, which changes sign across every edge. In the invariant coordinate coframe add $\mathrm i b\omega$ to each coefficient $U_i=C^i{}_{ii}$. The perturbation leaves a quadratic defect. It is cancelled exactly by allowing the real homogeneous block to satisfy $P_t^2=(1-b^2)I$ and solving for the other coefficients at the same metric. The original involution is recovered at $b=0$. The construction and the verification in the unreduced connection equations are given in Theorem~\ref{rigidity:curves}. For a star-preserving connection its numerical coefficients in this coframe may be complex. Each sufficiently small real value of $b$ gives an actual connection satisfying the antilinear star equation.
+
+An odd spatial translation takes $b$ to $-b$. The wave trace $\tau=\tr\Box_\nabla$ is analytic in $b^2$. At the reference metric, two exact calculations show that its derivative with respect to $b^2$ is nonzero at every centre (Theorem~\ref{rev:arcslope}). Combined with the distinct initial traces this is a local inverse spectral result. For a general nearby connection Theorem~\ref{rigidity:parity} gives a symmetry restriction on every coefficient. Exhaustion of the local germ by the explicitly integrated curves remains open.
+
+The homogeneous centres come from the coordinate algebra $C$ of a regular marked support. At the reference metric this algebra has dimension $512$ and satisfies
+\[
+ C=\mathbb Q[\tau],\qquad
+ \det(zI-\Box_\nabla)=z^{16}-\tau z^{15}+\cdots.
+\]
+Among its geometric points exactly $204$ are real. The count fixes the metric and spatial homogeneity, as well as the support and the regular open. The eigenspace balance used to compute the count is forced at the reference ratios. Over variable ratios the closure of the exceptional image has codimension two (Theorem~\ref{thm:generic-balance}, Proposition~\ref{prop:exceptional-arc} and Corollary~\ref{cor:opposite-exception}). Both $3+1$ and $1+3$ occur for positive metrics. The spectrum of the mixed spatial tensor blocks detects the coupling graph. The union of the six transported regular supports has generic degree $3072$ (Corollary~\ref{cor:six-regular-supports}).
+
+Within the marked sector a second way to recover a connection uses a fixed input and a fixed
+vertex. Write $(t,y)$ for a vertex and prescribe $f_*(t,y)=t$. For
+either time slice, the number $(\Box_\nabla f_*)(t,y)$ already
+distinguishes all $512$ geometric points
+(Corollary~\ref{wave:onevertex}). This single-vertex distinction persists
+for arbitrary positive metric scales at the same ratios
+(Corollary~\ref{wave:scales}). Its independence of $y$ follows from
+spatial homogeneity. The difference of the two slice responses is the
+nonzero eigenvalue on spatially homogeneous fields. The distinction
+between observing a field at a named vertex and measuring a spectral
+invariant matters even in the smallest examples.
+
+\subsection{Local response and spectrum on a rectangle}
+In Majid's Lorentzian square, fix rectangle metric parameters $a,b>0$.
+Specializing his generic connection gives a circle of phases $|q|=1$
+inside the rectangle's four-parameter family
+\cite[Sections~2.3 and~3.2]{orig-square}.
+Write $\phi(i,j)=(-1)^i$ and $\psi(i,j)=(-1)^j$. Then
+\[
+ \Delta_q\psi
+ =\frac{q+q^{-1}+2}{b}\psi+\frac{q-q^{-1}}{b}\phi,\qquad
+ q=\frac b2(\Delta_q\psi)(0,0)-1 .
+\]
+Thus a fixed field and a named vertex recover the phase, with a
+generally complex response. The ordinary trace is
+\[
+ \tr\Delta_q=2(a^{-1}+b^{-1})(q+q^{-1})+4(b^{-1}-a^{-1}).
+\]
+It determines the unordered pair $\{q,q^{-1}\}$. Translation of the
+first bit preserves the metric and sends the coefficient function
+$Q=(q,q^{-1},q^{-1},q)$ to $Q^{-1}$ in vertex order $00,01,10,11$.
+Since the specialized connection has $P=-Q^{-1}$ in Majid's notation,
+the same translation carries the connection at $q$ to that at $q^{-1}$.
+The trace therefore distinguishes isomorphism classes within this circle.
+At the two phases with real coefficients, $q=1$ and $q=-1$, its values
+are $8/b$ and $-8/a$, respectively.
+
+On the discrete interval of Argota-Quiroz and Majid, the endpoint
+indicator $\delta_1$ gives $(\Box\delta_1)(1)=(1+s)/h_1$ for the two
+real choices $s=\pm1$ and $\epsilon=1$ \cite[Section~5.2]{orig-interval}.
+For the metric $g_{F.1}$ of Majid and Pacho\l{}, the coordinate algebra
+is $\mathbb F_8$ and the scalar field is $\mathbb F_2$. The twelve
+connections give three distinct scalar Laplacians, four connections
+per operator. Their traces take the two available values, $0$ and $1$
+\cite[Section~4]{orig-digital}. At the four-cube reference metric,
+the geometrically defined wave trace separates the entire marked fibre,
+as does the elimination coordinate $u_3$ (Theorem~\ref{wave:main}
+and Corollary~\ref{centre:primitive}).
+
+On the square the integrated Einstein--Hilbert action in the generic
+metric family is independent of its connection phase
+\cite[Eq.~(2.17) in the accepted manuscript]{orig-square}.
+The single-plaquette scalar-curvature fluctuations of Blitz and Majid
+\cite{blitz-majid} concern an average over metrics.
+Here a fixed metric admits $204$ distinct real scalar-curvature values at
+each vertex for the specified lift (Corollary~\ref{ricci:scalar}).
+All comparisons in this paper use individual connections and require no
+probability measure on the fibre.
+
+I use the bimodule calculus of
+\cite{beggs-majid-star,majid-graphs,orig-book} and the Cayley component
+equations underlying \cite{orig-emergence,orig-polygon,orig-graphs24}.
+The calculus affects both torsion and curvature: the basic two-form has
+nonzero translation degree on a bit-flip square and zero degree on a
+cyclic four-gon. Higher-dimensional formulas in which forward and backward
+generators differ \cite[Section~5.2]{orig-vh25} have other translation
+blocks. In the uniqueness comparison of \cite[Theorem~5.14]{orig-mr25}
+the tensor Leibniz map is fixed. In the calculus used here it varies with the
+connection. Appendix~\ref{aw:appendix} computes the difference from the
+inverse-metric compatibility condition in \cite[Theorem~5.7]{orig-aw25}
+at the same metric.
+
+\section{The fixed-metric sector}\label{sector:overview}
+Write a vertex as $(t,y)\in(\mathbb Z/2)\times(\mathbb Z/2)^3$.
+Let $R_i$ flip the $i$th bit, with $i=0$ the temporal direction. The
+algebra consists of all vertex functions. The invariant forms obey
+$e^i f=R_i(f)e^i$, $\mathrm d e^i=0$ and the Grassmann wedge relations.
+The metric is
+\[
+ g=\sum_{i=0}^3 h_i(t)e^i\otimes e^i,\qquad
+ h_0=\nu,\quad h_i(0)=-\lambda_i,\quad h_i(1)=-q_i\lambda_i
+ \quad (1\leq i\leq3).
+\]
+The ratio parameters satisfy $q_i\ne0,1$ and all four scales are units.
+Set $A_i(t)=-h_i(t)$ for $i>0$. The reference metric has
+$\nu=\lambda_1=\lambda_2=\lambda_3=1$ and
+$q=q^0=(4/3,12/11,3/4)$. It has Lorentz signature.
+
+Write $\nabla e^i=\sum_{a,b}C^i{}_{ab}e^a\otimes e^b$. A quantum
+Levi--Civita (QLC) connection is a torsion-free, metric-compatible,
+star-preserving bimodule connection (Appendix~\ref{geometry:model}).
+Put $U_i=C^i{}_{ii}$ and $v_{ij}=C^i{}_{ij}$ for $i\ne j$.
+At $t=0$ the pairs
+$12,23$ form a path through all three spatial directions and
+$v_{13}=v_{31}=0$. This path is minimally connected on the three
+spatial directions. At $t=1$ the $13$ pair closes the triangle, adding
+one independent cycle to the coupling graph. Both graphs record couplings
+of spatial directions in a single sixteen-vertex calculus. Both orientations of each active
+edge are units. The regular open also inverts the temporal and
+block-completion factors in \eqref{geometry:intrinsicopen}, including
+the time--space pairing $S_0$ and the triangle-completion factor $E_1$.
+Table~\ref{tab:intrinsic-units} lists all 23 factors.
+
+Set $u_i=Y_{0,i}$, where $Y_{t,i}=v_{i0}(t)$, and
+$X_{t,i}=v_{0i}(1-t)$. The spatial block $M_t$ has entries $U_i(t)-1$
+on the diagonal and $v_{ij}(t)$ elsewhere. Both slices share
+$m=U_0(t)-1$ and have an involution
+$P_t=\left(\begin{smallmatrix}m&X_t^{\mathsf T}\\Y_t&M_t\end{smallmatrix}\right)$
+on four components. On the path the QLC equations force zero trace
+(Lemma~\ref{geometry:pathtrace}). The balanced subfamily is defined by $\tr P_1=0$ on the triangle. It agrees with the untraced family away from an exceptional algebraic locus of dimension one (Theorem~\ref{thm:generic-balance}). At $q^0$ the other equations also force this equality on the same regular open
+(Proposition~\ref{geometry:triangletrace}). Each involution then has two
+eigenspaces of dimension two. The path eigenvector equations determine
+all five spatial unknowns. On the triangle the trace supplies the sixth
+linear equation for reconstructing the spatial block.
+
+\begin{theorem}[Degree and real connections]\label{main:count}
+Fix all four scales to one in the marked sector of Appendix~\ref{geometry:model}.
+Over a nonempty open of the metric-ratio base the complexified family is
+finite \'etale of rank $512$. At $q^0=(4/3,12/11,3/4)$ its entire fibre
+consists of $512$ distinct reduced points. Exactly $204$ are real and
+reconstruct the star-preserving connections in this sector at this metric.
+On a dense open of the ratio base, and separately at $q^0$, the same fibres are obtained from the QLC equations by specifying
+only the marked supports and the intrinsic regular open within the spatially
+homogeneous ansatz, without prescribing either slice trace.
+\end{theorem}
+
+The temporal coefficients $v_{0i}(t)$ are units for all three spatial
+directions, excluding an ordinary product across a nontrivial coordinate
+partition. The connection cannot descend to a coordinate time--space
+square because the covariant derivative of a discarded spatial form has a
+nonzero $e^0\otimes e^0$ component after projection
+(Appendix~\ref{geometry:motivation}).
+
+A complex point solves the complexification of the real coefficient
+equations. The real points are the star-preserving QLCs under the
+reconstruction in Appendix~\ref{geometry:model}.
+
+Appendices~\ref{geometry:model}--\ref{centre:section} give the
+reconstruction, the proof of generic degree, the length bound at finite
+fibres and the exact real count. The next section uses the resulting fixed-metric
+algebra to compare the scalar operators.
+
+\section{Scalar waves distinguish the connections}\label{wave:section}
+
+The geometric wave operator on vertex functions is
+\(\Box_\nabla=(\, ,\,)\circ\nabla\circ\mathrm d\), the scalar Laplacian
+used on the Lorentzian square in \cite{orig-square}. It requires only
+the calculus, the metric pairing and the connection. An isomorphism
+preserving these structures intertwines the operators on functions.
+Their characteristic polynomials therefore give a comparison that
+does not require matching individual coframe components.
+
+Put \(\delta_i=R_i-1\). Applying the left connection to
+\(\mathrm df=\sum_i(\delta_i f)e^i\) gives the sum of
+\(\sum_{j,i}(\delta_j\delta_i f)e^j\otimes e^i\) and
+\(\sum_i(\delta_i f)\nabla e^i\). The inverse metric evaluates to
+\((e^j,e^k)=\delta_{jk}/h_j\) since \(R_jh_j=h_j\).
+The identity \(\delta_i^2=-2\delta_i\) now gives
+\begin{equation}\label{wave:coeff}
+ \Box_\nabla f=\sum_{i=0}^3 b_i(t)\,\delta_i f,\qquad
+ b_i(t)=\sum_{j=0}^3\frac{C^i{}_{jj}(t)}{h_j(t)}-\frac{2}{h_i(t)}.
+\end{equation}
+Each \(b_i(t)\) multiplies the difference at the evaluating vertex.
+In terms of the two reconstructed spatial blocks \(M_t\) and the
+vectors \(X_t,Y_t\) of \eqref{geometry:XY}, this reads
+\begin{align}
+ b_0(t)&=\frac{m-1+\sum_{k=1}^3Y_{t,k}}{\nu},&
+ b_i(t)&=\frac{1-X_{t,i}-\sum_{k=1}^3(M_t)_{ki}}{A_i(t)}
+       \quad(1\leq i\leq3).\label{wave:drift}
+\end{align}
+Indeed \(U_0=1+m\), \(U_i=1+(M_t)_{ii}\), and
+\eqref{geometry:wreconstruction} yields
+\(w_{0i}=-A_iY_{t,i}/\nu\), \(w_{i0}=-\nu X_{t,i}/A_i\) and
+\(w_{ij}=A_j(M_t)_{ji}/A_i\) for distinct spatial indices.
+
+For a spatial character \(\chi_S(y)=(-1)^{\sum_{i\in S}y_i}\),
+\(S\subseteq\{1,2,3\}\), the space of functions
+\(f(t,y)=a_t\chi_S(y)\) is invariant. On the column \((a_0,a_1)^{\mathsf T}\)
+the block is
+\[
+ \begin{pmatrix}
+ -b_0(0)-2\sum_{i\in S} b_i(0) & b_0(0)\\
+ b_0(1) & -b_0(1)-2\sum_{i\in S} b_i(1)
+ \end{pmatrix}.
+\]
+These eight blocks exhaust all sixteen vertex functions. For
+\(S=\varnothing\), the constant function has eigenvalue zero. The other
+root of the block characteristic polynomial is
+\begin{equation}\label{wave:eta}
+ \eta=-b_0(0)-b_0(1)
+ =\frac{2-2m-\sum_{i=1}^3\bigl(u_i+(q_i+u_i-1)/q_i\bigr)}{\nu}.
+\end{equation}
+In fact any spatially homogeneous field obeys
+\[
+  (\Box_\nabla f)(1)-(\Box_\nabla f)(0)=\eta\,\bigl(f(1)-f(0)\bigr).
+\]
+In particular, prescribe the same field \(f_*(t,y)=t\) for every connection
+and write \(\rho_t=(\Box_\nabla f_*)(t,y)\). Spatial homogeneity makes
+each value independent of \(y\), and the block formula gives
+\begin{equation}\label{wave:endpoints}
+ \rho_0=b_0(0),\qquad \rho_1=-b_0(1),\qquad \eta=\rho_1-\rho_0 .
+\end{equation}
+This evaluates \(\eta\) without having to choose a right eigenvector
+for each connection.
+
+On the full function space each \(R_i\) has zero diagonal in the vertex
+basis, giving the ordinary matrix trace
+\begin{equation}\label{wave:trace}
+ \tau=\tr(\Box_\nabla)=-8\sum_{t=0}^1\sum_{i=0}^3 b_i(t).
+\end{equation}
+Thus \(\tau/16\) is the first spectral moment, counted with algebraic
+multiplicity.
+
+\begin{theorem}[Spectral separation]\label{wave:main}
+At \(q^0=(4/3,12/11,3/4)\) with unit scales, the ordinary trace \(\tau\)
+and the temporal eigenvalue \(\eta\) each generate the rational coordinate algebra of the entire localized fibre.
+Consequently the \(512\) complex points have pairwise distinct scalar-wave
+characteristic polynomials. The \(204\) real connections represent distinct
+classes under metric-preserving calculus isomorphisms intertwining the
+connections. The full calculus at this metric therefore admits at least
+\(204\) isomorphism classes of real QLCs.
+\end{theorem}
+
+\begin{proof}
+In the eleven algebras \(T_\ell=\mathbb F_{101}[Z]/(h_\ell)\) of
+\eqref{centre:degrees}--\eqref{centre:smooth}, reconstruct the two blocks
+and evaluate \eqref{wave:drift}--\eqref{wave:trace}. All reconstruction
+denominators are units by \eqref{centre:23}. For either scalar \(v\) form
+the \(512\)-column matrix whose column \(j+1\) is the coordinate vector
+of \((v_\ell^j)_\ell\), \(0\leq j<512\), with components in archive order
+and powers of \(Z\) ascending within each component. The respective
+determinants for \(\eta,\tau\) are both \(13\bmod 101\).
+For the first two degree-one components, of \(Z\)-values \(53,34\), the
+pairs \((\eta,\tau)\) are \((35,99),(56,27)\), respectively. The
+supplement gives the arithmetic and receipts for the block reconstruction
+and an independent evaluation on vertex delta functions.
+
+Invertibility of the power matrix gives
+\(\mathbb F_{101}[v]=\prod_\ell T_\ell\) for each scalar. This product
+is geometrically reduced by \eqref{centre:squarefree}. After passage to
+the algebraic closure, \(v\) therefore takes \(512\) distinct values.
+Lemma~\ref{centre:hensel} lifts the points over one finite extension of
+\(\mathbb Q_{101}\); their integral values of \(v\) with distinct
+residues remain distinct. Theorem~\ref{centre:complex} exhausts the
+fibre. The resulting Vandermonde
+matrix is invertible, so the powers also span the coordinate algebra
+over \(\mathbb Q\). The reductions of $\eta$ are units in all eleven residue algebras (verified with their inverses in the supplement), so the two homogeneous eigenvalues $0$ and $\eta$ are distinct at every lift. Thus \(\tau\) separates the complex points, and it
+is the negative of the coefficient of \(z^{15}\) in
+\(\det(zI-\Box_\nabla)\). This proves the spectral assertion without
+requiring the sixteen individual eigenvalues to be real or simple.
+\end{proof}
+
+
+
+\begin{corollary}[A prescribed field at one vertex]\label{wave:onevertex}
+Fix any vertex \((t,y)\) before choosing the connection. At the metric
+and scales of Theorem~\ref{wave:main}, the value
+\(\rho_t=(\Box_\nabla f_*)(t,y)\) generates the rational coordinate
+algebra of the entire localized fibre. At that vertex the \(512\)
+complex points give \(512\) distinct responses, precisely \(204\) of
+which are real.
+\end{corollary}
+\begin{proof}
+Use the same product of residue algebras and the same ordered bases as
+in Theorem~\ref{wave:main}. The power matrices for \(b_0(0)\) and
+\(-b_0(1)\) have determinants \(31\) and \(19\), respectively, in
+\(\mathbb F_{101}\). At the two degree-one components with \(Z=53,34\)
+the ordered pairs \((\rho_0,\rho_1)\) are \((27,62)\) and \((58,13)\).
+For each response, invertibility of its power matrix makes it a
+generator of the reduced product algebra. Its \(512\) distinct
+geometric values remain distinct on the smooth lifts, since
+\eqref{wave:drift} has unit denominators. Descent as in
+Theorem~\ref{wave:main} gives the asserted generation over \(\mathbb Q\).
+Complex conjugation then fixes a response exactly when it fixes its
+point. The real count follows from Theorem~\ref{main:count}.
+\end{proof}
+The corollary compares evaluations of the prescribed field at a marked
+vertex. The trace \(\tau\) in Theorem~\ref{wave:main} distinguishes the
+full operators under change of basis.
+
+\begin{corollary}[Varying the four metric scales]\label{wave:scales}
+Fix the ratios \(q=q^0\). For every positive choice of
+\(\nu,\lambda_1,\lambda_2,\lambda_3\), the regular marked fibre has
+\(512\) complex points, exactly \(204\) of them real. At any prescribed
+vertex the response to \(f_*(t,y)=t\) distinguishes all \(512\) points.
+For each fixed positive spatial triple \((\lambda_1,\lambda_2,\lambda_3)\),
+the full scalar-wave characteristic polynomials are pairwise distinct
+for all but finitely many positive values of \(\nu\).
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{geometry:bridge}, each scale fibre is identified over
+\(\mathbb R\) with the same reduced solution scheme at \(q^0\).
+Label a point by \(a\), and use a superscript \((1)\) for values at
+unit scales. Its reconstructed \(m,X_t,Y_t,M_t\) depend only on this
+label and the ratios. Since \(A_i(t)=q_i^t\lambda_i\),
+\eqref{wave:drift}--\eqref{wave:endpoints} give
+\(\rho_{t,a}=\rho_{t,a}^{(1)}/\nu\),
+\(\eta_a=\eta_a^{(1)}/\nu\) and
+\(b_{i,a}(t)=b_{i,a}^{(1)}(t)/\lambda_i\) for spatial \(i\).
+The count and the one-vertex assertion follow from
+Theorem~\ref{main:count} and Corollary~\ref{wave:onevertex}.
+By \eqref{wave:trace},
+\[
+ \tau_a=\frac{8\eta_a^{(1)}}{\nu}
+        -8\sum_{i=1}^3\frac{b_{i,a}^{(1)}(0)+b_{i,a}^{(1)}(1)}{\lambda_i}.
+\]
+The slopes in \(1/\nu\) are pairwise distinct by Theorem~\ref{wave:main}.
+With the spatial scales fixed, each pair of traces can therefore agree
+at most once. Outside this finite set the traces distinguish the
+characteristic polynomials. At an exceptional trace coincidence,
+other coefficients of the characteristic polynomial may still separate the pair.
+\end{proof}
+
+\paragraph{Equal wave traces at a positive temporal scale.}\label{wave:crossing}
+Fix \(q=q^0\) and \(\lambda_1=\lambda_2=\lambda_3=1\). The isolating
+intervals \((-1/128,0)\) and \((-124/8192,-123/8192)\) for \(u_3\)
+specify two real connections, labelled \(A\) and \(B\), respectively.
+Their traces are equal at the scale defined by
+\[
+ \nu_*^{-1}
+ =1-\frac{\tau_A^{(1)}-\tau_B^{(1)}}
+             {8(\eta_A^{(1)}-\eta_B^{(1)})},
+ \qquad 0.08754142091041186<\nu_*<0.08754142091041188 .
+\]
+Equality follows from the affine dependence on \(1/\nu\) above.
+At \(\nu_*\), summing the traces of the squares of the eight Fourier
+blocks gives
+\[
+ 7226.99332<\tr(\Box_A^2)-\tr(\Box_B^2)<7226.99334 .
+\]
+Thus the second spectral moments \(\tr(\Box^2)/16\) distinguish this pair at the crossing.
+The certified root brackets and outward-rounded evaluations are
+reproduced by \path{observables/check_trace_crossing.py}.
+
+\paragraph{A worked field evaluation.}
+For the real connection specified by
+\(-0.400542<u_3<-0.400541\), substitution of the certified connection
+intervals into \eqref{wave:endpoints} gives
+\[
+ -4.216553<\rho_0<-4.216552,\qquad
+  4.211193<\rho_1<4.211194 .
+\]
+Using the unrounded intervals, their difference is
+\[
+ 8.4277464940<\rho_1-\rho_0=\eta<8.4277464941 .
+\]
+For this example, the corresponding right
+eigenfunction normalized to $1$ on slice $0$ takes the value
+$-b_0(1)/b_0(0)\in(-0.9987289960,-0.9987289959)$ on slice $1$.
+The exact interval calculation is in
+\path{spectral/example/verify_worked_spectrum.py}.
+
+\section{Spatial tensor blocks and fixed-metric isomorphisms}
+\label{sec:fixed-metric-isomorphisms}
+
+The support of a spatial pair can be read from the part of the tensor Leibniz
+map that exchanges the two orders of the corresponding directions. At a
+vertex and for distinct spatial indices $i,j$, put $a=v_{ij}$, $b=v_{ji}$.
+In the basis $e^i\otimes e^j,e^j\otimes e^i$ the mixed translation block is
+\[
+ B_{ij}=\begin{pmatrix}-a&1-b\\1-a&-b\end{pmatrix},\qquad
+ \det(TI-B_{ij})=(T+1)(T+a+b-1).
+\]
+On the component $a+b=0$ the spatial metric equations force $a=b=0$.
+There $B_{ij}$ is the ordinary flip. On the component $a+b=2$ the only
+eigenvalue is $-1$, and $(B_{ij}+I)^2=0$. The block is scalar precisely
+when $a=b=1$. These identities follow by multiplication and do not
+require diagonalizability. They refer to mixed spatial blocks, which are
+distinct from the four-dimensional degree-zero block.
+
+There are three spatial mixed blocks on a time slice. If $r$ of them
+have $a+b=2$, the characteristic polynomial on their six-dimensional
+direct sum is
+\[
+                         (T+1)^{3+r}(T-1)^{3-r}.
+\]
+Consequently the unordered path and triangle are detected, respectively,
+by $r=2$ and $r=3$. The three spatial directions form the vertices of the
+coupling graph, and any two of its three possible edges constitute a path.
+Even the omitted edge is detected if the individual translation blocks
+are retained. This gives a permutation-invariant description of the
+support choice. On an $a+b=2$ component the paper additionally requires
+both orientations to be units. The characteristic polynomial records the
+component and the original localization enforces this stronger condition.
+
+\begin{proposition}[Isometries of the differential calculus]
+\label{prop:full-metric-isometries}
+Over an algebraically closed field of characteristic zero, fix nonzero
+metric scales and $q_i\ne 0,1$ for $i=1,2,3$. Automorphisms are taken over the coefficient field. Group the spatial
+directions by identical ordered metric profiles
+$w_i=(h_i(0),h_i(1))$, and denote the multiplicities by $n_w$. Then
+the group of metric-preserving differential calculus automorphisms is
+\[
+              (\mathbb Z/2)^3\rtimes\prod_w S_{n_w}.
+\]
+In particular, whenever the ratios are pairwise distinct, every spatially
+homogeneous connection is fixed by every such automorphism. This holds at
+the reference ratios for all positive choices of the metric scales.
+\end{proposition}
+
+\begin{proof}
+Automorphisms of the vertex function algebra permute the primitive
+idempotents $\delta_x$. In this calculus $\delta_x\Omega^1\delta_y$
+is nonzero precisely when $x,y$ are neighbours, and each such line
+is generated by $\delta_x\,d\delta_y$. Hence an automorphism induces a
+cube graph automorphism and its action on forms is determined there.
+Every cube graph automorphism is a translation followed by a coordinate
+permutation. Indeed, once the origin and its neighbours are fixed, the
+weight $d(x,0)$ and the distances $d(x,s_i)$ determine every coordinate
+of $x$. Conversely these cube automorphisms transport the distinguished
+forms by the coordinate permutation and preserve the differential
+and wedge relations.
+
+The time direction is characterized by constancy of its metric
+coefficient on the full vertex set. Each spatial coefficient assumes
+two distinct values since the corresponding scale is nonzero and
+$q_i\ne1$. Thus the permutation fixes the time direction. If the
+translation exchanged time slices, the spatial permutation would send
+each ordered profile $w_i$ to its reversal. Iteration on any odd
+permutation cycle would give $w_i=(h_i(1),h_i(0))$ and hence $q_i=1$.
+A permutation of three letters has an odd cycle. This excludes temporal
+translation. The remaining permutations are precisely those within
+identical ordered profiles, and all spatial translations preserve the
+metric. They also fix the invariant forms and any coefficients depending
+on time alone. Distinct ratios guarantee distinct ordered profiles.
+\end{proof}
+
+At the reference ratios, the preceding result and the scale-independent
+coefficient reconstruction give exactly $204$ distinct
+metric-preserving calculus-isomorphism classes represented by the real
+connections of the original regular marked support, for every positive
+choice of scales. This gives a lower bound for the full fixed-metric
+problem. No spectral separation assumption at the chosen scales is
+needed for this conclusion.
+
+\begin{corollary}[The six regular mixed supports over the ratio base]
+\label{cor:six-regular-supports}
+Keep the time direction fixed and the metric base ordered. Take the union
+of all supports having a path on one slice and a triangle on the other,
+transporting the full regularity conditions with the support. After
+shrinking the ratio base to a nonempty open, this union is finite
+\'etale of rank $3072$. In each geometric fibre there, the $3072$
+coefficient points give pairwise inequivalent complexified connections
+under fixed-metric calculus isomorphisms.
+\end{corollary}
+
+\begin{proof}
+There are three choices of the missing spatial edge and two choices of
+the slice carrying it. Permuting spatial axes permutes the ratios and
+spatial scales. Interchanging the slices replaces each $q_i$ by
+$q_i^{-1}$ and $\lambda_i$ by $q_i\lambda_i$ in the convention
+$h_i(0)=-\lambda_i$, $h_i(1)=-q_i\lambda_i$. These are invertible
+transformations on the parameter space. Relabelling pulls the entire
+regular support scheme back, including its units. The reduction to
+$(m,u_1,u_2,u_3)$ is independent of the four invertible scale parameters,
+so the degree transports also when the scales are prescribed. Each of the
+six supports is therefore finite \'etale of rank $512$ on a dense open.
+Intersect these six opens and restrict to pairwise distinct ratios.
+This intersection is nonempty by irreducibility. Two different supports
+have a pair on one slice that is forced to vanish in one and is a unit
+in the other. Thus the six contributions are disjoint, and their ranks
+add. Proposition~\ref{prop:full-metric-isometries} shows that the only
+fixed-metric automorphisms are spatial translations. These fix every
+coefficient point by spatial homogeneity. The real $\star$-preserving
+count at a specified metric requires separate real-fibre information
+for each support.
+\end{proof}
+
+\begin{corollary}[An intrinsic spectral invariant for all positive scales]
+\label{thm:invariant-wave}
+Let $G_g$ be the isometry group of the metric calculus. At $q^0$, for every positive scale tuple, the trace of the wave operator restricted to the functions fixed by $G_g$ distinguishes all $512$ geometric points of the regular marked fibre, including the $204$ real connections.
+\end{corollary}
+\begin{proof}
+Proposition~\ref{prop:full-metric-isometries} gives $G_g=(\mathbb Z/2)^3$, acting transitively on each spatial slice. Its fixed space is the two-dimensional space of functions constant on each slice. Every counted connection is $G_g$-invariant, so its wave operator preserves this space. By \eqref{wave:eta} the restricted trace is $\eta$, which at these ratios equals its unit-scale value divided by $\nu$. Theorem~\ref{wave:main} separates the unit-scale values and multiplication by $1/\nu$ preserves separation. A calculus isometry conjugates both the metric group and the operator on its fixed space, making this trace independent of the naming of a vertex or spatial frame.
+\end{proof}
+
+The sixteen-dimensional spectrum and the spectrum resolved by the metric group give different comparison data. The preceding all-scale statement uses the fixed space selected by the metric. The ordinary trace may coincide at a positive scale, as in Section~\ref{wave:section}.
+
+\section{Fixed-metric deformations}\label{sec:deformations}
+\subsection{Isolation in the ambient homogeneous connection scheme}
+\label{rev:ambient}
+
+Let $\mathcal H$ denote the scheme of all spatially homogeneous
+torsion-free, metric-compatible, star-preserving bimodule connections in the
+fixed calculus and frame, with the stated nondegenerate metric parameters.
+Here no spatial edge, trace, or regularity condition is imposed.
+The following argument applies before the temporal chart is chosen.
+
+\begin{proposition}[The spatial edge equations split the homogeneous scheme]
+\label{rev:edge}
+Fix a slice and an unordered spatial pair. In the coefficient ring with
+$\mathrm i$ adjoined, write $a=v_{ij}$, $b=v_{ji}$.
+Then $e=(a+b)/2$ is an idempotent and $ea=a$, $eb=b$.
+The simultaneous-zero locus $a=b=0$ (both real and imaginary parts)
+is open and closed in $\mathcal H$. Where $a$ is invertible the identity
+$a+b=2$ holds.
+\end{proposition}
+\begin{proof}
+Antisymmetrising the metric equations eliminates the square coefficients
+$w$ using only the invertible metric entries. For the spatial pair, the two
+remaining off-diagonal metric equations give
+$a(a+b-2)=b(a+b-2)=0$ after division by those entries.
+Addition gives $e^2=e$ and the original two equations give $ea=a$, $eb=b$.
+For descent to the ring of real coordinates, let conjugation fix that ring
+and send $\mathrm i$ to $-\mathrm i$. The element
+$f=(1-e)(1-\bar e)$ is a conjugation-invariant idempotent, hence belongs
+to the real coordinate ring. On $f=1$ both $e$ and $\bar e$ vanish,
+so $a=b=0$ with their conjugates; conversely these vanishing equations
+give $f=1$. This is an equality on arbitrary test rings and $f=1$ is
+open and closed. The unit assertion follows from the first metric equation.
+\end{proof}
+
+\begin{corollary}[Homogeneous rigidity at the reference metric]
+\label{rev:isolated}
+The balanced regular marked sector is an open subscheme of $\mathcal H$.
+At unit scales and $q^0$, each of its $512$ geometric points is an isolated,
+reduced, open-and-closed point of the geometric fibre of $\mathcal H$.
+Each of the $204$ real connections has zero fixed-metric homogeneous
+Zariski tangent space. The same isolation conclusion holds on the
+finite \'etale open of the balanced family, fibre by fibre.
+\end{corollary}
+\begin{proof}
+Choose the clopen zero-edge locus on the path and the prescribed principal
+opens for the other coefficients and chart denominators, using norms for
+complex-valued coefficients. On this open the temporal equations and
+the diagonal metric core give $P_t^2=I$ before imposing trace conditions.
+The coefficients of $P_t$ are real on this chart by the diagonal star
+equations. Since $(I+P_t)/2$ is an idempotent, its image is a finite
+projective module whose rank is locally constant. In characteristic zero
+the trace-zero condition on $P_t$ therefore selects precisely the
+open-and-closed rank-two locus, as schemes. This proves the open immersion.
+At a counted point the local ring of the ambient geometric fibre thus
+equals that of the sector, which is the residue field by reducedness and
+finiteness. The singleton is open because the sector is open and discrete,
+and closed since the point is rational over the algebraic closure. The
+real tangent assertion follows by scalar extension. The same argument
+works in each fibre where the sector is finite \'etale.
+\end{proof}
+
+The tangent space here allows variations of every homogeneous connection
+coefficient with the metric fixed. In particular, neither the missing
+spatial pair nor the traces have suppressed homogeneous infinitesimal
+deformations at the counted points.
+
+\subsection{Deformations with arbitrary vertex dependence}
+\label{rigidity:section}
+
+Allow each connection coefficient to vary independently at the sixteen
+vertices. Fix the reference metric with unit scales. Denote the resulting
+real coefficient scheme by $\mathcal U$ and write each coefficient in the
+ordered invariant coframe as $C=A+\mathrm i B$. Coefficient conjugation
+$K:(A,B)\mapsto(A,-B)$ is an involution of this real scheme since the
+metric and the structure constants are real. It remains a regular
+involution after extension of the ground field. Write
+$\epsilon(y)=(-1)^{y_1+y_2+y_3}$.
+
+\begin{theorem}[Local spatial parity]\label{rigidity:parity}
+At each of the $512$ counted geometric points $x$ at unit scales and
+$q=q^0$, the tangent space of $\mathcal U_{\mathbb C}$ has dimension
+at most seven. Every tangent vector has $\dot A=0$ and
+$\dot B(t,y)=\epsilon(y)\dot B(t,0)$. The germ contains no
+infinitesimal deformations through connections with $B=0$, even with
+unrestricted vertex dependence.
+
+There is a Zariski neighbourhood of $x$ in $\mathcal U_{\mathbb C}$
+on which the coefficient functions satisfy
+\[
+ A(t,y)=A(t,0),\qquad B(t,y)=\epsilon(y)B(t,0).
+\]
+These identities hold in the scheme structure. At the $204$ real
+points the neighbourhood may be taken over $\mathbb R$.
+\end{theorem}
+
+\begin{proof}
+The degree and torsion argument for \eqref{geometry:ansatz} works
+vertex by vertex. There are $28$ coefficients per vertex before
+realification. Use precisely \eqref{geometry:metriccomponents} and
+\eqref{geometry:starcomponents}, with all shifts acting on vertex
+functions. Write $D$ for a variation of $C$, let $g_i$ denote the
+$i$th bit generator and put
+\[
+ d\sigma^{ij}{}_{pq}
+    =-\mathbf{1}_{g_i+g_j=g_p+g_q}\,D^i{}_{pq}.
+\]
+At each reconstructed point $B=0$, the metric differential on each
+of the two coordinate summands has the same matrix
+\[
+ h_rD^r{}_{pq}+\sum_{i,j}h_i
+ \bigl(R_i(D^i{}_{jr})\sigma^{ij}{}_{pq}
+       +R_i(C^i{}_{jr})d\sigma^{ij}{}_{pq}\bigr).
+\]
+For the star differential its matrix on the $A$-summand (sign $+$)
+and $B$-summand (sign $-$) is respectively
+\[
+ D^a{}_{pq}+\sum_{j,k}
+ \bigl(\pm R_jR_k(D^a{}_{jk})\sigma^{kj}{}_{pq}
+             +R_jR_k(C^a{}_{jk})d\sigma^{kj}{}_{pq}\bigr).
+\]
+Here the sign changes only the derivative of the conjugated factor.
+The formulas also apply over the residue fields to the reduction of
+the reconstructed coordinates.
+
+The eight spatial characters diagonalize the translation action in
+characteristic zero and in characteristic $101$. At a spatially
+homogeneous base point each block has $56$ columns per coordinate
+summand: $28$ on each temporal slice. In the block indexed by
+$S\subseteq\{1,2,3\}$ a spatial shift $R_i$ on a variation multiplies
+it by $(-1)^{\mathbf{1}_{i\in S}}$; $R_0$ exchanges the two slices.
+The exact row ranks in each of the eleven residue fields from
+Lemma~\ref{centre:hensel} and
+Theorem~\ref{centre:complex} are as follows.
+\[
+\begin{array}{lcc}
+\hline
+\text{Rows used}& S\ne\{1,2,3\}&S=\{1,2,3\}\\
+\hline
+\text{metric}&56&49\\
+\text{metric and star on }A&56&56\\
+\text{metric and star on }B&56&49\\
+\hline
+\end{array}
+\]
+For the first column of ranks the metric rows alone suffice.
+The accompanying \path{verify_rigidity.py} reconstructs the coefficients
+in each residue field from the rational circuit, checks the original
+residuals, differentiates the two component formulas above, and performs
+Gaussian elimination. The degrees of the eleven fields in witness
+order are $1,1,2,2,5,6,56,61,62,158,158$.
+
+Every nonzero rank minor remains nonzero at the corresponding integral
+lift. All characteristic-zero fibre points are accounted for by these
+lifts and their conjugates, by Theorem~\ref{centre:complex}.
+Ranks can increase on lifting. Thus the possible seven-dimensional
+kernel in the last entry yields an upper bound in characteristic zero.
+These rank inequalities, applied to the direct sum of the character
+spaces, give the tangent assertions.
+
+To pass to the local scheme, let $R$ be its geometric local ring
+and $\mathfrak m$ its maximal ideal. The even spatial translations
+and the composites of $K$ with the odd spatial translations fix
+$x$ and act trivially on its tangent and cotangent spaces. Such
+an involution $g$ is the identity on $R$. Indeed, it acts trivially
+on every $\mathfrak m^n/\mathfrak m^{n+1}$ since the associated
+graded algebra is generated in degree one over the residue field.
+For $a\in R$, the difference $b=g(a)-a$ lies in $\mathfrak m$.
+If $b\in\mathfrak m^n$, then $g(b)=-b$ and
+$g(b)\equiv b\bmod\mathfrak m^{n+1}$. As $2$ is invertible,
+$b\in\mathfrak m^{n+1}$. The Krull intersection theorem gives
+$b=0$. The fixed-locus equations for these finitely many maps
+therefore vanish on a common open neighbourhood of $x$, since they
+are generated by differences of finitely many coordinates. Their
+fixed-locus equations are precisely the displayed parity identities.
+The same local-ring argument applies over $\mathbb R$ at a real point.
+\end{proof}
+
+The rank calculation bounds the tangent space from above. The next construction supplies a nonzero integrable tangent direction.
+
+\subsection{Parity-breaking curves through the counted points}
+\label{rigidity:arcsec}
+
+Put $\omega(t,y)=(-1)^{t+y_1+y_2+y_3}$. This function changes sign on
+every edge of the four-cube. It produces actual deformations in the
+parity direction of Theorem~\ref{rigidity:parity}.
+
+\begin{theorem}[Curves at one fixed metric]\label{rigidity:curves}
+At $q^0$ and any positive values of the four scales, each of the $204$
+counted real connections lies on a real analytic curve of star-preserving
+quantum Levi--Civita connections for the very same metric. In the ordered
+coframe their coefficients satisfy
+\[
+ \operatorname{Im}U_i(t,y)=b\,\omega(t,y)\quad(0\le i\le3),
+ \qquad \operatorname{Im}v_{ij}=\operatorname{Im}w_{ij}=0,
+\]
+where $b$ ranges over a neighbourhood of $0$. The real parts depend only
+on the time slice and are real analytic in $b^2$. Distinct sufficiently
+small positive $b$ give inequivalent connections. The $204$ curves can
+be chosen with mutually disjoint isomorphism classes, apart from the
+identification of the two signs of $b$ on each curve. At unit scales
+the local dimension of the unrestricted complexified coefficient scheme
+at each of the $512$ counted points is between one and seven.
+\end{theorem}
+
+\begin{proof}
+First work in an auxiliary homogeneous problem. Use the temporal
+coordinates and the path and triangle linear completions of
+Appendix~\ref{geometry:model}, including the trace equations on both
+slices. Keep all $23$ original factors invertible. Replace the last
+quadratic condition $P_t^2=I$ by $P_t^2=cI$, where $c$ is a scalar.
+In the four variables $(u_1,u_2,u_3,m)$ use the four equations
+\[
+ F_c=m^2+S-c=0,\quad m+\tr M_0=0,\quad
+ G_{c,t}=\tr(M_t^2)-m^2-2c=0\quad(t=0,1).
+\]
+The path block uses its eigenvector completion before the trace
+equation; the triangle completion includes its trace. To check
+sufficiency, split its spatial module into the span of $Y_t$ and
+$\ker X_t^{\mathsf T}$. The spatial block acts by $-m$ on $Y_t$.
+The complementary rank-two restriction has trace zero, and the trace of its square $\tr((M_t|_{\ker X_t^{\mathsf T}})^2)$
+equals $2c$. Cayley--Hamilton gives square $cI$ on this summand.
+The remaining block equations use $F_c=0$ and the two eigenvector
+equations, proving $P_t^2=cI$.
+
+At $c=1$ these four regular functions generate the original localized
+ideal by the path and triangle generator identities of
+Appendix~\ref{geometry:model}. Each point of the reference fibre is
+reduced and isolated in the four-coordinate presentation. Its tangent
+space vanishes, so the Jacobian in $(u_1,u_2,u_3,m)$ is invertible.
+The implicit function theorem gives a unique local analytic branch in
+$c$ of these four equations through each point; it is real on real
+$c$ at each real point. All the required units persist after shrinking
+the neighbourhood. The reconstructed $U,v,w$ on this auxiliary branch
+are homogeneous, with $P_t^2=cI$. The coordinates and the auxiliary
+system are independent of the four scales.
+
+Now take $c=1-b^2$, put $f=\mathrm i b\omega$, and add $f$ to each
+auxiliary $U_i$, leaving $v,w$ at their auxiliary values. For the
+resulting $C$ recover $\sigma$ by \eqref{geometry:sigma}; this
+ensures the bimodule rules and torsion freedom at each vertex.
+Here $R_i f=-f$ for every $i$, $f^2=-b^2$, and coefficient
+conjugation sends $f$ to $-f$. In the metric equations only the
+diagonal outputs $p=q$ change. In \eqref{geometry:metriccomponents}
+the term linear in $f$ at output $p,p,r$ is
+\[
+ f\{h_r C^r{}_{pp}-h_pR_p(C^p{}_{pr})\}.
+\]
+The braces vanish for the auxiliary coefficients. For two distinct
+spatial indices this is the spatial reconstruction of $w$. For
+$p=0$, $r>0$ it is the reconstruction of $w_{r0}$, and for $p>0$,
+$r=0$ it is the reconstruction of $w_{0p}$ together with
+$1+q_p(t)(\widetilde y_p-1)=y_p$. For $r=p$ it is spatial
+homogeneity or the equality of the two temporal $U_0$ values.
+The quadratic term is $h_p f^2\delta_{pr}$. Thus
+\[
+ E^{\rm new}_{ppr}
+ =-h_p(P_t^2-I)_{pr}+h_p f^2\delta_{pr}=0
+\]
+since $c=1+f^2$. The mixed metric residuals are already zero by
+the temporal chart and the active spatial pair sums. For the star
+equations only the degree-zero tensor block changes. In the row
+convention of Appendix~\ref{geometry:model}, $\mathscr Q=I-W$
+becomes $\mathscr Q-fI$, while its conjugate is $\mathscr Q+fI$.
+The auxiliary identity
+$\mathscr Q=-H_t^{-1}P_t^{\mathsf T}H_t$
+gives $\mathscr Q^2=cI$. Hence
+\[
+ (\mathscr Q+fI)(\mathscr Q-fI)=I.
+\]
+The mixed star equations involve only the unmodified $v$. This verifies
+every original equation for the spatially varying coefficients.
+Over the complexification the same argument uses $A$ and $B$ as
+independent coordinates, giving a complex analytic curve through each
+of the $512$ points.
+
+The spatial translations are the full fixed-metric automorphism group
+at these ratios. At $b\ne0$ the stabilizer has order four: even translations fix each connection on the curve;
+odd translations exchange $b$ and $-b$. Positive amplitudes are
+therefore inequivalent, giving uncountably many fixed-metric isomorphism classes. The base points are distinct and fixed by every
+translation. Shrinking the finitely many analytic neighbourhoods makes
+the curves through different points disjoint even after translations.
+Finally $b$ is recovered from $\operatorname{Im}U_0(0,0)$, i.e. its
+$B$-coordinate. The curve is nonconstant and has nonzero tangent at
+$b=0$. At unit scales the tangent bound in
+Theorem~\ref{rigidity:parity} gives the claimed upper bound on local
+dimension.
+\end{proof}
+
+\begin{proposition}[Spatial-block tangent directions]\label{rev:tangentlower}
+At each of the $204$ real centres the full fixed-metric real tangent
+space has dimension at least four.
+\end{proposition}
+\begin{proof}
+Besides the alternating diagonal direction, we give three directions
+with all time-indexed coefficients fixed. Work on one slice, write
+$\Pi=YX^{\mathsf T}/S$, and embed the spatial matrix
+\[
+ N=\alpha(I-\Pi)+\beta(M+m\Pi)
+\]
+in a $4\times4$ matrix by adjoining a zero temporal row and column.
+Its spatial block kills $Y$, is killed on the left by $X^{\mathsf T}$,
+and commutes with $M$. Thus $[P,N]=0$.
+For $f=\mathrm i\epsilon(-1)^{t+y_1+y_2+y_3}$, perturb $U_i$ by
+$fN_{ii}$, $v_{ij}$ by $fN_{ij}$ and $w_{ij}$ by
+$f(h_j/h_i)N_{ji}$ on the chosen slice for spatial indices only.
+\par
+For $p=q=l$ the metric variation is
+$f h_l[P,N]_{lr}$. Indeed, $R_i$ changes the sign of $f$ in each
+shifted varied spatial coefficient, and the square-coefficient matrix
+has entries $\delta_{ij}+(h_j/h_i)P_{ji}$. In the degree-zero star
+equations conjugation likewise reverses $f$, giving the transpose
+metric conjugate of a commutator that vanishes. For a spatial pair
+$i\ne j$ put $v=v_{ij}$, $w=v_{ji}$. The mixed metric and star variations
+reduce up to units and sign to $wN_{ij}-vN_{ji}$: for example the star
+factor is $(1+(v+w-1))N_{ij}-(N_{ij}+N_{ji})v$.
+Mixed time--space coefficients are fixed and their residuals have zero
+variation. On each path edge the completion gives
+$M_{ij}=2Y_iX_j/(X_iY_j+X_jY_i)$ in either orientation. Hence
+$(\Pi_{ij},\Pi_{ji})$ is proportional to $(M_{ij},M_{ji})$.
+On the missing edge $v=w=0$. There are therefore two unrestricted
+parameters on the path. They are independent since on
+$\ker X^{\mathsf T}$ the endomorphisms are $I$ and the trace-zero
+involution $M|_{\ker X^{\mathsf T}}$ with distinct eigenvalues.
+On the triangle choose $\alpha=m\beta$, so that the spatial block
+becomes $\beta(M+mI)$ and each mixed pair varies proportionally.
+This direction is nonzero on an active edge and has disjoint slice
+support from the first two. The alternating diagonal variation has
+nonzero temporal diagonal, proving independence of all four.
+\end{proof}
+
+The tangent bounds concern first-order solutions in the unrestricted scheme. Theorem~\ref{rigidity:curves} integrates the alternating diagonal direction. Whether the other directions integrate is open. The script \path{check_four_tangents.py} also evaluates all four directions in the original metric and star rows over the eleven residue fields.
+
+
+\subsection{The wave trace resolves the real deformation parameter}
+\label{rev:spectralarcs}
+
+\begin{theorem}[Local spectral coordinate on the parity arcs]
+\label{rev:arcslope}
+Take unit scales at $q^0$. On the real analytic arcs constructed above
+write $c=1-b^2$ and $\tau=\tr\Box_\nabla$.
+At all $204$ real centres, $d\tau/dc$ is nonzero at $c=1$.
+After simultaneously shortening the arcs, $\tau$ distinguishes the centre
+and $|b|$ throughout their union. In particular this fixed metric admits
+a continuum of pairwise nonisospectral star-preserving connections.
+\end{theorem}
+\begin{proof}
+Write $h_i(t)$ for the metric entries and $P_t(c)$ for the real homogeneous
+core of the deformed connection. From the reconstruction of its square
+coefficients, $C^i{}_{jj}=\delta_{ij}+h_j(P_t)_{ji}/h_i$ before addition
+of the alternating imaginary term. The alternating term contributes zero
+to the ordinary wave trace, since its sum on each time slice is zero.
+The diagonal entries of $\Box_\nabla$ on vertex functions therefore give
+\[
+ \tau(c)=-8\sum_{t=0}^1\sum_{i=0}^3
+                \frac{\sum_{j=0}^3(P_t(c))_{ji}-1}{h_i(t)} .
+\]
+We certify its derivative using the same complete residue witness that
+lifts to the reduced $512$-point fibre. For clarity put
+$w=(u_1,u_2,u_3,m)$. Solve the path eigenvector equations and the triangle
+eigenvector and trace equations as in the block reconstruction, retaining
+$m$ as an independent variable. The four residuals may be taken as
+\[
+ F(w,c)=\big(m^2+S-c,\; m+\tr M_0,\;
+       \tr(M_0^2)-m^2-2c,\; \tr(M_1^2)-m^2-2c\big).
+\]
+All four vanish at the witness points when $c=1$. In each of the eleven
+residue fields the checker evaluates both $F$ and $\tau$ on dual numbers
+in each of the five coordinate directions. It solves
+$F_w v=-F_c$ and evaluates $\tau_c+\tau_w v$. The degrees of the fields,
+in witness order, are $1,1,2,2,5,6,56,61,62,158,158$. All eleven solves
+have four pivots and all eleven derivatives are nonzero. In the two
+prime-field components the derivatives modulo $101$ are $55$ and $71$.
+The computation is implemented in \path{verify_arc_spectra.py}. A second calculation in \path{verify_trace_derivative.py} differentiates the original homogeneous metric and star components with respect to $b^2$ and computes the trace from their unique solution. For the two linear factors the resulting residues are $46,30$, the negatives of $55,71$ in $\mathbb F_{101}$.
+All divisions in the reconstruction and differentiation have nonzero
+residue. Each calculation therefore commutes with reduction at the
+corresponding integral lift, and nonzero residue proves nonzero derivative
+at every conjugate lift. These lifts exhaust the characteristic-zero
+fibre. In particular all real centres have nonzero derivative.
+\par
+The inverse function theorem gives a one-sided real interval on which
+$\tau$ is injective in $c$. The initial $204$ trace values are distinct,
+so the intervals can be shortened to have pairwise disjoint trace images.
+Changing $b$ to $-b$ is implemented by an odd spatial translation, and
+the trace determines $c=1-b^2$ along the selected arc. Distinct recovered
+values yield distinct characteristic polynomials.
+\end{proof}
+
+\paragraph{Validated continuation to a prescribed amplitude.}
+For the worked real connection with $-0.400542<u_3<-0.400541$ the
+branch exists for the entire interval $0\le b\le 1/10$ at $q^0$ and
+unit scales. At $b=1/10$ its $(u_1,u_2,u_3,m)$ coordinates lie
+in a box of sup-norm radius $10^{-10}$ with the following rational centre:
+\[
+\begin{aligned}
+ (u_1^*,u_2^*)&=(-0.418933726007885,-0.413073520588534),\\
+ (u_3^*,m^*)&=(-0.399568717129137,-1.985480258719133).
+ \end{aligned}
+\]
+In particular $U_0(0,000)=1+m+\mathrm i/10$ while
+$U_0(0,100)=1+m-\mathrm i/10$ at neighbouring spatial vertices.
+The file \texttt{verify\_fixed\_metric\_example.py} certifies this
+continuation for the four equations in Theorem~\ref{rigidity:curves}.
+It partitions $b^2\in[0,1/100]$ into $4096$ equal intervals, using a
+quadratic predictor through rational centres at $b=0,1/100,1/10$.
+On each slab a fixed preconditioned Newton map has derivative norm
+less than $0.15$ and maps the closed box of radius $4\cdot10^{-6}$
+about its predictor centre into the concentric half-radius box.
+All 23 units have absolute value greater than $0.1$.
+Successive centres differ by less than half the radius, so uniqueness
+identifies the endpoint roots on neighbouring slabs. The worked-point
+rounding enclosures lie in the initial box; a contraction in the stated
+$10^{-10}$ box identifies the final root.
+
+\begin{corollary}[A continuum of scalar-wave spectra at one metric]
+\label{cor:wave-continuum}
+At the unit-scale reference metric, every real number in
+$[272.610,272.679]$ is the ordinary scalar-wave trace of a
+star-preserving QLC on the four-cube. In particular the same metric
+admits uncountably many pairwise distinct scalar-wave characteristic
+polynomials.
+\end{corollary}
+\begin{proof}
+In the notation of the auxiliary real blocks above,
+$W=I+H_t^{-1}P_t^{\mathsf T}H_t$ gives the square coefficients
+$W_{ij}=C^i{}_{jj}$ before adding $f=\mathrm i b\omega$ to the diagonal.
+Contracting $\nabla d$ gives the coefficient of $R_i-I$ at a vertex as
+$\sum_j C^i{}_{jj}/h_j-2/h_i$. The diagonal addition contributes
+$f/h_i$ to this coefficient. Its spatial sum is zero on each time slice.
+Taking the full ordinary matrix trace consequently gives the real number
+\[
+ \tau(b)=-8\sum_{t=0}^1\sum_{i=0}^3
+       \frac{\sum_{j=0}^3(P_t)_{ji}-1}{h_i(t)} .
+\]
+Using the verified boxes at the two ends of the connected branch yields
+\[
+ 272.67936<\tau(0)<272.67942,\qquad
+ 272.60943<\tau(1/10)<272.60945 .
+\]
+The trace depends continuously on $b$, so its range contains the
+asserted interval. Distinct traces give distinct coefficients of $z^{15}$
+in $\det(zI-\Box_\nabla)$.
+\end{proof}
+
+
+\section{Curvature at the same metric}
+\label{curv:section}
+
+I use the curvature convention of Majid
+\cite[Eq.~(2.7) in the accepted manuscript]{orig-square}, namely
+\[
+ R_\nabla=\bigl(\mathrm d\otimes\mathrm{id}
+             -(\wedge\otimes\mathrm{id})(\mathrm{id}\otimes\nabla)\bigr)\nabla
+ :\Omega^1\longrightarrow\Omega^2\otimes_{\mathcal A}\Omega^1 .
+\]
+In the calculation below I use the marked coframe of the calculus and the ordered wedge basis
+$e^a\wedge e^b$ with $a<b$. For $t=0$ let $\kappa$ be the coefficient
+of $(e^1\wedge e^3)\otimes e^3$ in $R_\nabla e^0$.
+This choice uses the plane of the missing edge of the path.
+It requires only the connection and exterior calculus.
+
+\begin{proposition}\label{curv:nonflat}
+On the entire localized path--triangle family,
+\[
+ \kappa=\frac{\lambda_3}{\nu}\,x_1(0)u_3
+       =\frac{\lambda_3}{\nu}\,
+          \frac{q_1-(u_1-1)^2}{q_1+u_1-1}\,u_3 .
+\]
+This is a unit of the coordinate ring. Every connection in the sector
+has nonzero curvature.
+\end{proposition}
+
+\begin{proof}
+Write $K^i_{abk}$ for the coefficient of $(e^a\wedge e^b)\otimes e^k$
+in $R_\nabla e^i$. For spatial $a<b$, spatial homogeneity removes the
+difference terms in $\mathrm d C$, and $R_a,R_b$ fix the coefficients.
+The sign convention for $C$ in \eqref{geometry:ansatz} gives
+\[
+ K^i_{abk}=\sum_{\ell=0}^{3}
+       \big(C^i{}_{b\ell}C^\ell{}_{ak}
+                   - C^i{}_{a\ell}C^\ell{}_{bk}\big).
+\]
+At $t=0$ all $C^\ell{}_{13}$ vanish. For $i=0$ and $a=1$, only
+$C^0{}_{10}=x_1(0)$ and $C^0{}_{11}=w_{01}(0)$ can contribute
+to the second product, and $C^1{}_{33}=w_{13}(0)=0$ by
+\eqref{geometry:wreconstruction} and the missing path edge. Hence
+$K^0_{133}=-x_1(0) w_{03}(0)$. In the same reconstruction formula,
+$y_3(1)=\beta_3/q_3$ yields
+\[
+ w_{03}(0)=\frac{\lambda_3}{\nu}\{q_3(1-y_3(1))-1\}
+           =-\frac{\lambda_3}{\nu}u_3.
+\]
+Equation~\eqref{geometry:XY} gives $x_1(0)=X_{1,1}=\alpha_1/\beta_1$.
+The four scales and $\alpha_1,\beta_1,u_3$ are units.
+\end{proof}
+
+\begin{theorem}\label{curv:separation}
+At $q^0=(4/3,12/11,3/4)$, with all four scales equal to one, $\kappa$
+generates the rational coordinate algebra $C$ of the fibre. In particular
+the $512$ complex points give $512$ distinct values of this one marked
+curvature component. Exactly $204$ of these values are real, one for
+each real connection.
+\end{theorem}
+
+\begin{proof}
+At unit scales evaluate $\kappa=u_3\alpha_1/\beta_1$ in the eleven
+residue algebras used in Theorem~\ref{wave:main}. Its matrix of powers
+has determinant $44\bmod101$. A second verification determines the
+minimal polynomial in each residue algebra and checks pairwise
+coprimality and squarefreeness of their product of degree $512$.
+The lifting and descent argument of Theorem~\ref{wave:main} applies to
+$\kappa$, whose denominator is a unit. Conjugation pairs nonreal points
+and their distinct nonreal values, giving the stated real count.
+\end{proof}
+
+For the worked connection with $-400542/10^6<u_3<-400541/10^6$, the
+certified intervals for $X_{1,1}$ and $u_3$ give
+\[
+ -3.186961804 < \kappa < -3.186961803 .
+\]
+This component detects nonflatness throughout the specified sector.
+The following contraction assigns a scalar to each vertex.
+
+\subsection{The Ricci scalar at a single vertex}\label{ricci:section}
+
+To contract the curvature, fix the antisymmetric lift used for the
+quadrilateral in \cite[Section~2.3 of the accepted manuscript]{orig-square}:
+\[
+ \iota(e^a\wedge e^b)=\tfrac12(e^a\otimes e^b-e^b\otimes e^a).
+\]
+The two tensors have the same translation degree, so $\iota$ is a
+bimodule map and $\wedge\iota=\mathrm{id}$. Write $K^i_{abk}$ for the
+coefficient of $(e^a\wedge e^b)\otimes e^k$ in $R_\nabla e^i$ for
+$a<b$, and extend it antisymmetrically in $a,b$. With
+$\partial_a=R_a-\mathrm{id}$, the curvature convention above gives
+\[
+ K^i_{abk}=\partial_a C^i{}_{bk}-\partial_b C^i{}_{ak}
+ +\sum_j\big(C^i{}_{bj}R_b(C^j{}_{ak})
+             -C^i{}_{aj}R_a(C^j{}_{bk})\big).
+\]
+Let $\langle\, ,\,\rangle$ be the inverse metric pairing. Set
+\[
+ \operatorname{Ric}=(\langle\, ,\,\rangle\otimes\mathrm{id})
+  (\mathrm{id}\otimes\iota\otimes\mathrm{id})
+  (\mathrm{id}\otimes R_\nabla)g,\qquad
+ \Scal_\nabla=\langle\, ,\,\rangle\operatorname{Ric}.
+\]
+Moving a curvature coefficient past the first $e^i$ in $g$ translates
+it by $R_i$. Since $R_i h_i=h_i$, the first metric contraction
+cancels the coefficient $h_i$ of $g$; the second contributes $1/h_b$.
+Thus $\Scal_\nabla$ is constant on each spatial slice and
+\begin{equation}\label{ricci:contraction}
+ \Scal_\nabla(t)=\frac12\sum_{i,b=0}^3\frac{(R_iK^i_{ibb})(t)}{h_b(t)} .
+\end{equation}
+
+\begin{corollary}\label{ricci:scalar}
+At $q^0=(4/3,12/11,3/4)$ with all scales equal to one, each of $\Scal_\nabla(0)$
+and $\Scal_\nabla(1)$ generates the rational coordinate algebra of the marked
+fibre. In particular, the scalar curvature at any one fixed vertex
+has $512$ distinct values, of which exactly $204$ are real.
+\end{corollary}
+
+\begin{proof}
+For each $t$, evaluate \eqref{ricci:contraction} in the eleven residue
+algebras of Theorem~\ref{wave:main}. In their ordered monomial
+bases the matrix with columns $1,\Scal_\nabla(t),\ldots,\Scal_\nabla(t)^{511}$ has determinant
+$84$ for $t=0$ and $17$ for $t=1$ in $\mathbb F_{101}$.
+The supplementary script \path{observables/check_ricci_scalar.py} computes
+both determinants from the reconstructed connection coefficients.
+Over $\overline{\mathbb F}_{101}$ the reduced residue algebra is a
+product of $512$ copies of the field. In the evaluation basis the
+power matrix is Vandermonde, so its $512$ scalar values are distinct.
+The reconstruction denominators, $2$, and the $h_b$ are units at the
+residue points. The smooth lifts of Lemma~\ref{centre:hensel} therefore
+retain distinct values of $\Scal_\nabla(t)$. The same scalar-extension argument as
+in Theorem~\ref{wave:main} gives $\mathbb Q[\Scal_\nabla(t)]=C$.
+Since $\Scal_\nabla(t)$ is defined over $\mathbb Q$ and separates the points, its
+real values correspond precisely to the real connections.
+\end{proof}
+
+For the real connection specified by
+$-0.400542<u_3<-0.400541$, the two values lie in
+\[
+ 3.101009500<\Scal_\nabla(0)<3.101009501,\qquad
+ -9.887239612<\Scal_\nabla(1)<-9.887239611.
+\]
+These bounds follow by inserting the certified interval endpoints for
+$m,M_t,X_t,Y_t$ of the worked connection into
+\eqref{geometry:ansatz}, \eqref{geometry:wreconstruction} and
+\eqref{ricci:contraction}, with rational interval arithmetic.
+
+
+\subsection{How separation varies with the metric}\label{observables:generic}
+Corollary~\ref{wave:scales} varies the scales at fixed ratios. Here I
+fix the scales to one and vary the ratios in the family with balanced
+triangle. Let $v$ denote any of
+$\rho_0,\rho_1,\eta,\tau,\kappa,\Scal_\nabla(0),\Scal_\nabla(1)$.
+All seven are regular functions on the localized family. At $q^0$ the
+four equations in four variables have $512$ reduced isolated zeros.
+The fibre Jacobian at each point is invertible since the tangent space
+vanishes. The complex implicit function theorem gives $512$ distinct
+analytic branches on a common neighbourhood. Shrink it so that all
+localization factors, and all pairwise differences of each $v$ on these
+branches, stay nonzero. Over a real ball about $q^0$, conjugation fixes
+the branches through real points and exchanges the remaining $154$
+pairs. Thus exactly $204$ of these branches are real. Wherever the
+entire localized fibre is finite in this ball,
+Corollary~\ref{length:application} bounds its length by $512$ and the
+branches exhaust it.
+
+There is also a nonempty Zariski-open subset of the metric-ratio base
+where every one of the seven observables separates the points of each
+geometric fibre. Intersecting this open with the complement in Theorem~\ref{thm:generic-balance} gives the same separation for the whole regular marked family with neither trace prescribed. Indeed, the real ball meets the dense finite \'etale
+open of Theorem~\ref{generic:degree}, since a proper algebraic subset
+cannot contain a real open ball. On this open the characteristic
+polynomial of multiplication by $v$ in the finite algebra has regular
+coefficients. The discriminants for all seven observables are nonzero at
+such a point of the ball. Inverting their product gives the required
+open. Corollary~\ref{wave:scales} gives the exact homogeneous sector count for every
+positive scale tuple over $q^0$. Determining the count on further
+components of the real ratio space requires additional information.
+
+
+
+\section{Arithmetic certificates and verification}\label{verification:section}
+The new checks can be run together with \texttt{python -B verify.py} from the extracted supplementary archive. They include the unrestricted Jacobian over all eleven residue fields, a direct vertex-level check of its Fourier signs, the two independent wave-trace derivatives, and the exceptional-metric certificates. The old counting replay consists of twenty jobs in each of two execution modes. A fresh run reproduced all twenty-eight mathematical output pairs. The accompanying archive includes the new verification scripts under \path{new_checks/} and the frozen baseline archive \path{Computational_supplement.zip}. The latter contains the exact inputs, the longer
+counting proof (\path{proofs/counting_proof.pdf}) and the verification
+programs. Table~\ref{tab:observables} records the determinants together with
+the values on the real connection of Section~\ref{wave:section}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Separating observables at the reference metric, all scales one.
+The last column gives rounded values for the same certified real point,
+$-0.400542<u_3<-0.400541$.}\label{tab:observables}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Observable & Data used in its evaluation & $\det\bmod101$ & Example value\\
+\midrule
+$\rho_0$ & response to $f_*(t,y)=t$ at any fixed $(0,y)$ & 31 & $-4.216553$\\
+$\rho_1$ & response to $f_*(t,y)=t$ at any fixed $(1,y)$ & 19 & $4.211194$\\
+$\eta$ & difference of the two slice responses & 13 & $8.427746$\\
+$\tau$ & ordinary trace on all vertex functions & 13 & $272.679390$\\
+$\kappa$ & a tensor component in the marked coframe & 44 & $-3.186962$\\
+$\Scal_\nabla(0)$ & antisymmetric lift, slice zero & 84 & $3.101010$\\
+$\Scal_\nabla(1)$ & antisymmetric lift, slice one & 17 & $-9.887240$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To verify the exceptional locus and the positive real arc run
+\begin{verbatim}
+python -B new_checks/verify_balance_dimension.py
+python -B new_checks/verify_exception.py
+\end{verbatim}
+The companion checks \path{check_raw_exception.py} and \path{check_isometries.py} cross-check the unreduced interval residuals and sample metric groups. Full instructions and dependencies are listed in the supplementary archive. The following command from the root of the extracted baseline supplement
+checks the archived counting inputs and the smooth residue witness,
+verifies the path trace identity and the reference-fibre triangle exclusion,
+and recomputes the separating observables, the trace crossing, and the
+worked real connection. It also checks the six source minors used in the
+direct verification at the reference ratios.
+\begin{verbatim}
+python -B verify_revision.py
+\end{verbatim}
+The symbolic calculation in \path{geometry/verify_path_trace.py}
+checks \eqref{geometry:pathtrace-residual} on a matrix with free entries
+on the path support, before imposing the involution.
+For Proposition~\ref{geometry:triangletrace},
+\path{geometry/verify_triangle_balance.py} recomputes the pairwise
+resultants and their common factors over $\mathbb Q$ for both unbalanced
+traces. A second elimination in ratio coordinates is implemented in
+\path{geometry/check_ratio_coordinates.py}.
+The principal spectral calculation is \path{observables/verify_wave_trace.py}.
+The independent \path{observables/check_trace_from_vertices.py} reconstructs
+the two connection blocks from the rational circuit, evaluates the
+operator on vertex indicators, and computes the homogeneous block
+from the two slice indicators. They give the same determinants and the same recorded digests of the
+matrices of powers for both observables.
+Equal determinants for $\eta$ and $\tau$ occur with two different
+matrices. The two local responses are checked in
+\path{observables/verify_endpoint_responses.py} using \eqref{wave:drift}
+and in \path{observables/check_endpoints_from_vertices.py} by applying
+the operator to the time-one indicator at each vertex. Both pairs of
+computations use the same eleven residue algebras, the same modular point
+data, finite-field arithmetic from \path{audit/centre_modular.py},
+and the same ordered power basis on each component.
+The block calculation solves the path and triangle equations, whereas
+the vertex calculation reconstructs the connection from \(u_3\) by the
+rational circuit and contracts the original coefficients on vertex
+functions. The recorded power matrices agree for each observable.
+For the lift-dependent contraction use
+\path{observables/check_ricci_scalar.py}; an independent contraction and
+the modular unit checks are in \path{observables/independent/verify_ricci.py}.
+The independent matrix and minimal-polynomial checks for the marked curvature
+component are under \path{curvature/}. Exact interval arithmetic for
+the worked real connection is in \path{spectral/example/}.
+
+A further check in \path{observables/check_seven.py} starts from the
+eleven modular coordinate witnesses. It reconstructs the spatial blocks
+by linear elimination and computes the characteristic polynomial of
+multiplication by each of the seven observables in Table~\ref{tab:observables}.
+Each polynomial has degree \(512\) and is coprime to its derivative modulo
+\(101\). These multiplication operators act on the algebra of connection
+parameters. The scalar wave operator for any one connection acts on the
+sixteen-dimensional space of vertex functions.
+
+The full counting calculation can be rerun separately. Extract
+\path{frozen/Computational_supplement_anonymous.zip}, install the
+versions in its \path{requirements.txt}, and run from its
+\path{qlc_release/} directory
+\begin{verbatim}
+python -B reproduce.py --output ../qlc-results
+\end{verbatim}
+Choose a fresh output directory outside the extracted package. Paths
+beginning with \path{audit/}, \path{certificates/}, \path{examples/} or
+\path{literature/} in the appendices are relative to this inner
+\path{qlc_release/} directory. Geometry inputs connect the equations to
+their reconstructed tensors. Generic-fibre inputs certify the boundary
+and Jacobian calculations; centre-fibre inputs certify the integer
+eliminant, its real-root count, and the reconstruction circuit.
+
+
+\clearpage
+\appendix
+\numberwithin{equation}{section}
+
+\section{The original connection problem and its exact algebraic model}
+\label{geometry:model}
+
+The sector counted below is specified here before any elimination or
+specialization. Put
+\[
+ Q=q_1q_2q_3,\qquad
+ R_{\mathbb Z}=\mathbb Z[q_1,q_2,q_3,
+                 (2Q\textstyle\prod_i(q_i-1))^{-1}].
+\]
+For the connection problem use its real base change and four independent
+metric scales:
+\[
+ K=(R_{\mathbb Z}\otimes_{\mathbb Z}\mathbb R)
+       [\nu^{\pm1},\lambda_1^{\pm1},\lambda_2^{\pm1},\lambda_3^{\pm1}].
+\]
+The four scales are independent base parameters. The arithmetic certificates
+use unit scales, and Corollary~\ref{wave:scales} varies them over the
+positive real numbers. Write
+\[
+ A_i(0)=\lambda_i,\quad A_i(1)=q_i\lambda_i,\qquad
+ (h_0,h_1,h_2,h_3)(t)
+       =(\nu,-A_1(t),-A_2(t),-A_3(t)).
+\]
+The positive metric parameter slice has
+\(\nu,\lambda_i,q_i>0\). No positivity assumption is used in any of the
+coordinate-ring identities proved in this section.
+
+\subsection{Calculus, bimodule connection, metric and star equations}
+
+Let \(B\) be an arbitrary commutative \(K\)-algebra; in particular it may
+have nilpotents. Set \(B_{\mathbb C}=B[\mathrm i]/(\mathrm i^2+1)\), with
+conjugation fixing \(B\), and let
+\(\mathcal A=(B_{\mathbb C})^{(\mathbb Z/2)^4}\). Translation \(R_i\)
+flips bit \(i\). The differential calculus and star are
+\[
+ e^if=R_i(f)e^i,\quad
+ df=\sum_{i=0}^3(R_i f-f)e^i,\quad de^i=0,\qquad
+ e^i\wedge e^j=-e^j\wedge e^i,\quad (e^i)^*=-e^i.
+\]
+In degree \(r\) the wedges \(e^{i_1}\wedge\cdots\wedge e^{i_r}\)
+with \(0\leq i_1<\cdots<i_r\leq3\) form a free left \(\mathcal A\)-basis.
+All functions on the cube remain in \(\mathcal A\). Only the connection
+and metric coefficients are spatially homogeneous: \(R_1,R_2,R_3\)
+fix them, while \(R_0\) exchanges the two slices \(t=0,1\).
+The diagonal tensor \(g=\sum_i h_i e^i\otimes e^i\) is central,
+symmetric and real, and is nondegenerate because every \(h_i\) is a
+unit. Its inverse pairing is
+\((e^i,e^j)=\delta_{ij}R_i(h_i)^{-1}\).
+
+A bimodule connection consists of \(\nabla\) and a bimodule map \(\sigma\)
+with
+\[
+ \nabla(f\omega)=df\otimes\omega+f\nabla\omega,\qquad
+ \nabla(\omega f)=(\nabla\omega)f+\sigma(\omega\otimes df).
+\]
+Here torsion freedom means \(\wedge\nabla=d\); metric compatibility
+means \(\nabla g=0\), with the induced tensor connection; and star
+preservation means \(\nabla(\omega^*)=\sigma D\nabla\omega\), where
+\(D\) is conjugate tensor flip. No Yang--Baxter equation is imposed.
+
+Let \(s_i\) be the four coordinate translations and
+\(\theta=\sum_i e^i\), so \(df=\theta f-f\theta\).
+The established inner normal form \cite[Proposition~8.11]{orig-book},
+obtained from the two Leibniz rules, is
+\[
+ \nabla\omega=\theta\otimes\omega
+                   -\sigma(\omega\otimes\theta)+\gamma(\omega),
+\]
+where \(\gamma\) is a bimodule map. A bimodule map preserves translation
+degrees. The input degree of \(e^i\) has weight one, whereas every output
+degree \(s_j+s_k\) has weight zero or two, so \(\gamma=0\).
+This is valid over \(B\): vertex idempotents distinguish the translations
+by coefficients \(0,1,-1\), without any reducedness hypothesis.
+
+Use the sign convention
+\(\nabla e^i=\sum_{j,k}C^i{}_{jk}e^j\otimes e^k\).
+Translation degrees and torsion freedom give exactly
+\begin{equation}\label{geometry:ansatz}
+ C^i{}_{ii}=U_i,\qquad
+ C^i{}_{ij}=C^i{}_{ji}=v_{ij},\qquad
+ C^i{}_{jj}=w_{ij}\quad(j\ne i),
+\end{equation}
+with all three-distinct-index coefficients zero. There are \(56\)
+complex coefficient values on both slices: \(8\) values of \(U\),
+\(24\) of \(v\), and \(24\) of \(w\). The braiding is recovered uniquely:
+\begin{equation}\label{geometry:sigma}
+ \sigma^{il}{}_{jk}
+  =\delta_{jl}\delta_{ki}
+    -\mathbf1_{s_i+s_l=s_j+s_k}C^i{}_{jk}.
+\end{equation}
+Indeed, each allowed output has exactly one possible \(l\) in the inner
+connection formula. Conversely this formula is a degree-preserving
+bimodule map and supplies both Leibniz rules.
+
+Expanding the tensor connection gives all metric components as
+\begin{equation}\label{geometry:metriccomponents}
+ E_{pqr}=\delta_{qr}(R_ph_r-h_r)+h_rC^r{}_{pq}
+       +\sum_{i,j}h_iR_i(C^i{}_{jr})\sigma^{ij}{}_{pq}.
+\end{equation}
+The coefficient shifts follow from moving functions past \(e^i\).
+Since the two minus signs in \((e^i)^*=-e^i\) cancel,
+\[
+ D(f e^j\otimes e^k)=R_jR_k(\bar f)e^k\otimes e^j.
+\]
+Thus the basis star components are
+\begin{equation}\label{geometry:starcomponents}
+ T^i{}_{pq}=C^i{}_{pq}
+       +\sum_{j,k}R_jR_k(\overline{C^i{}_{jk}})\sigma^{kj}{}_{pq}.
+\end{equation}
+There are \(128\) metric and \(128\) star components on both slices.
+
+Basis star equations are sufficient on all forms, as follows. Their
+residual is
+\[
+ \nabla e^i+\sigma D\nabla e^i
+       =\theta\otimes e^i-\sigma D\sigma(e^i\otimes\theta).
+\]
+For fixed \(i\), the inputs \(e^i\otimes e^l\) have distinct
+translation degrees \(s_i+s_l\), preserved by \(D\) and \(\sigma\).
+Consequently basis vanishing gives
+\(\sigma D\sigma(e^i\otimes e^l)=e^l\otimes e^i\) separately for every
+\(l\). Semilinearity then yields \((\sigma D)^2=\mathrm{id}\) on all
+tensors, in particular \(\sigma^{-1}=D\sigma D\).
+For
+\[
+ \mathcal R(\omega)=\nabla\omega-\sigma D\nabla(\omega^*)
+\]
+the two Leibniz rules, \((\sigma D)^2=\mathrm{id}\), and
+\(D(\omega^*\otimes df^*)=df\otimes\omega\) show
+\(\mathcal R(f\omega)=f\mathcal R(\omega)\).
+Its vanishing on the basis therefore proves its vanishing on every form.
+Applying this to \(\omega^*\) proves the stated star equation.
+
+\subsection{The declared real scheme and its twenty-three units}
+
+For each of the \(56\) coefficient values introduce independent real
+coordinates \(c_R,c_I\), writing \(c=c_R+\mathrm i c_I\). Let \(I\)
+be generated by the real and imaginary parts of all components
+\eqref{geometry:metriccomponents}--\eqref{geometry:starcomponents}, and
+of the path support equations and, for the family over the ratio base, the
+triangle trace equation
+\begin{equation}\label{geometry:support}
+ v_{13}(0)=v_{31}(0)=0,\qquad
+ \sum_{i=0}^3(U_i(1)-1)=0.
+\end{equation}
+There are \(112\) real coordinate variables before taking this quotient.
+Define, before imposing the equations,
+\[
+ \begin{gathered}
+ x_i(t)=v_{0i}(t),\quad y_i(t)=v_{i0}(t),\quad
+ d_i(t)=x_i(t)+y_i(t)-1,\\
+ X_{t,i}=x_i(1-t),\quad Y_{t,i}=y_i(t),\quad
+ S_t=X_t^{\mathsf T}Y_t.
+ \end{gathered}
+\]
+For two vectors write
+\[
+ E(X,Y)=X_1^2Y_2^2-X_1^2Y_3^2-X_2^2Y_1^2+X_2^2Y_3^2
+                   +X_3^2Y_1^2-X_3^2Y_2^2,
+\]
+and put
+\[
+ A=X_{0,1}Y_{0,2}+X_{0,2}Y_{0,1},\quad
+ B_0=X_{0,2}Y_{0,3}+X_{0,3}Y_{0,2},\quad E_1=E(X_1,Y_1).
+\]
+The notation \(B_0\) here is an edge pairing, not the test algebra \(B\).
+Let \(\mathcal V\) contain both orientations of edges \(12,23\) on
+slice zero and \(12,13,23\) on slice one; it has ten elements. Define
+\begin{equation}\label{geometry:intrinsicopen}
+ \Delta_{\rm reg}=
+ \left(\prod_{i=1}^3d_i(0)(q_i-d_i(0))(q_i-d_i(0)^2)\right)
+           S_0 A B_0 E_1\prod_{v\in\mathcal V}v,
+ \qquad
+ \mathcal Q=\Spec K[c_R,c_I,N(\Delta_{\rm reg})^{-1}]/I,
+\end{equation}
+where \(N(z)=z\bar z\). Write also
+\(\mathcal Q_{\rm pt}=\mathcal Q\) to indicate this fixed marked
+path--triangle sector. This is the precise regular open under study.
+Its factors consist of nine temporal, four completion, and ten active-edge
+factors, hence twenty-three in total.
+
+For any test algebra, \(N(z)\) is a unit if and only if \(z\) is a unit
+in \(B_{\mathbb C}\): if \(N(z)\) is invertible then
+\(z^{-1}=\bar z/N(z)\); conversely conjugation preserves units.
+The inverse of the real element $N(z)$ in $B_{\mathbb C}$ is fixed
+by conjugation, so it lies in $B$; thus this equivalence also holds for
+the norm as an element of $B$.
+A product is invertible in a commutative ring if and only if each factor
+is invertible. Thus \eqref{geometry:intrinsicopen} inverts exactly the
+stated factors even before reality is proved. No pointwise active/inactive
+dichotomy has been used.
+
+\subsection{Eliminating the square coefficients and proving reality}
+
+Antisymmetrizing \eqref{geometry:metriccomponents} in \(p,q\) cancels
+the quadratic terms, because the lower connection indices are symmetric:
+\begin{align}
+ E_{pqr}-E_{qpr}
+  ={}&\delta_{qr}(R_ph_r-h_r)-\delta_{pr}(R_qh_r-h_r)\notag\\
+     &+h_qR_q(C^q{}_{pr})-h_pR_p(C^p{}_{qr}).
+ \label{geometry:antisym}
+\end{align}
+For the six unordered pairs, \(r=p,q\), and the two slices these are
+twenty-four linear equations with distinct \(w\)-pivots
+\(\pm\nu\) or \(\pm A_i(t)\). Their unique solution is
+\begin{align}
+ w_{i0}(t)&=-\nu x_i(1-t)/A_i(t),\notag\\
+ w_{0i}(t)&=\{A_i(1-t)(1-y_i(1-t))-A_i(t)\}/\nu,\notag\\
+ w_{ij}(t)&=A_j(t)v_{ji}(t)/A_i(t)\quad(i,j\text{ spatial},\ i\ne j).
+ \label{geometry:wreconstruction}
+\end{align}
+All pivots are units, so this is reversible elimination of variables in
+coordinate rings, without a radical operation.
+
+For the next formulas suppress \(t\), use a tilde for the opposite
+slice, and put
+\[
+ q_i(t)=A_i(1-t)/A_i(t),\quad m_i=U_i-1,\quad
+ M_{ii}=m_i,\ M_{ij}=v_{ij}\ (i\ne j\text{ spatial}),\quad
+ \widehat y_i=1+q_i(t)(\widetilde y_i-1),
+\]
+\[
+ \widehat L=\begin{pmatrix}m_0&X^{\mathsf T}\\\widehat y&M\end{pmatrix},\qquad
+ L^\sharp=\begin{pmatrix}\widetilde m_0&X^{\mathsf T}\\y&M\end{pmatrix}.
+\]
+Substitution of \eqref{geometry:wreconstruction} into the original
+components gives the exhaustive classification in Table~\ref{tab:metric-components}. Counts include both
+slices and duplicated components.
+\begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Metric-compatibility components after reversible elimination}\label{tab:metric-components}
+\begin{tabular}{p{.31\linewidth}rp{.55\linewidth}}
+\hline
+Indices&Count&Exact component after substitution\\\hline
+\(p=q\)&32&
+\(E_{00r}=-\nu(\widehat LL^\sharp-\Id)_{0r}\),
+\(E_{iir}=A_i(t)(\widehat LL^\sharp-\Id)_{ir}\).\\
+\(p\ne q\), time--space, \(r=p\) or \(q\)&24&
+\(-\nu(d_i\widetilde x_i-x_i)\) for \(r=0\);
+\(A_i(t)(d_i^2-d_ix_i+q_i(t)(x_i-1))\) for \(r=i\).\\
+\(p\ne q\), spatial, \(r=p\) or \(q\)&24&
+\(A_r(t)v_{rj}(v_{pq}+v_{qp}-2)\), where \(j\) is the other index.\\
+Three distinct indices&48&Zero.\\\hline
+\end{tabular}
+\end{minipage}
+\end{center}
+For example the time--space entries follow by inserting the two displayed
+\(w\)-formulas into \eqref{geometry:metriccomponents}; the remaining
+off-diagonal terms have the single possible spatial mixed coefficient.
+For diagonal outputs the four sums are precisely the matrix product shown.
+These identities cover every component and prove equality of the original
+metric ideal and the displayed residual ideal after the reversible linear
+elimination, rather than just equality of field-valued zero sets.
+
+For the star table define \(W_{ij}=C^i{}_{jj}\),
+\(\mathscr Q=\Id-W\), and \(d_{ij}=v_{ij}+v_{ji}-1\).
+Table~\ref{tab:star-components} follows directly from \eqref{geometry:sigma}.
+\begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Star-preservation components after reversible elimination}\label{tab:star-components}
+\begin{tabular}{p{.31\linewidth}rp{.55\linewidth}}
+\hline
+Output indices&Count&Exact star component\\\hline
+\(p=q\)&32&\((\Id-\overline{\mathscr Q}\mathscr Q)_{ip}\).\\
+\(p\ne q\), \(i\in\{p,q\}\)&48&
+\(v_{ij}-d_{ij}R_iR_j(\bar v_{ij})\), with \(j\) the other index.\\
+Three distinct indices&48&Zero.\\\hline
+\end{tabular}
+\end{minipage}
+\end{center}
+Summing mixed orientations yields
+\(1-d_{ij}R_iR_j(\bar d_{ij})\). Thus all \(d_{ij}\) are units.
+Also \(\overline{\mathscr Q}\mathscr Q=\Id\) makes
+\(\mathscr Q\) invertible by the adjugate identity. The degree-zero
+braiding block is \(\mathscr Q^{\mathsf T}\), and the mixed block for
+\(i,j\) has matrix
+\(\left(\begin{smallmatrix}-v_{ij}&1-v_{ji}\\
+1-v_{ij}&-v_{ji}\end{smallmatrix}\right)\)
+and determinant \(d_{ij}\). This also checks invertibility of the entire
+braiding directly.
+
+Now consider one time--space pair on slice zero and abbreviate
+\[
+ x=x_i(0),\quad x'=x_i(1),\quad y=y_i(0),\quad y'=y_i(1),
+ \quad d=x+y-1,\quad d'=x'+y'-1,\quad q=q_i.
+\]
+The metric residuals include
+\[
+ F_d=dx'-x,\qquad F'_d=d'x-x',\qquad
+ H_d=d^2-dx+q(x-1),\qquad (q-d)x=q-d^2.
+\]
+Localization makes \(d,q-d,q-d^2\) units. Hence \(x\) and \(x'=x/d\)
+are units, and the polynomial identity
+\[
+ dF'_d+F_d=x(dd'-1)
+\]
+gives \(dd'=1\). The star residuals are
+\(G=x-d\bar x'\), \(G'=x'-d'\bar x\). The identities
+\[
+ G+F_d=d(x'-\bar x'),\qquad
+ G'+F'_d=d'(x-\bar x)
+\]
+prove \(x,x'\) real in the universal localized coordinate ring.
+Consequently \(d=x/x'\), \(d'=d^{-1}\), \(y=d+1-x\), and
+\(y'=d'+1-x'\) are real as well. This is a statement in the ring:
+\(B_{\mathbb C}=B\oplus\mathrm iB\), so
+\(c-\bar c=2\mathrm i c_I=0\) forces \(c_I=0\), even for nilpotent
+imaginary coordinates.
+
+The temporal entries have therefore been recovered uniquely as
+\begin{equation}\label{geometry:temporal}
+ x=\frac{q-d^2}{q-d},\quad
+ y=\frac{d(q-1)}{q-d},\quad x'=x/d,\quad y'=y/d.
+\end{equation}
+All four are units. They satisfy the opposite-slice conic with
+\((q,d)\) replaced by \((q^{-1},d^{-1})\).
+On slice zero the auxiliary entry is \(\widehat y_i=1+q(y'-1)\).
+The polynomial identity
+\[
+ d(\widehat y_i-y)=-H_d+q(dd'-1-F_d)
+\]
+gives \(\widehat y_i=y\) since \(d\) is a unit. The opposite slice
+satisfies the same identity with the slices interchanged.
+Thus the metric core becomes \(LL^\sharp=\Id\), with
+\[
+ L=\begin{pmatrix}m_0&X^{\mathsf T}\\y&M\end{pmatrix},\qquad
+ L^\sharp=\begin{pmatrix}\widetilde m_0&X^{\mathsf T}\\y&M\end{pmatrix}.
+\]
+A right inverse of a square matrix over a commutative ring is also a left
+inverse: its determinant is a unit, and the adjugate gives the inverse.
+The upper-right block of \(LL^\sharp-L^\sharp L\) is
+\((m_0-\widetilde m_0)X^{\mathsf T}\). Every \(X_i=x'_i\) is a unit,
+so \(m_0=\widetilde m_0=:m\). On each slice put \(P_t=L=L^\sharp\);
+then \(P_t^2=\Id\).
+
+On each active spatial edge one orientation is a declared unit. The metric
+product in the table consequently gives \(v_{ij}+v_{ji}=2\). On the
+inactive path edge both orientations are zero by
+\eqref{geometry:support}. With
+\(H_t=\operatorname{diag}(\nu,-A_1(t),-A_2(t),-A_3(t))\), the
+reconstruction \eqref{geometry:wreconstruction} gives the exact identity
+\[
+ \mathscr Q=-H_t^{-1}P_t^{\mathsf T}H_t.
+\]
+The metric scales are real. Therefore the degree-zero star equations give
+\(P_t\bar P_t=\Id\). Combined with \(P_t^2=\Id\), they imply
+\(\bar P_t=P_t\), with the explicit polynomial certificate
+\[
+ \bar P-P=P(P\bar P-\Id)-(P^2-\Id)\bar P.
+\]
+All \(U,v\), and then all \(w\), are real in the coordinate ring.
+The trace specified in \eqref{geometry:support} is \(\tr P_1=0\).
+
+\begin{lemma}[Forced trace on the regular path]\label{geometry:pathtrace}
+On slice zero the QLC equations on the declared path support imply
+\(\tr P_0=0\) before either slice trace is imposed. Adjoining the path
+trace to \eqref{geometry:support} therefore gives the same localized
+coefficient scheme, including over nonreduced test algebras.
+\end{lemma}
+\begin{proof}
+The derivation of \(P_t^2=\Id\) above uses the metric equations and unit
+pivots independently of either trace. Write \(P=P_0\), \(E=P^2-\Id\),
+\(p=P_{12}=v_{12}(0)\), and \(X_j=P_{0j}\), using indices \(0,1,2,3\).
+The missing edge gives \(P_{13}=0\). Expanding three entries of \(E\)
+then gives the polynomial identity
+\begin{equation}\label{geometry:pathtrace-residual}
+ pX_3\,\tr P=X_3 E_{12}+p E_{03}-X_2 E_{13}.
+\end{equation}
+Indeed, writing \(d_j=P_{jj}\), the three entries on the right are
+\(E_{12}=P_{10}X_2+p(d_1+d_2)\),
+\(E_{03}=X_3(d_0+d_3)+X_2P_{23}\), and
+\(E_{13}=P_{10}X_3+pP_{23}\). The two mixed products cancel.
+The path support makes \(p\) a unit, and \eqref{geometry:temporal}
+makes \(X_3=x_3(1)\) a unit. Division by \(pX_3\) expresses the path
+trace in the localized involution ideal. The identity holds in the
+universal ring, so it survives arbitrary base change.
+\end{proof}
+
+\subsection{The temporal chart and the block problem}
+
+Write \(u_i=y_i(0)\), and set
+\[
+ \alpha_i=q_i-(u_i-1)^2,\qquad \beta_i=q_i+u_i-1.
+\]
+The inverse changes of coordinates, together with every required unit
+identity, are
+\begin{align}
+ u_i&=\frac{d_i(q_i-1)}{q_i-d_i},&
+ \beta_i&=\frac{q_i(q_i-1)}{q_i-d_i},&
+ \alpha_i&=\frac{q_i(q_i-1)(q_i-d_i^2)}{(q_i-d_i)^2},\notag\\
+ d_i&=\frac{q_iu_i}{\beta_i},&
+ q_i-d_i&=\frac{q_i(q_i-1)}{\beta_i},&
+ q_i-d_i^2&=\frac{q_i(q_i-1)\alpha_i}{\beta_i^2}.
+ \label{geometry:chartinverse}
+\end{align}
+They prove isomorphism of the two temporal localizations, including
+nonreduced test algebras. The two slice vectors become exactly
+\begin{equation}\label{geometry:XY}
+ X_{0,i}=\frac{\alpha_i}{q_iu_i},\quad Y_{0,i}=u_i,
+ \qquad
+ X_{1,i}=\frac{\alpha_i}{\beta_i},\quad Y_{1,i}=\frac{\beta_i}{q_i}.
+\end{equation}
+Every entry is a unit, and
+\[
+ z_i=X_{t,i}Y_{t,i}=\alpha_i/q_i,\qquad S=S_0=S_1=\sum_i z_i.
+\]
+Thus the intermediate block problem has
+\[
+ P_t=\begin{pmatrix}m&X_t^{\mathsf T}\\Y_t&M_t\end{pmatrix},\qquad
+ M_0=\begin{pmatrix}a_0&p_0&0\\2-p_0&b_0&s_0\\0&2-s_0&c_0\end{pmatrix},
+\quad
+ M_1=\begin{pmatrix}a_1&p_1&r_1\\2-p_1&b_1&s_1\\2-r_1&2-s_1&c_1\end{pmatrix},
+\]
+subject to \(P_t^2=\Id\), the triangle condition \(\tr P_1=0\), and the
+twenty-three units already declared. Lemma~\ref{geometry:pathtrace}
+gives \(\tr P_0=0\) in this presentation. The subscripts on \(a_t,b_t,c_t\)
+are slice labels, unrelated to the metric scales.
+
+\begin{lemma}\label{geometry:blockcriterion}
+Over any commutative ring with \(2,S=X^{\mathsf T}Y\) invertible, suppose
+\(MY=-mY\), \(X^{\mathsf T}M=-mX^{\mathsf T}\), and
+\(\tr M=-m\). Then the block matrix
+\(P=\left(\begin{smallmatrix}m&X^{\mathsf T}\\Y&M\end{smallmatrix}\right)\)
+is an involution if and only if
+\[
+ F=m^2+S-1=0,\qquad G=\tr(M^2)-m^2-2=0.
+\]
+This is equality of equation ideals after the linear and trace equations.
+\end{lemma}
+\begin{proof}
+Put \(\Pi=YX^{\mathsf T}/S\). The free module of rank three splits
+as \(AY\oplus\ker X^{\mathsf T}\). The second summand is a projective
+module of rank two; the linear equations make \(M\) act by \(-m\) on
+the first summand and by a trace-zero endomorphism \(N\) on the second.
+Locally a trace-zero matrix
+\(\left(\begin{smallmatrix}a&b\\c&-a\end{smallmatrix}\right)\)
+squares to \((a^2+bc)\Id\), half the trace of its square.
+These endomorphism identities glue. It follows that
+\begin{equation}\label{geometry:blockresidual}
+ M^2+YX^{\mathsf T}-\Id=\frac G2(\Id-\Pi)+F\Pi.
+\end{equation}
+The other blocks of \(P^2-\Id\) are \(F\) and the assumed linear
+residuals. Conversely, if \(R_M=M^2+YX^{\mathsf T}-\Id\), then
+\(G=\tr R_M-F\). Both inclusions of ideals follow in the universal
+quotient by the linear and trace equations.
+\end{proof}
+
+The localization at \(S\) is substantive. For example
+\(m=1\), \(X=(1,1,1)^{\mathsf T}\), \(Y=(1,1,-2)^{\mathsf T}\),
+and
+\(M=\left(\begin{smallmatrix}0&-1&0\\-1&0&0\\0&0&-1\end{smallmatrix}\right)\)
+have \(S=0\), the linear and trace equations, and \(F=G=0\), but
+\(M^2+YX^{\mathsf T}-\Id=YX^{\mathsf T}\ne0\).
+This tests the lemma, without asserting that the example is in the
+selected support sector.
+
+\subsection{Path completion and its three scalar equations}
+
+For this subsection \(X,Y\) are the path vectors. Abbreviate
+\[
+ A=X_1Y_2+X_2Y_1,\quad B=X_2Y_3+X_3Y_2,\quad z_i=X_iY_i,
+\]
+\[
+ C=A(z_2+z_3)+B(z_1+z_2),\qquad
+ L=ABm+C,\qquad H_p=AB+4z_2.
+\]
+The six linear equations \(M_0Y=-mY\),
+\(X^{\mathsf T}M_0=-mX^{\mathsf T}\) have the unique solution
+\begin{align}
+ p_0&=\frac{2X_2Y_1}{A},&s_0&=\frac{2X_3Y_2}{B},\notag\\
+ a_0&=-m-\frac{2z_2}{A},&c_0&=-m-\frac{2z_2}{B},&
+ b_0&=-m-\frac{2z_1}{A}-\frac{2z_3}{B}.
+ \label{geometry:pathcompletion}
+\end{align}
+For uniqueness, take \(X_1\) times the first right residual minus
+\(Y_1\) times the first left residual. It is
+\(Ap_0-2X_2Y_1\). The analogous residual at vertex three gives
+\(Bs_0-2X_3Y_2\). Since \(A,B,Y_i\) are units, these determine
+the two edges and all diagonal entries. Direct substitution verifies the
+remaining linear residuals.
+
+After this completion put \(F_1=\tr M_0+m\) and
+\(F_2=\tr(M_0^2)-m^2-2\). Expansion gives
+\begin{align}
+ F_1&=-2L/(AB),\notag\\
+ AB(F_2-2F)+2CF_1+2SH_p&=0.
+ \label{geometry:pathsyzygy}
+\end{align}
+For example \(p_0(2-p_0)=4z_1z_2/A^2\) and
+\(s_0(2-s_0)=4z_2z_3/B^2\); these and the three diagonal squares
+give the second identity. Explicit inverse generator transformations are
+\[
+ F_2=2F+\frac{4CL}{(AB)^2}-\frac{2SH_p}{AB},\qquad
+ H_p=-\frac{AB(F_2-2F)+2CF_1}{2S}.
+\]
+Every denominator is a declared unit. Hence
+\((F,F_1,F_2)=(F,L,H_p)\) as ideals. By Lemmas~\ref{geometry:pathtrace}
+and~\ref{geometry:blockcriterion}, the completed path block is an
+involution exactly when \(F=L=H_p=0\). In particular \(L=0\) still tests
+the completed linear solution against a consequence of the full involution.
+
+\subsection{The exceptional metric locus for triangle balance}
+\label{sec:generic-balance}
+Work over an algebraically closed field of characteristic zero and write
+$Q=\{q\in\mathbb A^3:\prod_i q_i(q_i-1)\ne0\}$.
+Consider the original coefficient equations on the intrinsic regular
+marked support, with both trace equations deleted before solving for either
+spatial block. The four invertible metric scales do not enter the reduced
+block equations.
+
+\begin{theorem}[Generic forced balance]\label{thm:generic-balance}
+There is a closed subset $Z\subset Q$ of dimension at most one such that,
+over $Q\setminus Z$, deletion of both trace equations preserves the
+coefficient scheme. In particular the family with no prescribed block
+traces is generically finite \'etale of degree $512$.
+The first assertion holds over the entire indicated open; the finite
+\'etale statement may require a further shrinking.
+
+\end{theorem}\begin{proof}
+Before trace completion the QLC equations give, on each slice,
+\[
+ P=\begin{pmatrix}m&X^{\mathsf T}\\Y&M\end{pmatrix},
+ \qquad P^2=I,\qquad S=X^{\mathsf T}Y=1-m^2.
+\]
+Here $S,X_i,Y_i$ are units. A nonbalanced involution has an eigenvalue
+$s=\pm1$ of multiplicity three: the temporal off-diagonal entries exclude
+a scalar matrix. Then $P-sI$ has rank one and $m-s\ne0$. Its minors give
+$(m-s)M_{ij}=Y_iX_j$ for $i\ne j$. The missing path edge contradicts this
+identity, so the path is balanced for all ratios. On a putatively
+unbalanced triangle set $y_i=Y_i$ and $k=2(m-s)$. There the active
+edge equations give
+\[
+ X_i y_j+X_j y_i=k\qquad (i\ne j).
+\]
+Put $y_i=t r_i$, $r=(1,a,b)$, $D=ab$, $g_i=r_i^2(1+a+b-2r_i)$.
+Dividing by $y_i y_j$ solves the three linear equations for $X_i/y_i$.
+Inserting $m=s+k/2$ into $m^2+\sum_i X_i y_i=1$, and using $k\ne0$, gives
+\begin{equation}
+ n=-2sD-\sum_i g_i,\qquad k=2n/D,\qquad
+ z_i=X_i y_i=ng_i/D^2,\qquad m=s+n/D.
+ \label{eq:exception-shape}
+\end{equation}
+Thus $m,z_i$ depend only on the shape $(a,b)\in(\mathbb G_m)^2$.
+The temporal equations read $z_i=1-q_i(y_i-1)^2$ and
+$u_i=1+q_i(y_i-1)$. First suppose all $y_i\ne1$. Then
+\[
+ q_i=\frac{1-z_i}{(t r_i-1)^2},\qquad
+ u_i=\frac{t r_i-z_i}{t r_i-1}.
+\]
+Let $A=z_1u_2/u_1+z_2u_1/u_2$ and $B=z_2u_3/u_2+z_3u_2/u_3$.
+The independent path constraints are
+\[
+ H=AB+4z_2=0,\qquad
+ L=mAB+(z_2+z_3)A+(z_1+z_2)B=0.
+\]
+Write $U_i=t r_i-z_i$, $V_i=t r_i-1$. For the edge $ij$ set
+\[
+ N_{ij}=z_iU_j^2V_i^2+z_jU_i^2V_j^2,\qquad
+ D_{ij}=U_iU_jV_iV_j .
+\]
+Then $A=N_{12}/D_{12}$ and $B=N_{23}/D_{23}$. Clearing both equations
+with $D_{12}D_{23}$ produces polynomials $h,\ell$ of degree at most eight
+in $t$. At $(a,b)=(3/2,2)$ their degrees are both eight and they are
+coprime for each sign, as checked below. Their $t$-resultant is
+therefore a nonzero function of shape. Its vanishing confines the shape
+image to a set of dimension at most one.
+
+It remains to control shapes with a positive-dimensional fibre in $t$.
+Both equations then vanish identically in $t$, hence at $t=\infty$,
+where $u_i\to1$. Write
+\[
+ H_\infty=(z_1+z_2)(z_2+z_3)+4z_2,\qquad
+ L_\infty=(m+2)(z_1+z_2)(z_2+z_3).
+\]
+Since $z_2$ is a unit, simultaneous vanishing implies $m+2=H_\infty=0$.
+Their reduced numerators in $\mathbb Q[a,b]$ are coprime for each sign.
+Thus only finitely many shapes have a positive-dimensional fibre.
+Away from these shapes the projection is quasi-finite; over them $t$
+has dimension at most one. This bounds the dimension of the full locus
+in $(a,b,t)$, and hence of its $q$-image, by one.
+
+If just $y_j=1$, then $t=1/r_j$ and $z_j=u_j=1$. For $i\ne j$ use
+$u_i=(r_i-r_jz_i)/(r_i-r_j)$ in $H$. Its cleared numerator and the
+reduced numerator of $z_j-1$ are coprime. This needs two checks per
+sign, with $j$ the endpoint or the middle of the path; reversal of
+the path exchanges the endpoints, and normalization to $r_1=1$ is
+invertible. Consequently only finitely many shapes occur; each leaves
+at most the single ratio $q_j$ free. If two coordinates equal one,
+the corresponding $X_i$ equal one and their pair fixes $k=2$. For the
+remaining index $l$ one gets $X_l+y_l=2$, hence
+$(q_l-1)(y_l-1)^2=0$. Since $q_l\ne1$, all three coordinates equal one.
+This would give $m=s+1$, violating $m^2+3=1$ for either sign.
+
+For reproducibility the degree and gcd checks are listed together.
+Each gcd degree in the table is zero in the specified rational
+polynomial ring. The first uses the two degree-eight cleared
+polynomials at $(3/2,2)$. The other three use bivariate polynomials in
+$a,b$; $H_j$ denotes $H$ after the indicated $y_j=1$ substitution
+and denominator clearing. All data are given by
+\eqref{eq:exception-shape} and the two edge formulas.
+\[
+\setlength{\arraycolsep}{3.6pt}\begin{array}{c|cc|cccc}
+ s&\deg_t h&\deg_t\ell
+ &\deg\gcd(h,\ell)&\deg\gcd(m+2,H_\infty)
+ &\deg\gcd(z_1-1,H_1)&\deg\gcd(z_2-1,H_2)\\\hline
+ -1&8&8&0&0&0&0\\
+ +1&8&8&0&0&0&0
+\end{array}
+\]
+The supplementary script \texttt{verify\_balance\_dimension.py} executes
+these polynomial operations over $\mathbb Q$. Coprime polynomials in two
+variables over $\mathbb Q$ have no common geometric curve: conjugating
+a common absolutely irreducible factor and multiplying its conjugates
+would give a common rational factor.
+
+Take $Z$ to be the closure of the unbalanced image. Its dimension is at
+most one by the preceding argument. On the complement
+$(I+P)/2$ has rank two in every geometric fibre. Its image and kernel are
+finite projective and locally free of rank two, so its trace is exactly
+two in the coordinate ring, including nilpotents. This proves the
+scheme assertion. Intersecting with the finite \'etale open of the
+balanced family gives the degree assertion.\end{proof}
+
+
+
+\subsection{A real curve with an unbalanced triangle}
+\label{sec:real-unbalanced}
+The exceptional image meets the interior of the positive metric-ratio region.
+In particular, the generic balance result has an actual exception among
+Lorentz-signature metrics even with all regularity factors retained.
+
+\begin{proposition}\label{prop:exceptional-arc}
+There is a real-analytic arc of pairwise distinct positive metric-ratio
+triples carrying real, regular, spatially homogeneous path--triangle
+connections with $\operatorname{tr}P_0=0$ and $\operatorname{tr}P_1=2$.
+One triple on the arc belongs to the open box
+\[
+(0.478,0.480)\times(0.580,0.582)\times(4.181,4.184).
+\]
+All four independent metric scales may be set to one.
+\end{proposition}
+
+\begin{proof}
+Use the rank-one parametrization with majority eigenvalue $s=1$. Write
+$Y=(ac,c,bc)^{\mathsf T}$ on the triangle, set $T=\sum_iY_i$,
+$D=\prod_iY_i$ and put
+\[
+ B_i=Y_i(T-2Y_i)/(2D),\quad
+ k=-4\bigl(1+\textstyle\sum_iY_i B_i\bigr),\quad
+ X_i=kB_i,\quad m=1+k/2,\quad z_i=X_iY_i .
+\]
+On the open where $Y_i\ne1$, put $q_i=(1-z_i)/(Y_i-1)^2$,
+$u_i=1+q_i(Y_i-1)$, and $X_{0,i}=z_i/u_i$.
+For the two consecutive path edges let
+$A=X_{0,1}u_2+X_{0,2}u_1$ and $B=X_{0,2}u_3+X_{0,3}u_2$.
+The two remaining path equations, with the first one divided by $AB$, are
+\[
+ F=(\ell,h),\qquad
+ \ell=m+(z_1+z_2)/A+(z_2+z_3)/B,\qquad h=AB+4z_2 .
+\]
+A regular real zero reconstructs a connection. Indeed, the temporal
+relations follow from the formulas for $q_i,u_i$, and
+$m^2+\sum z_i=1$ by the definition of $k$.
+The path is the balanced completion with $Y_0=u$.
+On the other slice take the full block
+\[
+ P_1=I+\frac{1}{m-1}\binom{m-1}{Y}
+                    \begin{pmatrix}m-1&X^{\mathsf T}\end{pmatrix}.
+\]
+The rank-one summand has trace $(m-1)+\sum z_i/(m-1)=-2$, so
+$P_1^2=I$ and $\operatorname{tr}P_1=2$. Its active pairs sum to two
+by $X_iY_j+X_jY_i=k=2(m-1)$. This supplies the spatial block directly
+without using balanced triangle completion. With all coefficients real,
+these involutions and edge equations satisfy the metric and star component
+tables by the square-coefficient reconstruction.
+
+For completeness we give the small interval certificate for existence.
+Set $a=2$. In the variables $(b,c)$ take the closed sup-norm box $Q$ of
+radius $10^{-10}$ about
+\[
+ p=(-2.036824013762368,-0.329608417919346),\qquad
+ K=\begin{pmatrix}-0.010526&0.157857\\0.101471&-1.197090\end{pmatrix}.
+\]
+Here and below terminating decimals denote exact rationals. Substitution
+with outward interval arithmetic gives
+\[
+ \|KF(p)\|_\infty<10^{-13},\qquad
+ \sup_{Q}\|I-KD_{(b,c)}F\|_\infty<10^{-3}.
+\]
+The $q_i$ lie in the stated intervals and the absolute value of each of
+the 23 factors of the original regular open exceeds $1/10$ throughout
+$Q$. The factors are evaluated before any trace constraint, using
+$d_i=u_i/Y_i$ and the explicit off-diagonal entries of the two blocks.
+These inequalities are reproduced by \texttt{verify\_exception.py}
+with integer arithmetic and directed divisions on a $10^{-32}$ grid.
+The map $v\mapsto v-KF(v)$ takes $Q$ strictly into itself and is a
+contraction there. As $K$ is nonsingular, its unique fixed point solves
+$F=0$. This establishes a real root and verifies all denominators at it.
+
+The displayed derivative norm also gives invertibility of $D_{(b,c)}F$ at
+the root. The real-analytic implicit function theorem gives $b(a),c(a)$
+near $a=2$. Evaluating
+$(b',c')^{\mathsf T}=-(D_{(b,c)}F)^{-1}\partial_a F$ by the
+two-by-two determinant formula in the same box yields
+\[
+ 0.158<\left.\frac{d}{da}q_1(a,b(a),c(a))\right|_{a=2}<0.162.
+\]
+Thus the metrics vary along the arc. Positivity, nonvanishing of all
+units, and local injectivity of $q_1$ persist on a smaller interval.
+\end{proof}
+
+\begin{corollary}\label{cor:opposite-exception}
+The opposite triangle multiplicity, $\operatorname{tr}P_1=-2$, also
+occurs on a real-analytic arc of distinct positive metric-ratio triples.
+\end{corollary}
+\begin{proof}
+Keep $a=2$ at the centre and take $s=-1$ in the same rank-one formulas,
+so $k=-4(s+\sum Y_iB_i)$, $m=s+k/2$, and the full triangle block is
+$sI+\binom{m-s}{Y}\begin{pmatrix}m-s&X^{\mathsf T}\end{pmatrix}/(m-s)$.
+Its rank-one summand has trace $-2s$. The same checker with radius
+$10^{-10}$, centre $p=(3.360090717700111,1.286764151068049)$ and
+\[
+ K=\begin{pmatrix}0.237496&-0.027293\\0.233489&0.107745\end{pmatrix}
+\]
+gives the same two contraction bounds. Each original unit has absolute
+value greater than $0.015$. The ratios lie respectively in $(0.090,0.092)$,
+$(7.809,7.812)$, $(0.119,0.122)$, and $-0.187<dq_1/da<-0.186$ at
+the root. The contraction and implicit-function arguments apply.
+\end{proof}
+
+\begin{corollary}
+For each of the triangle traces $+2$ and $-2$, the Zariski closure of the corresponding image in $Q$ has dimension exactly one.
+\end{corollary}
+\begin{proof}
+The upper bound is Theorem~\ref{thm:generic-balance}. Proposition~\ref{prop:exceptional-arc} and Corollary~\ref{cor:opposite-exception} supply infinitely many distinct ratios for the respective signs. A zero-dimensional closed subset of a scheme of finite type over a field has only finitely many geometric points.
+\end{proof}
+
+
+\subsection{Triangle balance at the reference ratios}
+
+\begin{proposition}[Forced triangle trace at \(q^0\)]\label{geometry:triangletrace}
+At \(q^0=(4/3,12/11,3/4)\), the QLC equations on the regular marked
+path--triangle support imply \(\tr P_1=0\). Deleting the triangle trace
+from \eqref{geometry:support} leaves the same coefficient scheme over
+the four invertible metric scales, with the intrinsic localization
+\eqref{geometry:intrinsicopen}.
+\end{proposition}
+\begin{proof}
+Work first at a geometric point of the scheme obtained by deleting the
+trace equation. In this proof let \(X_i=X_{1,i},Y_i=Y_{1,i}\) denote the
+entries of the slice-one vectors \(X,Y\), and put \(M=M_1\).
+The involution \(P_1^2=\Id\), the active-edge sums
+\(M_{ij}+M_{ji}=2\), and the temporal relations \eqref{geometry:XY}
+were derived before triangle completion. They give
+\[
+ z_i=X_iY_i=1-q_i(Y_i-1)^2,\qquad m^2+\sum_i z_i=1.
+\]
+Since the \(X_i\) are units, \(P_1\ne\pm\Id\). A nonzero trace would
+therefore give one eigenvalue \(s=\pm1\) of multiplicity three.
+Then \(P_1-s\Id\) has rank one, and \(m-s\ne0\) because
+\((m-s)(m+s)=-S\) is a unit. Its two-by-two minors give
+\((m-s)M_{ij}=Y_iX_j\) for \(i\ne j\). Hence every
+\(X_iY_j+X_jY_i\) for \(i\ne j\) equals \(2(m-s)\).
+
+Put \(x=Y_1,\ y=Y_2,\ a=X_1y+X_2x,\ D=X_1y-X_2x\).
+If \(D=0\), the proportional rows \((X_1,x),(X_2,y)\) have the same
+nonzero pairing \(a\) with \((Y_3,X_3)\), so they coincide.
+Substitution gives \(E(X,Y)=0\), contrary to the intrinsic unit \(E_1\).
+Thus \(D\ne0\), and the two pairings with the third index give
+\[
+ Y_3=\frac{a(y-x)}D,\qquad X_3=\frac{a(X_1-X_2)}D,\qquad
+ m=s+a/2,
+\]
+where \(X_i=[1-q_i(Y_i-1)^2]/Y_i\) for \(i=1,2\).
+Set \(u_i=1+q_i(Y_i-1)\). By \eqref{geometry:XY}, the path vectors
+have entries \(X_{0,i}=z_i/u_i,\ Y_{0,i}=u_i\).
+Thus \(A=z_1u_2/u_1+z_2u_1/u_2\) and
+\(B=z_2u_3/u_2+z_3u_2/u_3\). The path identity
+\eqref{geometry:pathsyzygy} forces \(AB+4z_2=0\) independently of the
+triangle trace.
+
+For each sign \(s\), form the reduced numerators in \(\mathbb Q(x,y)\) of
+\[
+ z_3-1+q_3(Y_3-1)^2,\qquad m^2+\sum_i z_i-1,\qquad AB+4z_2,
+ \qquad z_i=X_iY_i .
+\]
+All denominators are nonzero at a candidate point, which must therefore
+annihilate the three numerators. Their bidegrees are \((7,7),(8,8),(9,11)\),
+respectively. For each retained coordinate \(w\), the GCD over \(\mathbb Q\)
+of the three pairwise resultants eliminating the other coordinate is,
+up to a nonzero rational factor,
+\[
+ w^{37}(w-1)^8[1-q_i(w-1)^2]^{12},\qquad
+ (w,i)=(x,1)\ \text{or}\ (y,2).
+\]
+The supplement's \path{geometry/verify_triangle_balance.py} verifies these
+identities directly for both signs. Each projected coordinate must
+annihilate its GCD. Since \(x,y,z_1,z_2\) are units, this forces \(x=y=1\),
+whence \(X_1=X_2=1\) and \(D=0\), a contradiction.
+
+Finally, the image of the idempotent \((\Id+P_1)/2\) is locally free.
+The preceding exclusion gives rank two at every geometric point, so in
+a local basis the idempotent has trace two in the coordinate ring
+itself. Hence \(\tr P_1=0\) in that ring, including over nonreduced test
+algebras. The proof fixes \(q^0\) and uses no specialization of the scales.
+\end{proof}
+
+\subsection{Triangle completion and an explicit invariant residual}
+
+Now \(X,Y\) are the triangle vectors. The unknowns
+\((a_1,b_1,c_1,p_1,r_1,s_1)\) are determined by the three right
+linear equations, the first two left equations, and the trace. Their matrix
+and right-hand side are
+\[
+ \mathcal T=\begin{pmatrix}
+ Y_1&0&0&Y_2&Y_3&0\\
+ 0&Y_2&0&-Y_1&0&Y_3\\
+ 0&0&Y_3&0&-Y_1&-Y_2\\
+ X_1&0&0&-X_2&-X_3&0\\
+ 0&X_2&0&X_1&0&-X_3\\
+ 1&1&1&0&0&0
+ \end{pmatrix},\qquad
+ \mathbf b=\begin{pmatrix}
+ -mY_1\\-2Y_1-mY_2\\-2Y_1-2Y_2-mY_3\\
+ -mX_1-2X_2-2X_3\\-mX_2-2X_3\\-m
+ \end{pmatrix}.
+\]
+Expansion of its determinant gives \(\det\mathcal T=Y_3E(X,Y)\),
+which is a unit on the chosen open. Thus the solution is unique over every test
+ring. The omitted third left equation follows from
+\[
+ X^{\mathsf T}(MY+mY)=(X^{\mathsf T}M+mX^{\mathsf T})Y
+\]
+and the unit \(Y_3\).
+Define polynomial numerators, in the displayed coordinate order, by
+\[
+ (\Theta_a,\Theta_b,\Theta_c,\Theta_p,\Theta_r,\Theta_s)^{\mathsf T}
+       =\operatorname{adj}(\mathcal T)\mathbf b/Y_3.
+\]
+Each component of the numerator is divisible by \(Y_3\) in the integer
+polynomial ring; this can equivalently be checked by the determinant
+expansion just specified. Thus this is an explicit polynomial definition,
+not a choice of a rational solution. The completed matrix is \(M_1=\mathcal N/E\),
+where
+\[
+ \mathcal N=\begin{pmatrix}
+ \Theta_a&\Theta_p&\Theta_r\\
+ 2E-\Theta_p&\Theta_b&\Theta_s\\
+ 2E-\Theta_r&2E-\Theta_s&\Theta_c
+ \end{pmatrix}.
+\]
+Let \(G_{\rm num}=\tr(\mathcal N^2)-(m^2+2)E^2\) and
+\(Q_\triangle=[m^2]G_{\rm num}\). One has the polynomial identity
+\begin{equation}\label{geometry:trianglesyzygy}
+ G_{\rm num}=Q_\triangle F-2S H_{\rm tri}(X,Y,m).
+\end{equation}
+Here \(Q_\triangle\) is independent of \(m\), and the following
+orbit formulas give an explicit residual \(H_{\rm tri}=H_0+mH_1\).
+Write \(z_i=X_iY_i\), \(a_{ij}=X_iY_j+X_jY_i\). For a monomial
+\(f\), \(\Orb(f)\) denotes the sum of its distinct simultaneous
+\(S_3\)-images, permuting vertex and unordered-edge labels. Set
+\begin{align}
+ H_1={}&16\Orb(z_1z_2a_{12})+8\Orb(z_1a_{12}a_{23})
+          -4\Orb(a_{12}^3)+4\Orb(a_{12}^2a_{13}),\notag\\
+ H_0={}&16\Orb(z_1^2z_2)+16\Orb(z_1^2a_{23})+32z_1z_2z_3\notag\\
+ &-4\Orb(z_1z_2a_{12}^2)+16\Orb(z_1z_2a_{13})
+       -4\Orb(z_1a_{12}a_{13}a_{23})\notag\\
+ &+8\Orb(z_1a_{12}a_{23})+\Orb(a_{12}^4)+4\Orb(a_{12}^3)\notag\\
+ &-2\Orb(a_{12}^2a_{13}^2)-4\Orb(a_{12}^2a_{13})
+       +16a_{12}a_{13}a_{23}.
+ \label{geometry:invariants}
+\end{align}
+The identity \eqref{geometry:trianglesyzygy} is an identity after the
+bilinear substitution, with no algebraically independent extra bilinear
+variables. In particular
+\[
+ 4z_1z_2z_3+a_{12}a_{13}a_{23}
+        -z_1a_{23}^2-z_2a_{13}^2-z_3a_{12}^2=0
+\]
+holds identically. Equations \eqref{geometry:trianglesyzygy} and
+\eqref{geometry:invariants} are directly verified by replacing each
+\(\Theta\) with the adjugate definition and expanding; they are finite
+integer polynomial identities. The accompanying executable certificate
+performs exactly this expansion, including all six numerators, all seven
+linear/trace constraints, and the displayed orbit polynomial.
+
+Since \(2,S,E\) are units,
+\[
+ (F,\tr(M_1^2)-m^2-2)=(F,H_{\rm tri})
+\]
+after completion. Indeed
+\(E^2(\tr(M_1^2)-m^2-2)=Q_\triangle F-2SH_{\rm tri}\)
+exhibits both generator transformations. Lemma
+\ref{geometry:blockcriterion} now gives equivalence with the full
+trace-zero triangle involution.
+
+\subsection{The four-variable family, its cleared equations and exact open}
+
+Use \eqref{geometry:XY}, and use \(A,B\) for the path pairings from
+now on. The resulting family has four coordinates \((u_1,u_2,u_3,m)\)
+and exactly four rational equations:
+\begin{equation}\label{geometry:four}
+ \boxed{\begin{aligned}
+ H_p&=AB+4z_2=0,\\
+ L&=ABm+A(z_2+z_3)+B(z_1+z_2)=0,\\
+ F&=m^2+\sum_i z_i-1=0,\\
+ H_{\rm tri}&=H_0(z,a_1)+mH_1(z,a_1)=0.
+ \end{aligned}}
+\end{equation}
+In the last equation \((a_1)_{ij}=X_{1,i}Y_{1,j}+X_{1,j}Y_{1,i}\).
+Denote this localized scheme over \(R_{\mathbb Z}\) by \(\mathcal X\).
+The open is intrinsically defined by the temporal, completion and active
+edge units above. The next formulas give its exact polynomial inventory.
+
+Put
+\[
+ \Ab=q_2\alpha_1u_2^2+q_1\alpha_2u_1^2,\qquad
+ \Bb=q_3\alpha_2u_3^2+q_2\alpha_3u_2^2,\qquad
+ \overline S=Q\sum_i\alpha_i/q_i.
+\]
+Then
+\(A=\Ab/(q_1q_2u_1u_2)\) and
+\(B=\Bb/(q_2q_3u_2u_3)\). Table~\ref{tab:intrinsic-units} gives the full inventory.
+\begin{center}\small
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Intrinsic units and their cleared polynomial factors}\label{tab:intrinsic-units}
+\begin{tabular}{p{.29\linewidth}p{.55\linewidth}r}
+\hline
+Intrinsic units&Cleared polynomial factors&Count\\\hline
+Temporal chart&\(u_i,\alpha_i,\beta_i\ (i=1,2,3)\)&9\\
+\(S\)&\(\overline S\)&1\\
+\(A,B\)&\(\Ab,\Bb\)&2\\
+Four path entries&\(q_1\alpha_2u_1^2,\ q_2\alpha_1u_2^2,
+q_2\alpha_3u_2^2,\ q_3\alpha_2u_3^2\)&4\\
+\(E_1\), six triangle entries&The seven polynomials defined immediately below&7\\\hline
+\end{tabular}
+\end{minipage}
+\end{center}
+For example
+\[
+ p_0=2q_1\alpha_2u_1^2/\Ab,\qquad
+ 2-p_0=2q_2\alpha_1u_2^2/\Ab,
+\]
+and the other two path entries have the analogous formulas with \(\Bb\).
+Some listed factors are redundant on this open. They are retained, so no
+change of sector is hidden in simplification.
+
+For a triangle polynomial \(J=\sum c_{x,y,k}X^xY^ym^k\), define
+\[
+ b_i(J)=\max_{c_{x,y,k}\ne0}(x_i-y_i),\quad
+ c_i(J)=\max_{c_{x,y,k}\ne0}y_i,\qquad
+ \mathcal C_1(J)=\left(\prod_i\beta_i^{b_i(J)}q_i^{c_i(J)}\right)
+                      J(X_1,Y_1,m).
+\]
+Termwise use of \eqref{geometry:XY} shows that this is a polynomial:
+the exponents are \(b_i+y_i-x_i\ge0\) and \(c_i-y_i\ge0\).
+All clearing monomials are units on the temporal chart. The remaining
+seven factors are precisely
+\[
+ \begin{gathered}
+ \mathcal C_1(E),\quad
+ \tfrac12\mathcal C_1(\Theta_p),\quad
+ \tfrac12\mathcal C_1(2E-\Theta_p),\quad
+ -\tfrac12\mathcal C_1(\Theta_r),\quad
+ \tfrac12\mathcal C_1(2E-\Theta_r),\quad
+ \tfrac12\mathcal C_1(\Theta_s),\quad
+ -\tfrac12\mathcal C_1(2E-\Theta_s).
+ \end{gathered}
+\]
+The constant signs and factors \(2\) are units. Since the six completed
+triangle entries are \(\Theta/E\) or \((2E-\Theta)/E\), the polynomial
+and intrinsic opens agree over every test algebra.
+
+For a polynomial rather than rational presentation, adjoin five graph
+coordinates \(\xi,\eta,c_{12},c_{13},c_{23}\). Here \(\eta\) is the
+graph coordinate representing \(B\) in the archived equations.
+The temporal eigenvalue in Section~\ref{wave:section} uses a separate
+convention. The graph equations are
+\begin{align}
+ q_1q_2u_1u_2\xi-\Ab&=0,&
+ q_2q_3u_2u_3\eta-\Bb&=0,\notag\\
+ q_iq_j\beta_i\beta_j
+ (c_{ij}-X_{1,i}Y_{1,j}-X_{1,j}Y_{1,i})&=0
+ &&(ij=12,13,23).
+ \label{geometry:graph}
+\end{align}
+Their coefficients on the new variables are units, so these variables
+adjoin unique regular sections. The other four polynomial generators are
+\begin{equation}\label{geometry:cleared}
+ \begin{split}
+ &q_2(\xi\eta+4\alpha_2/q_2),\\
+ &Q\{\xi\eta m+\xi(z_2+z_3)+\eta(z_1+z_2)\},\\
+ &Q(m^2+z_1+z_2+z_3-1),\\
+ &-Q^4\{H_0(z,c)+mH_1(z,c)\}.
+ \end{split}
+\end{equation}
+They are integer polynomials; the base units clear all denominators.
+Together \eqref{geometry:graph} and \eqref{geometry:cleared} give the
+nine-generator presentation of the same localized four-variable family.
+The complete coefficients of these generators and of all twenty-three
+factors are supplied, and the symbolic certificate checks the displayed
+definitions against every coefficient.
+
+\subsection{Binding the ten-equation source and the centre equations}
+\label{geometry:centre-source}
+
+An alternative polynomial presentation keeps the six triangle entries
+\((a,b,c,p,r,t)=(a_1,b_1,c_1,p_1,r_1,s_1)\). Put
+\[
+ M=\begin{pmatrix}a&p&r\\2-p&b&t\\2-r&2-t&c\end{pmatrix},\qquad
+ \mathcal K=\Ab(q_3\alpha_2+q_2\alpha_3)u_3
+             +\Bb(q_2\alpha_1+q_1\alpha_2)u_1.
+\]
+The ten literal source equations used in the exact computation are the
+following polynomials, in the coordinate order
+\((u_1,u_2,u_3,m,a,b,c,p,r,t)\):
+\begin{align}
+ &Q(m^2-1)+\sum_iq_{i+1}q_{i+2}\alpha_i,\notag\\
+ &\Ab\Bb+4Q\alpha_2u_1u_2^2u_3,\qquad
+ m\Ab\Bb+u_2\mathcal K,\notag\\
+ &\sum_{j=1}^3(M_{ij}+m\delta_{ij})\beta_jq_{j+1}q_{j+2}
+                    \quad(i=1,2,3),\notag\\
+ &\sum_{j=1}^3(M_{ji}+m\delta_{ij})\alpha_j\beta_{j+1}\beta_{j+2}
+                    \quad(i=1,2),\notag\\
+ &a+b+c+m,\notag\\
+ &a^2+b^2+c^2+2\{p(2-p)+r(2-r)+t(2-t)\}-m^2-2.
+ \label{geometry:tensource}
+\end{align}
+The indices on \(q,\alpha,\beta\) are cyclic modulo three. To verify
+scheme equivalence, set
+\(D_p=q_1q_2^2q_3u_1u_2^2u_3\), a temporal unit.
+The first three source rows are exactly \(QF,D_pH_p,D_pL\).
+The next three are \(Q(MY_1+mY_1)_i\); the next two are
+\((\beta_1\beta_2\beta_3)(X_1^{\mathsf T}M+mX_1^{\mathsf T})_i\).
+The last two are the trace and trace-square residuals. All multipliers
+are units. The triangle linear system is invertible on the declared
+\(Y_{1,3}E_1\) open. The omitted left equation and the inverse
+transformations in \eqref{geometry:trianglesyzygy} therefore prove
+equivalence with \eqref{geometry:four} as localized schemes. A separate
+exact integer-polynomial comparison checks every literal coefficient of
+\eqref{geometry:tensource}; it is not a modular comparison.
+
+One must also specify the representative used to eliminate \(m\). Since
+\(z_2=\alpha_2/q_2\) is a unit, define
+\[
+ m_* = C/(4z_2).
+\]
+The exact identity
+\begin{equation}\label{geometry:melimination}
+ L=AB(m-m_*)+m_*H_p
+\end{equation}
+gives \((H_p,L)=(H_p,m-m_*)\) on the path-completion open.
+The expression \(-C/(AB)\), obtained from \(L=0\) alone, agrees with
+\(m_*\) modulo \(H_p\); they are not identical rational functions.
+Indeed their difference is \(CH_p/(4z_2AB)\).
+
+At \(q^0=(4/3,12/11,3/4)\), eliminating \(m=m_*\) gives the three
+primitive integer centre numerators \(P_p,P_F,P_T\), of respective
+\(u_1\)-degrees \(2,6,10\). Their canonical scalar identities are
+\eqref{centre:source1}--\eqref{centre:source3}. Every multiplier is a
+declared unit. The binding checker reconstructs these rational residuals
+over \(\mathbb Q[u_1,u_2,u_3]\), checks zero remainder after division by
+the complete supplied polynomial, and verifies all multiplier factors.
+Thus these are equalities of localized ideals over \(\mathbb Q\).
+
+\subsection{Inverse reconstruction and the scheme-theoretic conclusion}
+
+\begin{theorem}\label{geometry:bridge}
+The real scheme \(\mathcal Q\) of
+\eqref{geometry:intrinsicopen} is isomorphic over \(\Spec K\) to
+\(\mathcal X\times_{\Spec R_{\mathbb Z}}\Spec K\).
+All imaginary connection coordinates vanish in its coordinate ring.
+The isomorphism is natural over arbitrary commutative \(K\)-algebras,
+including nonreduced algebras. It identifies actual real star-preserving
+connections with the real points of \(\mathcal X\); its complexification
+is the complexification of this real algebraic model.
+\end{theorem}
+\begin{proof}
+The forward construction has already been carried out in the universal
+localized coordinate ring. It reads
+\(d_i=x_i(0)+y_i(0)-1\), \(u_i=y_i(0)\), \(m=U_0(0)-1\), and
+the spatial \(M_t\) from the original coefficients. The component tables
+and unit pivots prove reality, common \(m\) and the two block
+involutions. Lemma~\ref{geometry:pathtrace} gives the path trace and
+\eqref{geometry:support} specifies the triangle trace. The temporal coordinate inverse, unique path and triangle
+completions, and the two residual identities prove all four equations
+\eqref{geometry:four}. The explicit factor inventory proves that this
+map lands in the exact declared open.
+
+Conversely, start with an \(\mathcal X\)-point over a \(K\)-algebra.
+Set \(d_i=q_iu_i/\beta_i\), and reconstruct all time--space entries
+by \eqref{geometry:temporal}; equivalently use the two vectors
+\eqref{geometry:XY}. Construct \(M_0\) by
+\eqref{geometry:pathcompletion} and \(M_1=\mathcal N/E\) by the
+adjugate formula. The inverse ideal identities in
+\eqref{geometry:pathsyzygy} and \eqref{geometry:trianglesyzygy}, with
+Lemma \ref{geometry:blockcriterion}, give both trace-zero block
+involutions. Set
+\[
+ U_0(0)=U_0(1)=1+m,\qquad
+ U_i(t)=1+(M_t)_{ii},\qquad v_{ij}(t)=(M_t)_{ij}
+       \quad(i\ne j\text{ spatial}),
+\]
+recover all \(w\) using \eqref{geometry:wreconstruction}, and set all
+imaginary coordinates to zero. This reconstructs all \(56\) complex
+coefficient values without any root choice.
+
+The lower-index symmetry verifies torsion freedom. Formula
+\eqref{geometry:sigma} and the inner connection formula give the
+bimodule connection. The temporal identities verify all time--space metric
+residuals; the active edge sums equal two and the inactive pair is zero;
+the block involutions verify every metric-core residual. The exhaustive
+metric table therefore proves \(E_{pqr}=0\) for every component.
+
+For star preservation, on an active spatial edge \(d_{ij}=1\) and the
+entries are real; on the inactive edge both entries vanish. On a temporal
+edge \eqref{geometry:temporal} gives \(x=dx'\), \(y=dy'\) and their
+opposite-slice counterparts. Finally
+\(\mathscr Q=-H_t^{-1}P_t^{\mathsf T}H_t\) is real with
+\(\mathscr Q^2=\Id\), so the zero-degree star block vanishes.
+The exhaustive star table verifies every \(T^i{}_{pq}=0\); the argument
+following \eqref{geometry:starcomponents} extends this to all forms and
+proves invertibility of \(\sigma\). The support equations, triangle trace and
+regular-open conditions all hold.
+
+The forward and backward formulas are inverse: the temporal coordinate
+maps are inverse by \eqref{geometry:chartinverse}; the path and triangle
+entries are unique solutions with unit pivots; and the eliminated square
+coefficients have unique unit-leading linear equations. They commute with
+arbitrary maps of test algebras. They thus define inverse maps of localized
+coordinate rings, proving the asserted scheme isomorphism, not merely a
+bijection of classical points.
+\end{proof}
+
+At $q^0$ the real points give actual star-preserving connections for
+each choice of positive scales. The complex count is taken in the
+complexification of the real coordinate scheme. At these ratios
+Proposition~\ref{geometry:triangletrace} exhausts the possible triangle
+traces on the regular open. The count retains the marking, spatial
+homogeneity and the localization in \eqref{geometry:intrinsicopen}.
+The transported supports are counted in Corollary~\ref{cor:six-regular-supports}; completion-degenerate strata lie outside this reconstruction.
+
+\subsection{Transport of the sector conditions}
+\label{integrity:section}
+
+The objects classified in Theorem~\ref{main:count} are connections on the
+full sixteen-point calculus. Spatial homogeneity makes their coefficients
+constant on each labelled spatial slice. The marking fixes the ordered
+frame and the slice carrying each support. In the family over the
+ratio base the explicit four-variable presentation describes the balanced triangle. Theorem~\ref{thm:generic-balance} identifies its range of generic validity in the untraced family. On the regular fibre at $q^0$
+both traces follow from the QLC equations
+(Lemma~\ref{geometry:pathtrace} and Proposition~\ref{geometry:triangletrace}).
+Setting the four metric scales to one selects the reference metric. The QLC equations then force reality of
+all coefficients and a common temporal diagonal entry on the two slices
+(Theorem~\ref{geometry:bridge}).
+
+\subsection{The regular open under reconstruction}
+\label{integrity:choices}\label{integrity:units}
+
+The factorization of \(\Delta_{\rm reg}\) in
+\eqref{geometry:intrinsicopen} and the polynomial inventory in
+Table~\ref{tab:intrinsic-units} specify the same open over any test
+algebra. The order of the divisions matters here. First,
+\eqref{geometry:chartinverse} identifies the nine temporal units in both
+directions. In that chart \(\overline S,\Ab,\Bb\) are unit multiples of
+\(S,A,B\), and \(\mathcal C_1(E)\) is a unit multiple of \(E_1\).
+With these four completion factors inverted, the remaining ten factors
+are unit multiples of the four active oriented entries on the path and
+the six on the triangle. This accounts for all twenty-three factors;
+metric units already belong to the base. Before reality is derived,
+\(z^{-1}=\bar z/N(z)\) is valid in the complexified test algebra on the
+norm open. After reality is derived, the same localization inverts
+\(\Delta_{\rm reg}^2\), equivalently \(\Delta_{\rm reg}\). The argument
+applies to test algebras with nilpotents.
+
+\subsection{A direct check on the original tensors}
+\label{integrity:ledger}
+
+The reduction can also be checked before imposing the two involution
+equations. Substitute the temporal entries \eqref{geometry:temporal}
+and the square coefficients \eqref{geometry:wreconstruction}, take the
+common \(m\), and impose the active-pair sums and the inactive pair.
+Keep the spatial block entries otherwise free and real. Set
+\(R_t=P_t^2-\Id\) and \(H_t=\operatorname{diag}(h_0(t),\ldots,h_3(t))\).
+The off-diagonal outputs vanish by Tables~\ref{tab:metric-components}
+and~\ref{tab:star-components}. For the diagonal outputs the metric
+matrix product becomes \(P_t^2\), while
+\(\mathscr Q_t=-H_t^{-1}P_t^{\mathsf T}H_t\) gives
+\(\Id-\mathscr Q_t^2=-H_t^{-1}R_t^{\mathsf T}H_t\). Hence
+\begin{equation}\label{integrity:direct-residuals}
+ E_{ppr}(t)=-h_p(t)(R_t)_{pr},\qquad
+ T^i{}_{pp}(t)=-\frac{h_p(t)}{h_i(t)}(R_t)_{pi}.
+\end{equation}
+Thus both original tensors vanish as soon as the reconstructed blocks
+are involutions. The inverse formulas of Theorem~\ref{geometry:bridge}
+recover each coefficient over the test algebra itself, so this check
+also applies to infinitesimal families. The real points at \(q^0\)
+accordingly represent actual star-preserving pairs \((\nabla,\sigma)\)
+with the stated marking.
+
+\subsection{The coupled supports and their tensor blocks}
+\label{geometry:motivation}
+
+Define the \emph{spatial coupling graph} on the three marked directions
+$\{1,2,3\}$ by the active $v_{ij}$ pairs. This is a graph of
+connection coefficients, not a replacement for the sixteen-vertex
+base graph of the differential calculus. Its path $P_3$ at slice zero
+is minimally connected on those three directions; its triangle $K_3$
+at slice one adds exactly one edge and has one independent graph cycle.
+That is a controlled change from tree mixing to cyclic mixing within
+one unchanged geometry. A cycle of this coefficient graph alone
+proves no curvature or holonomy statement.
+
+The choice changes the completion mechanism in a precise way. The
+path has five spatial unknowns. Its left and right eigenvector equations
+determine them. Requiring that linear solution to satisfy the path
+involution gives the compatibility equation $L=0$ through its forced trace. The triangle has six spatial unknowns. The eigenvector equations
+have a universal dependence, and the trace completes the invertible
+six-by-six system with determinant $Y_{1,3}E_1$. The units $A,B,E_1,S$
+specify where these mechanisms are reversible. Their complements
+remain excluded strata, whose QLC classification is a separate problem.
+
+The slices are not chosen independently: the original temporal metric
+and star equations force the same $m$ and
+$X_{0,i}Y_{0,i}=X_{1,i}Y_{1,i}=\alpha_i/q_i$.
+Thus a path solution and a triangle solution cannot simply be paired
+arbitrarily. Both supports participate in the same reconstructed
+four-dimensional bimodule connection. In fact every temporal--spatial
+coefficient $v_{0i}(t)$ is a unit by \eqref{geometry:temporal}.
+Corollary~\ref{geometry:noproduct} consequently excludes an ordinary
+coordinate-product construction, even after a permutation of the four
+direction labels.
+
+There is also an obstruction to restricting these connections to a
+coordinate square. Let $\pi$ be the standard calculus projection to
+that face: fix the other bits in functions, retain directions $(0,i)$
+and kill the other one-forms. For a discarded spatial direction $j\ne i$,
+\eqref{geometry:wreconstruction} gives the exact coefficient
+\[
+ \operatorname{coeff}_{e^0\otimes e^0}
+       ((\pi\otimes\pi)\nabla e^j)
+ =C^j{}_{00}=w_{j0}(t)=-\frac{\nu x_j(1-t)}{A_j(t)}.
+\]
+These coefficients depend only on $t$, so fixing the other bits leaves
+this formula unchanged.
+The displayed coefficient is a unit by \eqref{geometry:temporal}, so
+the kernel of the quotient on forms is not preserved by the connection.
+Thus there is no induced connection on that coordinate-square quotient.
+At the metric-data level such a square has one constant coefficient and
+one nonconstant coefficient; it lies in the intermediate metric regime
+mentioned in \cite[Example~8.20, p.~598]{orig-book}. This observation
+does not exclude specializing the book's generic square formulas to
+subfamilies, or more general extension constructions. The quotient and
+ordinary-product obstructions concern the specified coordinate maps.
+
+\begin{proposition}[Balanced zero-translation tensor block]
+\label{geometry:balanced}
+On the declared real coefficient scheme,
+$\Pi_{t,\pm}=(I\pm P_t)/2$ are complementary idempotents of rank two.
+On the degree-zero tensor submodule generated by $e^i\otimes e^i$,
+the actual bimodule map has matrix
+\[
+ \sigma_{t,0}=\mathscr Q_t^{\mathsf T}=-H_tP_tH_t^{-1}.
+\]
+It satisfies $\sigma_{t,0}^2=I$, $\tr\sigma_{t,0}=0$ and
+$\det\sigma_{t,0}=1$, and its two eigensummands have rank two.
+\end{proposition}
+\begin{proof}
+The block equations give the complementary idempotents. Their traces
+are two, so their images are finite projective modules of rank two:
+over a residue field an idempotent has integer rank between zero and
+four, and equality of that rank with its trace two permits only rank
+two when $2$ is invertible. This proves the rank statement even over
+nonreduced test algebras. The component formula for $\sigma$ gives
+the degree-zero matrix $\mathscr Q_t^{\mathsf T}$. Transposing
+$\mathscr Q_t=-H_t^{-1}P_t^{\mathsf T}H_t$ gives the stated conjugacy.
+The rank-two splitting then gives the trace and determinant assertions.
+\end{proof}
+
+The path involution and its unit entries force balance throughout the
+family. On the triangle this balance is automatic away from the exceptional locus of Theorem~\ref{thm:generic-balance}; Proposition~\ref{geometry:triangletrace} derives its vanishing at $q^0$
+from the other equations. The splitting concerns the degree-zero tensor submodule. No metric orthogonality is needed.
+
+The marked path has an endpoint stabilizer of order two in $S_3$.
+Permuting the axes generally changes the anisotropic metric. The
+count fixes both the ordered frame and the slice carrying the path.
+Within these fixed data the curvature distinguishes the connections
+(Theorem~\ref{curv:separation}).
+
+\begin{corollary}[Distinct tensor Leibniz maps at one metric]
+At $q^0$ with scales one, the $204$ counted real connections have $204$
+distinct tensor Leibniz maps $\sigma$.
+\end{corollary}
+\begin{proof}
+For this calculus the translation-degree argument in
+Appendix~\ref{geometry:model} forces the inner correction map $\gamma$
+to vanish. Hence
+$\nabla\omega=\theta\otimes\omega-\sigma(\omega\otimes\theta)$.
+Two equal maps $\sigma$ would give equal connections and equal coefficient
+points, contrary to the distinctness already proved.
+\end{proof}
+
+The full spectral invariant in Theorem~\ref{wave:main} is independent of a labelling of the vertices.
+
+\begin{corollary}[Obstruction to ordinary coordinate products]
+\label{geometry:noproduct}
+None of the $204$ real connections counted at $q^0$ is an ordinary
+tensor product of connections for a nontrivial partition of the four
+coordinate directions. This remains true after permuting those direction
+labels.
+\end{corollary}
+\begin{proof}
+For an ordinary product over a partition, each frame element $e^i$
+belongs to one factor and $\nabla e^i$ has both output directions in
+that factor. Therefore $C^i{}_{jk}=0$ whenever $i,j,k$ do not all lie
+in a single block. Take the block containing direction $0$. A nontrivial
+partition has some spatial direction $a$ in another block, so it would
+require $C^0{}_{0a}=v_{0a}=0$. On the declared open, however,
+\eqref{geometry:temporal} gives
+\[
+ v_{0a}(0)=\frac{q_a-d_a^2}{q_a-d_a},\qquad
+ v_{0a}(1)=\frac{q_a-d_a^2}{d_a(q_a-d_a)},
+\]
+and every displayed numerator and denominator is a unit. These values
+cannot be zero at a real point. The three active pairs $\{0,a\}$
+form a connected graph on all four directions; connectedness and the
+same obstruction survive any permutation of the labels.
+\end{proof}
+
+The statement concerns ordinary products of the specified coordinate
+calculi. It excludes neither a more general extension construction nor
+an alternative change of geometric data.
+
+\section{The arithmetic control fibre and the generic degree}
+\label{generic:section}
+
+Fix the four scales to one and work over the ring \(R=R_{\mathbb Z}\)
+of Appendix~\ref{geometry:model}. Let \(X\) be the four-equation family
+\eqref{geometry:four} on the declared open. Elimination of the five
+graph coordinates in \eqref{geometry:graph} is an isomorphism on this
+open. Take the affine scheme closure of \(X\) by saturating the source
+ideal by the full localization product over \(R\), then take its
+projective scheme closure \(\overline X\subset\mathbb P^4_R\), with
+homogeneous coordinates \([W:U_1:U_2:U_3:M]\). Forming this closure
+over the base retains limits along which the metric varies.
+
+Choose the closed point \(b_*=(65537,q_1-4,q_2-9,q_3-49)\) and put
+\(k=\mathbb F_{65537}\). The base denominator has residue \(962\) at
+this point. The following calculation concerns the control metric
+\((4,9,49)\) over \(k\). The rational metric \(q^0\) enters later, in
+Appendix~\ref{centre:section}.
+
+\begin{proposition}[The complete control fibre]\label{generic:controlfibre}
+The geometric fibre of \(\overline X\) over \(b_*\) is contained in
+\(X\) and consists of \(512\) reduced points. The morphism
+\(X\to\Spec R\) is \'etale at each of them.
+\end{proposition}
+\begin{proof}
+Take the graph closure in \(\overline X\times_R(\mathbb P^1_R)^5\).
+Its proper projection has closed image containing the dense source, so
+every proposed boundary point has a graph lift after residue-field
+extension. A trait through that lift has generic point in the source
+and closed point over \(b_*\) \cite{stacks-dvr}. Its metric parameters
+may vary. Split the projective closure into its affine chart \(W\ne0\) and
+the hyperplane at infinity \(W=0\). On the affine chart put \(h=\prod_i u_i\beta_i\). On \(D(h)\) the graph
+coordinates are regular and the path equation gives
+\[
+ V(\alpha_2\Bb)=V(\alpha_1,\alpha_2)\cup V(\alpha_2,\alpha_3).
+\]
+Indeed, \(\Bb=0\) forces \(\alpha_2=0\), and then the path equation
+reduces to \(q_2^2u_2^4\alpha_1\alpha_3=0\). This gives the following
+partition. Section numbers in the table refer to
+\path{proofs/counting_proof.pdf} in the computational supplement. The files in the last column are outputs of
+\path{audit/generic_certificate.py}.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{0.22\linewidth}X p{0.30\linewidth}@{}}
+\toprule
+Locus & Exhaustion and arithmetic test & Certificate \\
+\midrule
+Finite, \(h=0\) (\S4.3) &
+At each index \(\beta_i-u_i=q_i-1\) is a unit.
+The 26 nontrivial words comprise 7 with only \(u\)-zeros, 12 mixed,
+4 with multiple \(\beta\)-zeros alone and 3 with a single \(\beta\)-zero
+alone. Pole balances give necessary equations. Unit and B\'ezout
+identities exclude the remaining residues. &
+\path{finite_chart_boundary.json} \\
+Finite, \(h\ne0\), \(\alpha_2\Bb=0\) (\S4.4) &
+The two double-zero loci give eight lines. The auxiliary equation \(C=0\) in the saturated
+ideal over \(R\) solves for \(m\) on each line. A B\'ezout identity excludes
+the entire line, including its intersections. &
+\path{exceptional_lines.json} \\
+Finite, \(h\alpha_2\Bb\ne0\) (\S4.5) &
+The squarefree projection is \(EJ\), with \(\deg J=130\).
+Zero and nonzero slopes of the linear subresultant are treated on all
+37 irreducible factors of \(J\).
+The roots of \(E\) give the surviving points. &
+\path{finite_projection.json}\par
+\path{projection_exclusion.json}\par
+\path{finite_rur.json} \\
+Infinity, \(W=0\) (\S4.6) &
+Classify by which of the three \(u_i\) have poles. There are three
+one-pole directions, three pairs and one triple. The top equation rules
+out a pole of \(m\) alone. &
+\path{proper_boundary.json} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+On the finite projection chart the polynomial pseudo-remainder still
+vanishes when its leading coefficient drops. No admissible root lies
+over \(J\). In \(k[t]/(E)\) two monic linear gcds recover \(u_2,u_1\)
+uniquely, and a unit pivot recovers \(m\). Substitution verifies that the
+source equations vanish and that all 23 localization factors are units. Since
+\(\deg E=512\) and \(\gcd(E,E')=1\), this gives 512 geometric points.
+
+At infinity, the top quadratic bounds the pole order of \(m\) by the
+largest \(u_i\)-pole order, so \(m\) cannot be the only pole. Every
+grouped coefficient of the four global equations is a unit along the
+trait, since its residue at \(b_*\) is nonzero. For three poles the
+path equation has a unique leading monomial. For two poles the maximal
+path and triangle faces have no common residue in the finite coordinate.
+
+For example, suppose \(u_1,u_3\) have pole orders \(r_1,r_3>0\) and
+\(u_2\) has finite residue \(y\). The path polynomial has maximal
+exponent pair \((2,2)\) in \((u_1,u_3)\), attained simultaneously.
+In the triangle polynomial the \(m\)-free maximum is \((8,8)\), while
+every \(m\)-linear term has both exponents at most seven. Writing
+\(r_m=\max(0,-v(m))\), the latter terms have weight deficit at least
+\(r_1+r_3-r_m\ge\min(r_1,r_3)>0\) by the top equation.
+Thus the same leading terms apply even when the pole orders differ.
+After removing the pole monomials and nonzero constants, the path and
+triangle equations in the residue field give respectively
+\[
+ (13y^2-8y-32)(29y^2-49y-196)=0,\qquad (y+8)^4=0 .
+\]
+The second forces \(y=-8\), where the first has value
+\(864\cdot2052\equiv3429\pmod{65537}\), a contradiction.
+
+For a single pole
+the top equation gives \(m/u_i\) residues \(\pm1/2,\pm1/3,\pm1/7\)
+in directions 1, 2, 3 respectively.
+At the two endpoints the required extra equation follows from a
+polynomial identity over \(R\) on the generic point of the trait,
+before specialization. In all six signed charts the two necessary
+resultants are coprime. This excludes every point at infinity.
+
+The support of the control fibre therefore lies in the source open.
+Scheme closure restricts there to the original scheme
+\cite{stacks-closure}. In \(k[t]/(E)\), \path{graph_jacobian.json}
+(\S4.7) gives polynomial inverses for both the four-variable source
+Jacobian determinant and the nine-variable graph Jacobian determinant.
+The square Jacobian criterion gives relative \'etaleness and hence
+geometric reducedness \cite{stacks-jacobian}.
+\end{proof}
+
+\begin{theorem}[Generic degree]\label{generic:degree}
+There is an open neighbourhood \(U\) of \(b_*\) in \(\Spec R\) on which
+\(\overline X_U=X_U\) is finite \'etale of rank \(512\). In particular
+the geometric generic fibre in characteristic zero has \(512\) reduced points.
+\end{theorem}
+\begin{proof}
+The \'etale locus \(O\) of \(X\to\Spec R\) is open in \(\overline X\).
+The closed complement has closed image by properness, and
+Proposition~\ref{generic:controlfibre} shows that this image misses
+\(b_*\). On its open complement \(U\), one has \(\overline X_U=X_U=O_U\).
+This morphism is proper and locally quasi-finite, hence finite
+\cite{stacks-proper-qf}. Its finite \'etale algebra has locally constant
+rank \cite{stacks-finite-free}. Since \(R\) is a domain, \(U\) is
+irreducible; its rank is the control-fibre length \(512\) throughout
+\(U\), and in particular over \(\mathbb Q(q_1,q_2,q_3)\).
+\end{proof}
+
+\section{A uniform length bound at every finite fibre}
+\label{length:section}
+
+The generic degree computed in the preceding section is not by itself an
+upper bound at a special metric. The following argument supplies precisely
+the missing specialization statement. It applies to the original square
+presentation, not to a determinantal plane quotient.
+
+\begin{lemma}[Finite fibres of a square family]\label{length:bound}
+Let $A$ be a Noetherian integral $\mathbb Q$-algebra, $K=\operatorname{Frac}(A)$,
+and
+\[
+ B=A[x_1,\ldots,x_n,1/\Delta]/(f_1,\ldots,f_n),
+ \qquad f_i,\Delta\in A[x_1,\ldots,x_n].
+\]
+Suppose $\dim_K(B\otimes_AK)=d<\infty$. If the entire fibre over
+$s\in\Spec A$ is finite, then
+\[
+ \dim_{\kappa(s)}(B\otimes_A\kappa(s))\le d.
+\]
+The statement includes all multiplicities and does not assume properness,
+reducedness of the special fibre, or that $B$ is finite as an $A$-module.
+\end{lemma}
+\begin{proof}
+The empty fibre satisfies the assertion. Otherwise write its finitely many
+support points as primes $\mathfrak p_1,\ldots,\mathfrak p_k$ of $B$.
+They lie in the quasi-finite locus $U$ of $\Spec B\to\Spec A$. This locus
+is open by the quasi-finite-locus theorem \cite{stacks-qf}. Write the
+complement as $V(J)$. For every $i$, $J\not\subset\mathfrak p_i$.
+Finite prime avoidance gives $h\in J$ outside all the $\mathfrak p_i$.
+Consequently $D(h)\subset U$ and $D(h)$ contains the whole special fibre.
+The image of $h$ is outside every maximal ideal of its Artinian coordinate
+algebra; it is therefore a unit. Localizing at $h$ preserves that entire
+fibre as a scheme, including its nilpotents.
+
+Choose a polynomial representative $H$ with $h=H/\Delta^j$ in $B$.
+Then, canonically,
+\[
+ B_h=A[x_1,\ldots,x_n,1/(\Delta H)]/(f_1,\ldots,f_n).
+\]
+Its morphism to $\Spec A$ is locally quasi-finite and has a localized
+square polynomial presentation. The square-presentation criterion for
+quasi-finite syntomic morphisms \cite{stacks-square}, condition (4)
+implying (2), says that this morphism is flat. This use of flatness does
+not assume the base regular. Introducing one inverse variable replaces
+the presentation by $n+1$ variables and $n+1$ equations and gives the
+same criterion.
+
+The remaining argument bounds fibre dimension for a flat module that
+need not be finitely generated. Let $M=B_h$ as an $A$-module. Its generic fibre is a localization of the
+finite-dimensional algebra $B\otimes_AK$, so it has dimension at most $d$.
+No finiteness of $M$ as an $A$-module has been inferred. Put $N=d+1$.
+Since $N!$ is invertible in $A$, the antisymmetrizer
+\[
+ e=\frac1{N!}\sum_{\pi\in S_N}\operatorname{sgn}(\pi)\pi
+       \quad\text{on }M^{\otimes_A N}
+\]
+is an idempotent whose image is canonically $\bigwedge_A^N M$.
+Indeed, it annihilates repeated arguments and descends through the
+exterior quotient, whose composition with the descended map is the
+identity. Thus this exterior power is a direct summand of a flat module
+and is flat. Over the domain $A$ it is consequently torsion-free.
+Its localization to $K$ is zero, since $\dim_K(M\otimes_AK)\le d$.
+A torsion-free module over a domain injects into its generic localization,
+so $\bigwedge_A^N M=0$.
+
+Exterior powers commute with base change. Therefore
+\[
+ \bigwedge_{\kappa(s)}^N(M\otimes_A\kappa(s))=0,
+\]
+which forces the vector-space dimension to be at most $N-1=d$.
+The localization at $h$ preserved the full original special fibre,
+so this is the required length bound.
+\end{proof}
+
+\begin{corollary}\label{length:application}
+Every finite fibre of the declared localized connection family in
+characteristic zero has scheme length at most $512$.
+\end{corollary}
+\begin{proof}
+After fixing the four invertible scales, use the integral metric base
+\[
+ A=\mathbb Q[q_1,q_2,q_3,(q_1q_2q_3\prod_i(q_i-1))^{-1}].
+\]
+The scheme isomorphisms in Appendix~\ref{geometry:model} give four source
+variables $(u_1,u_2,u_3,m)$ and the four rational equations
+\[
+ m^2+S-1=0,\quad AB+4z_2=0,\quad
+ ABm+A(z_2+z_3)+B(z_1+z_2)=0,\quad H_0+mH_1=0.
+\]
+Here all quantities are the explicit functions defined in that section.
+Multiply each equation by its denominator and combine those denominators
+with the numerators of all inverted factors into a single $\Delta$.
+On $D(\Delta)$ every multiplier is a unit. Hence this gives a square
+presentation of exactly the same scheme, not only the same field-valued
+points. Its generic algebra has dimension $512$ by
+Theorem~\ref{generic:degree}. Lemma~\ref{length:bound}, with $n=4$,
+proves the assertion. The same argument after base extension to
+$\mathbb C$ gives the geometric-fibre statement.
+\end{proof}
+
+For clarity, a finite fibre has not yet been proved to have length
+\emph{equal} to $512$. For example, the square family
+$\mathbb Q[t,x]/(tx^2+x)$ has generic length two and special length one
+at $t=0$. The exact equality below therefore needs both finiteness and
+512 distinct lifted points. Neither a generic degree nor a list of
+modular points is silently substituted for these two obligations.
+
+\section{The exact fibre at a rational metric}\label{centre:section}
+Specialize to
+\[
+ q^0=(4/3,12/11,3/4)
+\]
+and keep the four scale parameters equal to one. Let $C$ be the rational
+coordinate algebra of the original marked localized coefficient scheme at
+this metric. Thus every original open condition remains inverted; $C$ is
+not the algebra of the unfiltered projection locus. The proof establishes finiteness
+before applying the length bound of Lemma~\ref{length:bound}. This
+order prevents a generic degree from being used as an unjustified bound
+on an infinite exceptional fibre.
+
+All large integer polynomials used below are supplied in full, with
+ascending univariate coefficient arrays and expanded multivariate integer
+coefficients, in \path{certificates/centre/}. The descriptions below define
+the exact finite identity tests; no numerical root approximation or prior
+review verdict is needed. In particular the two source minors, the
+eliminant, its two factors, the reconstruction cofactors and all modular
+coordinate residues are actual delivered polynomials.
+
+\subsection{A two-generator plane module proves finiteness}
+Use the scalar elimination and inverse reconstruction established in the
+source reduction, and write $y=u_2$, $z=u_3$, $v=1/u_1$. Denote the three
+primitive integer numerator polynomials after eliminating $m$ by
+\[
+ P_p,P_F,P_T\in\mathbb Z[u_1,y,z].
+\]
+Their degrees in $u_1$ are $2,6,10$, respectively. In terms of the source
+quantities $\zeta_j=1-(u_j-1)^2/q_j$, the eliminated scalar is
+\[
+ m_0=\frac{A(\zeta_2+\zeta_3)+B(\zeta_1+\zeta_2)}{4\zeta_2},\quad
+ A=\zeta_1u_2/u_1+\zeta_2u_1/u_2,\quad
+ B=\zeta_2u_3/u_2+\zeta_3u_2/u_3.
+\]
+Here $\zeta_2$ is already a unit. The files \path{Hp.txt}, \path{F.txt}
+and \path{Htriangle.txt} contain $P_p,P_F,P_T$, with the source meanings
+specified by that reduction.
+
+Define
+\begin{align*}
+ D&=27y^2z^2-32y^2z+4y^2-22yz^2-z^2,\\
+ J&=11y^2-22y-1,\qquad K=20y^2-22y-1,\qquad E=3D+8zJ.
+\end{align*}
+For clarity, the exact source-to-file identities at this metric are
+\begin{align}
+ H_p&=\frac{P_p}{144u_1u_2^2u_3},\label{centre:source1}\\
+ m_0^2+S-1&=\frac{P_F}{2304u_1^2u_2^2u_3^2J^2},\label{centre:source2}\\
+ \mathcal H_0+m_0\mathcal H_1
+ &=\frac{P_T}{20736u_1u_2u_3J
+ (4u_3-1)^4(11u_2+1)^4(3u_1+1)^4}.\label{centre:source3}
+\end{align}
+These rational identities are checked by complete coefficient comparison
+in Section~\ref{geometry:centre-source}. Their denominators are products
+of declared units: $J=-11\alpha_2$, and the three linear factors are
+$4\beta_3,11\beta_2,3\beta_1$. In these identities $m_0$ is the
+displayed $C_p/(4\zeta_2)$, where
+$C_p=A(\zeta_2+\zeta_3)+B(\zeta_1+\zeta_2)$. The alternative
+$-C_p/(AB)$ agrees with it on $H_p=0$; it is not substituted off that
+equation when deriving these numerator files.
+The identities $D=-12yzB$ and $J=-12\zeta_2$ show that every original
+point is on the open with coordinate ring
+\[
+ R=\mathbb Q[y,z,(yzDJ)^{-1}].
+\]
+Reversal in the invertible variable gives
+\[
+ \phi=v^2P_p(1/v,y,z)=a v^2+bv+c,\qquad
+ a=-3y^2D,\quad b=-6y^2E,\quad c=KD.
+\]
+The leading coefficient $a$ is a unit of $R$. Consequently
+\[
+ P=\phi/a=v^2+\lambda v+\mu,\qquad
+ \lambda=2E/D,\quad \mu=-K/(3y^2)
+\]
+defines a free rank-two $R$-algebra with basis $(1,v)$.
+
+Put $U=v^6P_F(1/v,y,z)$ and $T_0=v^{10}P_T(1/v,y,z)$. Full integer
+coefficient multiplication verifies
+\begin{align}
+ a^5U&=Q_F\phi+216y^6J^2(rv+s),\label{centre:pdiv1}\\
+ a^9T_0&=Q_T\phi+1944y^{10}J(tv+w).\label{centre:pdiv2}
+\end{align}
+The quotients $Q_F,Q_T$ and the entire remainders are delivered, so these
+are coefficient identities, not sampled equalities. The term counts of
+$(r,s,t,w)$ are $(157,173,797,816)$; their respective bidegrees in $(y,z)$
+are $(18,14),(18,14),(35,27),(35,27)$. All coefficients removed in
+\eqref{centre:pdiv1}--\eqref{centre:pdiv2} are units of $R$. Hence the
+ideals generated by $(\phi,U,T_0)$ and $(P,rv+s,tv+w)$ are equal in
+$R[v]$. This equality holds over arbitrary $R$-algebras, including
+nonreduced ones.
+
+The candidate algebra
+\[
+ \mathcal B=R[v]/(P,rv+s,tv+w)
+\]
+has the exact module presentation
+\begin{equation}\label{centre:module}
+ R^4\xrightarrow{\mathcal K}R^2\longrightarrow\mathcal B\longrightarrow0,
+ \qquad
+ \mathcal K=\begin{pmatrix}
+ s&-\mu r&w&-\mu t\\r&s-\lambda r&t&w-\lambda t
+ \end{pmatrix}.
+\end{equation}
+Indeed, the four columns are the coordinates of
+$(rv+s),v(rv+s),(tv+w),v(tv+w)$ in the basis $(1,v)$, and these generate
+the ideal as an $R$-module. No division by $r$ or $t$ is used here.
+
+Multiply columns two and four by $a$, a unit, and write
+$\widehat{\mathcal K}=\mathcal K\operatorname{diag}(1,a,1,a)$.
+Define $f,g\in\mathbb Z[y,z]$ by the exact normalization identities
+\[
+ \det\widehat{\mathcal K}_{12}=12y^2D^7f,\qquad
+ \det\widehat{\mathcal K}_{23}=6y^2D^9g.
+\]
+The full polynomials are \path{minor_12.txt} and \path{minor_23.txt}.
+The other four normalized minors are also supplied and checked; no factor
+unsupported on an existing unit is discarded. The relevant degrees are
+\[
+ \deg_{y,z}f=(24,16),\quad \deg_{y,z}g=(37,25),\qquad
+ \#\operatorname{terms}(f)=281,\quad\#\operatorname{terms}(g)=833.
+\]
+
+\begin{lemma}\label{centre:coprime}
+The polynomials $f,g$ are coprime in $\mathbb C[y,z]$.
+\end{lemma}
+\begin{proof}
+Exact extraction gives $[y^0]f=-z^{16}$ and
+$([y^{24}]f)(0)=-40960000$. Thus $f$, considered in $\mathbb C[z][y]$,
+has no nonconstant content factor. Write $F_1(y)=f(y,1)$ and
+$G_1(y)=g(y,1)$. Their degrees are 24 and 37; their leading coefficients
+modulo 101 are 4 and 83, respectively. An explicit extended-Euclidean
+certificate, recomputed from these coefficient arrays, gives
+\[
+ a_*\overline F_1+b_*\overline G_1=1
+ \quad\hbox{in }\F_{101}[y],\qquad
+ \deg a_*=36,\quad\deg b_*=23.
+\]
+As a separate test the complete ascending-coefficient $61\times61$
+Sylvester matrix has determinant $98$ modulo 101.
+
+If a primitive nonconstant integer polynomial divided $F_1,G_1$, its
+reduction would still have positive degree: reduction preserves the
+entire degree of $F_1$, so it preserves the degree of each factor of
+$F_1$. This contradicts the displayed identity. Thus $F_1,G_1$ are
+coprime over $\mathbb Q$, and a rational B\'ezout identity proves the
+same over $\mathbb C$. A common factor of $f,g$ of positive $y$-degree
+would stay nonconstant at $z=1$, because that specialization preserves
+the full $y$-degree of $f$: the leading $y$-coefficients of factors
+multiply, and their product is nonzero at $z=1$. It would divide $F_1,G_1$. A common factor
+of $y$-degree zero would divide the content of $f$. Both possibilities
+have been excluded.
+\end{proof}
+
+\begin{theorem}\label{centre:finite}
+The entire original localized fibre at $q^0$ is finite, including every
+possible nonreduced contribution.
+\end{theorem}
+\begin{proof}
+Two coprime polynomials in two variables have a zero-dimensional common
+zero scheme: a positive-dimensional component would give a height-one
+prime, which is principal in the polynomial ring, and hence a common
+factor. Therefore $\mathbb Q[y,z]/(f,g)$, and its localization
+$R/(f,g)$, are finite-dimensional vector spaces.
+
+Every maximal minor of a two-row presentation matrix annihilates its
+cokernel. For a selected pair of columns, their $2\times2$ adjugate
+expresses the determinant times either basis vector in the image.
+The two displayed minors differ from $f,g$ by units, so
+$(f,g)\mathcal B=0$. Presentation~\eqref{centre:module} gives a
+surjection $(R/(f,g))^2\twoheadrightarrow\mathcal B$. Thus
+$\mathcal B$ is finite dimensional. The original coordinate algebra
+$C$ is obtained by the inverse change of variables, the unique source
+reconstruction and all remaining original localizations. Localization
+of a finite-dimensional algebra selects Artinian factors and remains
+finite dimensional. These are equalities of localized schemes; in
+particular the argument preserves nilpotents. No rank-zero stratum or
+additional localization boundary was discarded.
+\end{proof}
+
+Applying Lemma~\ref{length:bound} to the original square family, with
+generic degree 512 and the finite fibre just proved, now gives
+\begin{equation}\label{centre:upper}
+ \dim_{\mathbb Q}C=\dim_{\mathbb C}(C\otimes\mathbb C)\le512.
+\end{equation}
+The equality follows from extension of scalars for a finite vector space.
+This is the first point in the argument at which the generic degree is
+used to bound this particular fibre.
+
+\subsection{A complete smooth residue witness and its lifts}
+The file \path{candidate_mod101.json} supplies eleven monic polynomials
+$h_i(Z)$ and residues $U_{1i},U_{2i},U_{3i}$ in
+\[
+ T_i=\F_{101}[Z]/(h_i),\qquad U_{3i}=Z\pmod {h_i}.
+\]
+The certificate is fully checked in these quotient rings by polynomial
+convolution, Euclidean division and explicit inverses. The degrees are
+\begin{equation}\label{centre:degrees}
+ (1,1,2,2,5,6,56,61,62,158,158),\qquad\sum_i\deg h_i=512.
+\end{equation}
+The tests are
+\begin{align}
+ \gcd(h_i,h_i')&=1,&\gcd(h_i,h_j)&=1\quad(i\ne j),\label{centre:squarefree}\\
+ P_p(U_i)=P_F(U_i)=P_T(U_i)&=0,&
+ \det\frac{\partial(P_p,P_F,P_T)}{\partial(u_1,u_2,u_3)}(U_i)&\in T_i^\times.
+ \label{centre:smooth}
+\end{align}
+The Jacobian is that of the original three numerator equations, rather
+than of the two convenient projection minors. The first two components
+are $h_1=Z+48$, $U_1=(29,82,53)$ and $h_2=Z+67$,
+$U_2=(47,39,34)$; the remaining, possibly reducible, component arrays
+are supplied in full. Irreducibility is unnecessary:
+\eqref{centre:squarefree} gives 512 distinct geometric values of $u_3$.
+
+Every reconstruction denominator is a unit in each $T_i$. In particular,
+with
+\[
+ \alpha_j=q_j-(u_j-1)^2,\quad\beta_j=q_j+u_j-1,\quad
+ d_j=q_ju_j/\beta_j,\quad X_j=\alpha_j/\beta_j,\quad Y_j=\beta_j/q_j,
+\]
+the full list of original factors checked is
+\begin{equation}\label{centre:23}
+ \begin{gathered}
+ d_j,\ q_j-d_j,\ q_j-d_j^2\quad(j=1,2,3),\\
+ S,A,B,E_1,p_0,2-p_0,t_0,2-t_0,p,2-p,r_1,2-r_1,t_1,2-t_1,
+ \end{gathered}
+\end{equation}
+where $S=\sum_j\zeta_j$, $E_1=\sum_jX_j^2(Y_{j+1}^2-Y_{j+2}^2)$
+with cyclic indices, $p_0=2\zeta_2u_1/(u_2A)$ and
+$t_0=2\zeta_3u_2/(u_3B)$. A unit test means a polynomial gcd equal to
+one, equivalently an inverse identity modulo the entire $h_i$.
+The triangle is reconstructed from its three right-kernel equations,
+two left-kernel equations and its trace equation; the determinant is
+$Y_3E_1$. The remaining left-kernel equation and all ten original
+coefficient residuals are checked after reconstruction. The linear
+remainder coefficient $r(U_{2i},U_{3i})$ is separately a unit.
+
+\begin{lemma}\label{centre:hensel}
+The original characteristic-zero fibre has 512 distinct points after
+extension to a single finite extension of $\mathbb Q_{101}$, with 512
+distinct values of $u_3$.
+\end{lemma}
+\begin{proof}
+Choose a finite field $k/\F_{101}$ splitting all $h_i$, and let
+$\mathcal O$ be the complete ring of integers of the corresponding
+finite unramified extension $L/\mathbb Q_{101}$. Each residue tuple is
+a common zero of the three integer source polynomials with invertible
+Jacobian. Suppose $a_k\in\mathcal O^3$ solves these equations modulo
+$101^k$. Choose a correction $t\pmod {101}$ solving
+\[
+ J(a_k)t\equiv-101^{-k}(P_p,P_F,P_T)(a_k)\pmod {101},
+ \qquad a_{k+1}=a_k+101^kt.
+\]
+The invertible residue Jacobian makes this possible, and the polynomial
+Taylor formula proves the equations modulo $101^{k+1}$. Completeness
+gives an exact source zero in $\mathcal O^3$.
+
+All required rational constants are defined at 101. Every denominator
+and factor in \eqref{centre:23} remains a unit, since its residue was
+checked nonzero. Source reconstruction therefore gives an $L$-point of
+the original localized fibre. Distinct residue tuples have distinct
+lifts. More strongly, their $u_3$ residues are all distinct by
+\eqref{centre:squarefree}, so their lifted $u_3$ values are distinct.
+Only this witnessed subset is lifted; no assertion that the entire
+special fibre has been described is needed.
+\end{proof}
+
+\begin{theorem}\label{centre:complex}
+The original marked localized coefficient fibre at $q^0$ has exactly
+512 distinct reduced nonsingular complex points and scheme length 512:
+\[
+ C\otimes_{\mathbb Q}\mathbb C\cong\mathbb C^{512}.
+\]
+\end{theorem}
+\begin{proof}
+The 512 $L$-points of Lemma~\ref{centre:hensel} give 512 distinct
+maximal ideals with residue field $L$ in $C\otimes L$. The Chinese
+remainder theorem gives a surjection
+\[
+ C\otimes L\twoheadrightarrow L^{512}.
+\]
+The source has dimension at most 512 by \eqref{centre:upper}, so the
+surjection is an isomorphism and $\dim_{\mathbb Q}C=512$.
+An additional point or a nonzero nilpotent contribution would add positive
+length, so both are excluded by this equality. Faithful
+field extension implies that $C$ is reduced. A finite reduced rational
+algebra is a product of finite separable number fields; after extension
+to $\mathbb C$ these split into exactly 512 copies of $\mathbb C$.
+The original three-source Jacobian is nonzero at every lift by its
+nonzero residue, so its determinant is a unit in $C\otimes L$ and
+in $C$. The source equivalence preserves this nonsingularity.
+This argument does not identify $\overline{\mathbb Q}_{101}$ with
+$\mathbb C$, assume properness, or deduce characteristic-zero equality
+from a modular count alone.
+\end{proof}
+
+\begin{corollary}\label{centre:primitive}
+The coordinate $u_3$ generates $C$ as a rational algebra, and the
+coefficient $r(u_2,u_3)$ is a unit in $C$.
+\end{corollary}
+\begin{proof}
+In $C\otimes L=L^{512}$, the 512 entries of $u_3$ are distinct.
+Vandermonde interpolation gives $L[u_3]=L^{512}$. The inclusion
+$\mathbb Q[u_3]\subset C$ becomes an equality after faithful extension
+to $L$, hence was an equality already. At every lift, $r$ has nonzero
+residue. Thus multiplication by $r$ is invertible on $C\otimes L$;
+its determinant is then nonzero over $\mathbb Q$, so $r$ is a unit in
+$C$. The relation $rv+s=0$ gives $v=-s/r$ everywhere, including every
+point of the original fibre.
+\end{proof}
+
+\subsection{Identification of the explicit rational univariate algebra}
+The two given source minors define the integer resultant
+\[
+ R_*(z)=\operatorname{Res}_y(f(y,z),g(y,z)),\qquad
+ \deg R_*\le24\cdot25+37\cdot16=1192.
+\]
+The exact supplied coefficient arrays satisfy
+\begin{equation}\label{centre:factorization}
+ R_*=c_*HE_*,\quad c_*\in\mathbb Z\setminus\{0\},\quad
+ \deg R_*=1192,\quad\deg H=512,\quad\deg E_*=680,
+\end{equation}
+with $H,E_*$ primitive. This complete product identity is checked by
+integer convolution. The source resultant identity is checked by a
+separate coefficient parser and exact integer univariate resultants at
+1193 distinct negative integers. At every test the $y$-degrees remain
+24 and 37. Both the actual resultant and the proposed array have degree
+at most 1192, so these tests prove equality of polynomials over
+$\mathbb Z$. These are a complete identity proof, rather than random
+spot checks. FLINT supplies the exact integer resultant backend;
+the product and modular factor tests use only Python integers.
+
+The complete complementary factor, with every multiplicity retained,
+satisfies
+\begin{equation}\label{centre:Hmod}
+ \operatorname{lc}(H)\equiv10\pmod {101},\quad
+ \overline H/\overline{\operatorname{lc}(H)}=\prod_i h_i,
+ \qquad \gcd(\overline E_*,h_i)=1\quad\hbox{for every }i.
+\end{equation}
+\begin{theorem}\label{centre:coordinate}
+The supplied polynomial $H$, after monic normalization, is the minimal
+polynomial of $u_3$ in the original rational coordinate algebra:
+\[
+ C=\mathbb Q[u_3]\cong\mathbb Q[Z]/(H(Z)).
+\]
+In particular this algebra is identified in characteristic zero, not
+merely by agreement of its reduction modulo 101.
+\end{theorem}
+\begin{proof}
+At each of the 512 integral lifts, the source minors $f,g$ vanish.
+The Sylvester adjugate identity therefore gives $R_*(u_3)=0$, even if
+a leading coefficient of $f$ or $g$ drops at that point. By
+\eqref{centre:Hmod}, $E_*(u_3)$ has nonzero residue and is a unit in
+$\mathcal O$. The exact identity \eqref{centre:factorization} and
+$c_*\ne0$ in the characteristic-zero field $L$ imply $H(u_3)=0$.
+The scalar $c_*$ need not be a 101-adic unit; it is cancelled in $L$.
+Thus $H$ annihilates $u_3$ in $C\otimes L$ and, by faithful base
+change, in $C$. Corollary~\ref{centre:primitive} shows that its minimal
+polynomial has degree 512. The displayed $H$ has the same degree, so
+its monic normalization is exactly that polynomial.
+\end{proof}
+
+\subsection{A complete exact real-root certificate}
+Write $H(x)=\sum_{i=0}^{512}a_ix^i$. The coefficient arrays satisfy
+\[
+ \sum_{i<512}|a_i|B^i<|a_{512}|B^{512},\qquad B=2^{19}.
+\]
+For $|x|\ge B$, each ratio $|a_ix^i|/|a_{512}x^{512}|$ is no larger
+than at $B$. Thus all complex roots have modulus strictly less than
+$B$. In particular every real root is in $(-B,B)$.
+
+Parameterize the negative and positive halves by $x=-Bt$ and $x=Bt$,
+$0<t<1$. For a node polynomial $Q(t)$ of degree $n$, define
+\[
+ \mathcal DQ(s)=(1+s)^nQ(1/(1+s)).
+\]
+For $s>0$, this change of variables bijects to $0<t<1$; its prefactor
+never vanishes there. Descartes' rule of signs bounds the positive-root
+multiplicity count by the variation $V$ of the nonzero coefficients
+of $\mathcal DQ$, and their difference is even. In particular $V=0$
+proves emptiness and $V=1$ proves exactly one root. Coefficient reversal
+followed by a Taylor shift by one computes $\mathcal DQ$ exactly.
+
+For $V>1$ bisect, using the integer coefficient transformations
+\[
+ Q_0(t)=2^nQ(t/2),\qquad Q_1(t)=Q_0(t+1).
+\]
+Positive integer content can be removed without changing roots or
+signs. A root at a subdivision midpoint is tested exactly and would
+be counted once, separately from the two open children. The delivered
+finite trees, in \path{descartes_partition.json}, have the independently
+checked data in Table~\ref{tab:descartes-trees}:
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\captionof{table}{Certified Descartes-tree counts on the two half-axes}\label{tab:descartes-trees}
+\begin{tabular}{lrrrr}
+\toprule
+Half-axis & One-root leaves & All leaves & Nodes & Maximum depth\\
+\midrule
+$u_3<0$ &46&85&169&38\\
+$u_3>0$ &158&233&465&35\\
+\midrule
+Total &204&318&634&\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+Every leaf is checked to have variation zero or one. The leaf paths
+are distinct and prefix-free, and every internal prefix has both
+children. Therefore the finite trees cover the initial intervals,
+apart from the separately tested splitting points. None of the
+splitting points is a root, and $H(0)\ne0$. A second integer-only
+checker independently verifies that all 319 distinct partition
+endpoints are nonroots and that each of the 204 one-root leaves has
+opposite endpoint signs. This also supplies a direct intermediate-value
+lower bound. No assumed termination of an infinite subdivision is
+used: the delivered finite tree is the complete certificate.
+
+\begin{theorem}\label{centre:real}
+The original localized real coefficient fibre has exactly 204 points:
+\[
+ N_{\mathbb R}=204,
+ \qquad N_{\mathbb R,u_3<0}=46,\quad N_{\mathbb R,u_3>0}=158.
+\]
+The remaining 308 points of the complexification form 154 conjugate
+pairs. The 204 real coefficient points give the real, star-preserving
+connections in the declared sector through the source equivalence.
+\end{theorem}
+\begin{proof}
+The strict root bound, full binary coverage, endpoint tests and Descartes
+variations prove that $H$ has exactly $46+158=204$ real roots. By
+Theorem~\ref{centre:coordinate}, real points are precisely the rational
+algebra homomorphisms $C\to\mathbb R$, which are exactly evaluations
+at those roots. Every original coordinate and every localized inverse
+belongs to $C=\mathbb Q[u_3]$, so it evaluates to a real value; no
+additional reality filter is missing. The geometric identification
+with star-preserving connections is the real source equivalence, not
+a claim that arbitrary complex coefficients satisfy an anti-linear
+star condition. Theorem~\ref{centre:complex} and complex conjugation
+give $(512-204)/2=154$ nonreal pairs.
+\end{proof}
+
+\subsection{An explicit global reconstruction, with safe cancellation}
+For completeness the other coordinates can be reconstructed without
+an unspecified interpolation choice. Form a $59\times60$ coefficient
+matrix $V(Z)$, with columns indexed by $1,y,\ldots,y^{59}$ and rows
+\[
+ f,yf,\ldots,y^{35}f,\qquad g,yg,\ldots,y^{22}g.
+\]
+Let $V_j$ denote its degree-$j$ column and set
+\[
+ A_*(Z)=\det[V_1|V_2|\cdots|V_{59}],\qquad
+ B_*(Z)=\det[V_0|V_2|\cdots|V_{59}].
+\]
+If $c_i=(-1)^i\det(V_{\ge2}\text{ with row }i\text{ removed})$,
+expanding along the first column gives the constant and linear
+coefficients $B_*,A_*$. Every higher coefficient in that row
+combination is zero by a repeated-column determinant. Consequently
+\begin{equation}\label{centre:cofactorrel}
+ A_*(Z)y+B_*(Z)\in(f,g)\mathbb Z[y,Z].
+\end{equation}
+The degree bound is $36\cdot16+23\cdot25=1151$. All coefficients of
+both determinants are supplied; equality is checked at 1152 distinct
+negative integers using the entire fixed-size matrices. Degree drops
+of specialized input polynomials do not affect these fixed
+determinant identities.
+
+The exact integer arrays satisfy
+\[
+ A_*=c_0GD_2,\qquad B_*=-c_0GN,
+ \qquad c_0\in\mathbb Z\setminus\{0\},
+ \quad \deg G=388,\quad\deg N=\deg D_2=763.
+\]
+Integer convolution checks both identities. Full component tests give
+$\gcd(\overline G,h_i)=\gcd(\overline {D_2},h_i)=1$ for every $i$.
+At all 512 integral lifts, $G,D_2$ therefore have nonzero residue.
+The lifts exhaust $C\otimes L$, so both are units there and descend
+to units of $C$. In $C$, the source minors vanish; cancelling these
+proved units in \eqref{centre:cofactorrel} gives
+\[
+ u_3=Z,\qquad u_2=N(Z)/D_2(Z),\qquad
+ u_1=-r(u_2,Z)/s(u_2,Z).
+\]
+Here $s=-rv=-r/u_1$ is a unit because $r$ and $u_1$ are units.
+Formal cancellation in $\mathbb Q(Z)$ alone would not have justified
+these formulas at the fibre points.
+
+The six normalized minors also give a direct check of exhaustion at
+$q^0$. For every irreducible factor of $E_*$ in \eqref{centre:factorization},
+\path{proofs/check_centre_minors.py} excludes all common zeros of the six
+minors on the regular open. Thus every admissible $Z$ is a root of $H$.
+The $512$ smooth lifts already account for all its roots, and the
+cofactor and linear-remainder identities determine $u_2$ and $u_1$
+uniquely above each one. The finite-module specialization argument,
+including the leading-coefficient tests used to exclude the factors
+of $E_*$, is given in \path{proofs/centre_upper_bound_note.txt}. This
+provides a fixed-ratio verification independent of the generic degree.
+
+The remaining coordinates are given by $m=m_0$, the displayed path
+formulas, and the unique triangle linear solve. Explicitly, in the
+unknown order $(a,b,c,p,r_1,t_1)$ the matrix and right-hand side are
+\[
+ M=\begin{pmatrix}
+ Y_1&0&0&Y_2&Y_3&0\\
+ 0&Y_2&0&-Y_1&0&Y_3\\
+ 0&0&Y_3&0&-Y_1&-Y_2\\
+ X_1&0&0&-X_2&-X_3&0\\
+ 0&X_2&0&X_1&0&-X_3\\
+ 1&1&1&0&0&0
+ \end{pmatrix},\quad
+ w=\begin{pmatrix}
+ -mY_1\\-mY_2-2Y_1\\-mY_3-2Y_1-2Y_2\\
+ -mX_1-2X_2-2X_3\\-mX_2-2X_3\\-m
+ \end{pmatrix},\qquad \det M=Y_3E_1.
+\]
+Cramer's rule gives a literal rational circuit. Its complete 53-node,
+30-division serialization is \path{rational_circuit.json}; its inputs
+$N,D_2$ are \path{u2_reconstruction.json}. Every division denominator
+is checked to have an explicit inverse in every $T_i$. Inductively,
+earlier unit divisions preserve integrality at every lift, and the
+next nonzero residue proves its denominator is a unit there. Since
+the lifts exhaust the algebra, each denominator is a unit in $C$.
+The exact cofactor relation, the source linear remainder and the unique
+source reconstruction prove characteristic-zero equality with the
+original coordinates. Modular residual tests corroborate this
+implementation; they are not used as a substitute for those exact
+identifications.
+
+At each real root of $H$ the circuit therefore produces one and only
+one original real coefficient point, with all 23 factors nonzero.
+Conversely every original point is obtained in this way. The
+construction counts marked coefficient points in this localized
+sector; it does not divide by relabellings or classify a larger moduli
+space.
+
+\paragraph{A worked real connection.}
+At $q^0$ with all four scales one, let $\rho$ be the unique root of the
+primitive polynomial $H$ in
+\[
+ -\frac{400542}{10^6}<\rho<-\frac{400541}{10^6}.
+\]
+The exact $H$-values at the endpoints have negative and positive signs,
+respectively, and this
+interval lies inside the certified one-root Descartes leaf
+$(-1/2,-1/4)$.  Set $u_3=\rho$ and use the existing rational
+reconstruction circuit.  The spatial blocks $M_0,M_1$ from the original connection ansatz and
+the scalar have the following certified rounded values:
+\[
+\begin{aligned}
+ (u_1,u_2,u_3)&\simeq (-0.4187284043,-0.4102925777,-0.4005416805),\\
+ m&\simeq -1.9869902124,\\[-0.2em]
+\end{aligned}
+\]
+\[
+ M_0\simeq\begin{pmatrix}0.757841 & 1.254421 & 0 \\ 0.745579 & -0.088125 & 1.346200 \\ 0 & 0.653800 & 1.317274\end{pmatrix},\qquad
+ M_1\simeq\begin{pmatrix}0.974629 & 0.528544 & -0.103648 \\ 1.471456 & -0.376875 & 0.689222 \\ 2.103648 & 1.310778 & 1.389236\end{pmatrix}.
+\]
+For example, the temporal mixed coefficients are
+\[
+\begin{aligned}
+ (v_{01},v_{02},v_{03})(0)&\simeq (7.956630,2.811717,1.862320),\\
+ (v_{01},v_{02},v_{03})(1)&\simeq (1.217001,2.006328,4.032929).
+\end{aligned}
+\]
+An exact nested dyadic bracket and outward-rounded interval evaluation
+of the literal circuit certify all displayed rounding.  Every one of
+the original twenty-three units has absolute value greater than
+$0.1036$ on that bracket.  The exact algebraic connection is specified by $\rho$ and the rational
+circuit. These rounded displays illustrate its active spatial and temporal
+couplings. The supplementary folder \path{examples/worked_connection/}
+contains the exact signs, outward enclosures and a separate replay script.
+
+\subsection{Proof of the counting theorem}
+\begin{proof}[Proof of Theorem~\ref{main:count}]
+The scheme-theoretic reconstruction of Appendix~\ref{geometry:model}
+identifies the original declared connection sector with the four-variable
+family, preserving all inverted factors and all multiplicities.
+Theorem~\ref{generic:degree} proves the generic-degree assertion for the balanced subfamily by a proper closure, complete boundary exclusion at a control point and the relative Jacobian criterion. Theorem~\ref{thm:generic-balance} identifies the untraced and balanced families on a dense open, while Proposition~\ref{geometry:triangletrace} makes the same identification at $q^0$.
+
+At $q^0$, Theorem~\ref{centre:finite} proves that the entire localized
+fibre is finite. Corollary~\ref{length:application} therefore bounds its
+length by $512$. The modular smooth-point construction and its
+characteristic-zero lifts in Theorem~\ref{centre:complex} supply $512$
+different points of that same fibre. A point of an Artinian scheme
+over an algebraically closed field contributes length at least one.
+Thus the length cap is attained, every point contributes length one,
+and no extra support or nilpotent contribution remains. This proves reducedness and the fixed-metric complex count.
+
+The exact coordinate-algebra identification and Descartes certificate
+in Theorem~\ref{centre:real} prove that precisely $204$ of these points
+are real. The rational inverse reconstruction is defined at each point
+and is over $\mathbb Q$, so real primitive coordinates give real
+coefficient points and conversely. The original real QLC isomorphism
+then supplies the claimed star-preserving connections. This proves the real count.
+\end{proof}
+
+\section{An explicit comparison with Aschieri--Weber compatibility}
+\label{aw:appendix}
+This appendix supplies the tensor calculation behind the same-metric
+comparison with \cite[Definition~5.3(ii), Theorem~5.7]{orig-aw25}.
+Its conventions and hypotheses are retained: it is not a comparison
+obtained merely by fixing the unknown tensor Leibniz map $\sigma$.
+
+Put $A_G=\mathbb C(G)$, $G=(\mathbb Z/2)^4$, and $k_i=h_i^{-1}$.
+Edge symmetry gives $R_ik_i=k_i$. For the right-linear dual frame
+$\xi_i$, with $\langle\xi_i,e^j\rangle=\delta_{ij}$, the corresponding
+inverse metric is $\mathfrak g=\sum_i k_i\xi_i\otimes_{A_G}\xi_i$.
+This calculus is bicovariant; the canonical Woronowicz map $\sigma_W$
+flips its invariant frame tensors, and the exterior relations are
+Grassmann relations. This canonical map is distinct from the variable
+$\sigma$ of the bimodule connections.
+
+\paragraph{The rational tensor product.}
+Let $\phi_0$ be a right-linear coefficient map constant on invariant
+frames and let $\phi=f\phi_0$, for any $f\in A_G$. Write $S_H$ for
+the Hopf antipode and use Sweedler indices for the iterated coproduct
+of $f$. The internal-Hom coaction and rational tensor formula
+\cite[equations~(2.2), (2.6), (2.11)]{orig-aw25}, on invariant inputs, give
+\[
+ (\mathrm{id}\otimes_{\sigma_W}\phi)(e^i\otimes_{A_G}e^j)
+ =\sum f_{(1)}e^i\otimes_{A_G}
+             S_H(f_{(2)})f_{(3)}\phi_0(e^j).
+\]
+Moving the second coefficient through $e^i$ yields the coefficient
+\[
+ \sum f_{(1)}R_i\!\left(S_H(f_{(2)})f_{(3)}\right)=f,
+ \qquad
+ \sum f_{(1)}\otimes S_H(f_{(2)})f_{(3)}=f\otimes1.
+\]
+The second equality is the antipode identity and proves the first.
+Thus the internal-Hom contribution and tensor balancing cancel the
+apparent coefficient shift for every vertex function, without a
+covariance or spatial-homogeneity restriction on $f$. For connections,
+the rational tensor product in \cite[equation~(2.23), Section~4.4]{orig-aw25}
+reduces on invariant frames to the same calculation: split off the
+canonical connection, which vanishes on those frames and their tensors,
+and apply the calculation to the remaining right-linear map.
+
+Contracting with $\mathfrak g$ on
+$(e^i\otimes e^j+e^j\otimes e^i)/2$ now gives the actual specialization
+of \cite[equations~(5.9)--(5.10)]{orig-aw25}:
+\[
+ M_{ijb}=\Phi_{\mathfrak g}(L)_{ijb}
+          =k_jL^i{}_{jb}+k_iL^j{}_{ib},\qquad
+ L^i{}_{jb}=L^i{}_{bj},\quad M_{ijb}=M_{jib}.
+\]
+Its inverse is
+\[
+ L^i{}_{jb}
+ =\frac{k_bM_{ijb}+k_jM_{ibj}-k_iM_{jbi}}{2k_jk_b}.
+\]
+Substitution verifies both compositions; the permuted cross terms
+cancel and the remaining numerator is $2k_jk_bL^i{}_{jb}$.
+All denominators are metric units. Consequently $\Phi_{\mathfrak g}$
+is invertible here, including on arbitrary coefficient functions, and
+the hypotheses of their Theorem~5.7 apply.
+
+\paragraph{The compatibility predicate and the left/right passage.}
+Write $\nabla_Re^i=\sum_{a,b}K^i_{ab}e^a\otimes_{A_G}e^b$.
+The same tensor calculation specializes their metric condition to
+\begin{equation}\label{aw:metric}
+ k_jK^i_{jb}+k_iK^j_{ib}
+       =\delta_{ij}(R_bk_i-k_i).
+\end{equation}
+Under $\nabla_R=D\circ\nabla\circ *$, the star and tensor flip of
+Appendix~\ref{geometry:model} give
+\[
+ K^i_{ab}=-R_aR_b\bigl(\overline{C^i{}_{ba}}\bigr),
+ \qquad K^i_{ii}=-\overline{U_i}.
+\]
+Setting $i=j=b$ in \eqref{aw:metric}, and using $R_ik_i=k_i$,
+forces $U_i=0$ for all four directions. On the regular path alone,
+Lemma~\ref{geometry:pathtrace} gives $\sum_iU_i(0)=4$, contradicting
+that conclusion independently of the chosen triangle trace.
+
+A temporal component gives a second comparison directly. Put
+$Q_i(t)=h_i(1-t)/h_i(t)$ for $i>0$. The inverse formula above gives
+\[
+ K^i_{i0}(t)=\frac{k_i(1-t)-k_i(t)}{2k_i(t)}
+            =\frac{Q_i(t)^{-1}-1}{2},\qquad K^0_{0i}=0.
+\]
+Pulling back shifts the first coefficient to the opposite time slice;
+hence $v_{i0}=(1-Q_i)/2$ and $v_{0i}=0$. Reconstructing the corresponding
+$\sigma$ by \eqref{geometry:sigma} in the original tensor metric
+equation~\eqref{geometry:metriccomponents} yields
+\begin{equation}\label{aw:residual}
+ \frac{E_{0ii}}{h_i}
+ =(Q_i-1)+2v_{i0}-v_{i0}^{\,2}
+ =-\frac{(Q_i-1)^2}{4}\ne0.
+\end{equation}
+Here $Q_i-1$ is a unit on the metric-ratio base. Thus the unique
+connection for the Aschieri--Weber predicate does not satisfy the
+original full tensor metric predicate under this same-metric
+left/right identification. This establishes the stated comparison;
+it excludes no arbitrary alternative realization of the geometric data.
+
+The standard-library checker
+\path{literature/comparison_checks/aw_comparison_check.py}
+recomputes both inverse compositions at $q^0$, the rational-tensor
+identity on every vertex basis function and direction, and the six
+normalized residuals on the two slices. Its optional
+\texttt{--source-pdf} argument identifies the inspected arXiv v2 bytes;
+it is not needed for the arithmetic. This bounded comparison check
+is separate from the complete $512/204$ counting replay. The general
+identities and their geometric interpretation are the written
+derivation above, not an inference from a software status.
+
+
+\paragraph{Data availability.}
+The supplementary archive supplied with this article contains the exact
+coefficient arrays, the counting programs, and the spectral and curvature
+checks. Section~\ref{verification:section} gives instructions for reproducing the certificates.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+I used ChatGPT and Codex (OpenAI) to explore intermediate steps in
+derivations, draft and revise passages, develop and check verification
+scripts, and identify gaps in arguments during revision. The proofs in
+the article and the exact computations in the supplement provide the
+basis for the results. I take responsibility for the manuscript and its
+conclusions.
+
+\begin{thebibliography}{99}\small
+\bibitem{beggs-majid-star} E. J. Beggs and S. Majid,
+\emph{*-Compatible Connections in Noncommutative Riemannian Geometry},
+Journal of Geometry and Physics \textbf{61} (2011), 95--124.
+Cited version: \url{https://arxiv.org/abs/0904.0539v2}.
+\bibitem{majid-graphs} S. Majid,
+\emph{Noncommutative Riemannian geometry on graphs},
+Journal of Geometry and Physics \textbf{69} (2013), 74--93.
+Cited version: \url{https://arxiv.org/abs/1011.5898v4}.
+\bibitem{orig-book} E. J. Beggs and S. Majid,
+\emph{Quantum Riemannian Geometry}, Grundlehren der mathematischen
+Wissenschaften \textbf{355}, Springer, 2020.
+\url{https://doi.org/10.1007/978-3-030-30294-8}.
+
+
+\bibitem{orig-graphs24} E. J. Beggs and S. Majid,
+\emph{Quantum geodesic flows on graphs},
+Letters in Mathematical Physics \textbf{114} (2024), 112.
+\url{https://doi.org/10.1007/s11005-024-01860-6}.
+\bibitem{orig-polygon} J. N. Argota-Quiroz and S. Majid,
+\emph{Quantum gravity on polygons and $\mathbb R\times\mathbb Z_n$ FLRW model},
+Classical and Quantum Gravity \textbf{37} (2020), 245001.
+Cited version: \url{https://arxiv.org/abs/2005.13999v3}.
+\bibitem{orig-square} S. Majid,
+\emph{Quantum gravity on a square graph},
+Classical and Quantum Gravity \textbf{36} (2019), 245009,
+\url{https://doi.org/10.1088/1361-6382/ab4975}.
+Accepted manuscript, Queen Mary Research Online:
+\url{https://qmro.qmul.ac.uk/handle/123456789/60117}.
+\bibitem{orig-interval} J. N. Argota-Quiroz and S. Majid,
+\emph{Quantum Riemannian geometry of the discrete interval and $q$-deformation},
+Journal of Mathematical Physics \textbf{64} (2023), 051701.
+\url{https://doi.org/10.1063/5.0133982}.
+Revised formulas in Section~5.2: \url{https://arxiv.org/abs/2204.12212v2}.
+\bibitem{blitz-majid} S. Blitz and S. Majid,
+\emph{Quantum curvature fluctuations and the cosmological constant in a single
+plaquette quantum gravity model}, Classical and Quantum Gravity \textbf{42}
+(2025), 04LT01. \url{https://doi.org/10.1088/1361-6382/ada90c}.
+
+\bibitem{orig-digital} S. Majid and A. Pacho\l{},
+\emph{Digital finite quantum Riemannian geometries},
+Journal of Physics A: Mathematical and Theoretical \textbf{53} (2020), 115202.
+\url{https://doi.org/10.1088/1751-8121/ab1cf2}.
+\bibitem{orig-emergence} S. Majid,
+\emph{On the emergence of the structure of Physics},
+Philosophical Transactions of the Royal Society A \textbf{376} (2018), 20170231.
+Cited version: \url{https://arxiv.org/abs/1711.00556v2}.
+\bibitem{orig-vh25} K. van Helden,
+\emph{New Geometry in Classical and Quantum Gravity}, doctoral thesis,
+University of Groningen, 2025, doi:10.33612/diss.1275744976.
+\url{https://pure.rug.nl/ws/portalfiles/portal/1275744978/Complete_thesis.pdf}.
+\bibitem{orig-mr25} B. Mesland and A. Rennie,
+\emph{Existence and uniqueness of the Levi-Civita connection on
+noncommutative differential forms},
+Advances in Mathematics \textbf{468} (2025), 110207.
+Cited version: \url{https://arxiv.org/abs/2403.13735v3}.
+
+
+\bibitem{orig-aw25} P. Aschieri and T. Weber,
+\emph{Metric compatibility and Levi-Civita Connections on Quantum Groups},
+Journal of Algebra \textbf{661} (2025), 479--544,
+doi:10.1016/j.jalgebra.2024.07.039.
+Cited version: \url{https://arxiv.org/abs/2209.05453v2}.
+\bibitem{stacks-dvr} The Stacks Project, Lemma 32.15.1, Tag 0CM2,
+a discrete-valuation trait reaching a point in a finite-type closure.
+\url{https://stacks.math.columbia.edu/tag/0CM2} (accessed 31 October 2026).
+\bibitem{stacks-closure} The Stacks Project, Section 29.6, Tag 01R5,
+scheme-theoretic image and restriction to opens.
+\url{https://stacks.math.columbia.edu/tag/01R5} (accessed 31 October 2026).
+\bibitem{stacks-jacobian} The Stacks Project, Lemma 29.37.15, Tag 02GU,
+the square Jacobian criterion for \'etaleness.
+\url{https://stacks.math.columbia.edu/tag/02GU} (accessed 31 October 2026).
+\bibitem{stacks-proper-qf} The Stacks Project, Lemma 37.44.1, Tag 02LS,
+proper locally quasi-finite morphisms are finite.
+\url{https://stacks.math.columbia.edu/tag/02LS} (accessed 31 October 2026).
+\bibitem{stacks-finite-free} The Stacks Project, Section 29.49, Tag 02K9,
+finite locally free morphisms and locally constant rank.
+\url{https://stacks.math.columbia.edu/tag/02K9} (accessed 31 October 2026).
+\bibitem{stacks-qf} The Stacks Project, Lemma 29.57.2, Tag 01TI,
+openness of the quasi-finite locus.
+\url{https://stacks.math.columbia.edu/tag/01TI} (accessed 31 October 2026).
+\bibitem{stacks-square} The Stacks Project, Lemma 49.10.1, Tag 0BWE,
+quasi-finite localized square presentations and flatness.
+\url{https://stacks.math.columbia.edu/tag/0BWE} (accessed 31 October 2026).
+
+\end{thebibliography}
+\end{document}
+

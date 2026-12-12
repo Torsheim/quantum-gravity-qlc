@@ -1,0 +1,4 @@
+# Preserve the exact bytes used by the scientific manifests on every platform.
+* text=auto eol=lf
+*.zip binary
+*.pdf binary
