@@ -6,7 +6,7 @@ The version 0.13 research package is archived in Zenodo, published 1 November 20
 
 ## Files
 
-- `Quantum_Gravity_QLC_Article.pdf` and `.tex`: final article with the published DOI citation.
+- `Quantum_Gravity_QLC_Article.pdf` and `.tex`: GitHub reading copy with the published DOI citation and updated affiliation (Department of Mathematics, University of Oslo, Norway). The scientific content is unchanged.
 - `Quantum_Gravity_QLC_Supplement.pdf`: standalone mathematical supplement.
 - `Quantum_Gravity_QLC_Computational_Supplement.zip`: the exact scientific archive published in the Zenodo record, including editable sources, coefficient data, certificates, verification programs, pinned requirements and execution records.
 - `data_availability.txt`, `CITATION.cff` and `LICENSES.txt`: availability, citation and licensing information.
